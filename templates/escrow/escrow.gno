@@ -166,7 +166,8 @@ func Render(path string) string {
 		return b.String()
 	}
 	b.WriteString("| # | Amount | State | Deadline |\n|---|---|---|---|\n")
-	escrows.ReverseIterate("", "", func(_ string, v any) bool {
+	// Newest 50 escrows, so the page stays cheap to render.
+	escrows.ReverseIterateByOffset(0, 50, func(_ string, v any) bool {
 		e := v.(*Escrow)
 		b.WriteString(ufmt.Sprintf("| [%d](:%d) | %d%s | %s | %d |\n", e.ID, e.ID, e.Amount, denom, e.State.String(), e.Deadline))
 		return false

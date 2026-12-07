@@ -48,6 +48,9 @@ func List(cur realm, symbol, name string, decimals int, pkgPath string) {
 	if decimals < 0 || decimals > 18 {
 		panic("decimals must be between 0 and 18")
 	}
+	if len(pkgPath) > 256 {
+		panic("pkgPath must be at most 256 bytes")
+	}
 	if tokens.Has(symbol) {
 		panic("symbol already listed: " + symbol)
 	}
@@ -130,7 +133,8 @@ func Render(path string) string {
 		return b.String()
 	}
 	b.WriteString("| Symbol | Name | Decimals | Verified |\n|---|---|---|---|\n")
-	tokens.Iterate("", "", func(_ string, v any) bool {
+	// Show at most 100 rows so the page stays cheap to render.
+	tokens.IterateByOffset(0, 100, func(_ string, v any) bool {
 		tok := v.(*Token)
 		check := ""
 		if tok.Verified {
