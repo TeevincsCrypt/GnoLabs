@@ -1,0 +1,8 @@
+[
+  { "id": "counter", "title": "Counter Realm", "description": "A shared counter with increment, decrement and a Markdown Render view.", "difficulty": "Beginner", "concepts": ["crossing functions", "events", "Render"] },
+  { "id": "guestbook", "title": "Guestbook Realm", "description": "One signed message per address, stored in avl trees.", "difficulty": "Beginner", "concepts": ["caller identity", "avl.Tree", "input validation"] },
+  { "id": "registry", "title": "Simple Registry", "description": "First-come, first-served names with per-name ownership, transfer and release.", "difficulty": "Intermediate", "concepts": ["ownership", "access control", "Render paths"] },
+  { "id": "tokenregistry", "title": "Token Registry", "description": "A token metadata directory with lister and admin roles and admin verification.", "difficulty": "Intermediate", "concepts": ["init(cur realm)", "admin role", "role separation"] },
+  { "id": "escrow", "title": "Escrow Realm", "description": "Holds GNOT sent with a call until the buyer releases it or it is refunded.", "difficulty": "Advanced", "concepts": ["banker", "OriginSend", "payment guards", "deadlines"] },
+  { "id": "board", "title": "Community Board", "description": "Posts, replies and one-per-address upvotes with a moderator role.", "difficulty": "Advanced", "concepts": ["nested state", "moderation", "read-only views"] }
+]
