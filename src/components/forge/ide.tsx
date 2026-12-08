@@ -58,6 +58,9 @@ export function ForgeIde({ projectId }: { projectId: string }) {
   const [diagnosis, setDiagnosis] = React.useState<{ explanation: string; probableCauses: string[]; suggestedFixes: string[]; model: string } | null>(null);
   const [explaining, setExplaining] = React.useState(false);
   const [running, setRunning] = React.useState<string | null>(null);
+  // A multi-step task (loop, retest) owns the busy state until it finishes,
+  // so buttons stay disabled between its gno runs.
+  const taskRef = React.useRef<string | null>(null);
   const [bottomTab, setBottomTab] = React.useState<BottomTab>("problems");
   const [bottomOpen, setBottomOpen] = React.useState(true);
   const [aiOpen, setAiOpen] = React.useState(false);
@@ -219,7 +222,7 @@ export function ForgeIde({ projectId }: { projectId: string }) {
   // ---------- toolchain ----------
   const exec = React.useCallback(
     async (action: ExecAction, fs: ProjectFile[] = files): Promise<ExecResult> => {
-      setRunning(action);
+      if (!taskRef.current) setRunning(action);
       try {
         const r = await api.exec(action, fs);
         setRuns((rs) => [r, ...rs].slice(0, 20));
@@ -235,7 +238,7 @@ export function ForgeIde({ projectId }: { projectId: string }) {
         setRuns((rs) => [r, ...rs].slice(0, 20));
         return r;
       } finally {
-        setRunning(null);
+        if (!taskRef.current) setRunning(null);
       }
     },
     [files, project],
@@ -330,9 +333,15 @@ export function ForgeIde({ projectId }: { projectId: string }) {
     setReport(base);
     setBottomOpen(true);
     setBottomTab("loop");
+    taskRef.current = "loop";
     setRunning("loop");
-    const run = await runChecks(files, project.pkgPath, (a, fs) => exec(a, fs), patchStep);
-    setRunning(null);
+    let run: Awaited<ReturnType<typeof runChecks>>;
+    try {
+      run = await runChecks(files, project.pkgPath, (a, fs) => exec(a, fs), patchStep);
+    } finally {
+      taskRef.current = null;
+      setRunning(null);
+    }
     setValidation(run.validation);
     setFindings(run.security);
     setReport((r) => {
@@ -368,10 +377,19 @@ export function ForgeIde({ projectId }: { projectId: string }) {
 
   const retest = async (fs: ProjectFile[] = files) => {
     const r = reportRef.current;
-    if (!r) return;
+    if (!r || taskRef.current) return;
     patchStep("retest", { status: "running", summary: undefined, startedAt: Date.now() });
-    const lint = await exec("lint", fs);
-    const test = lint.status === "success" ? await exec("test", fs) : undefined;
+    taskRef.current = "retest";
+    setRunning("retest");
+    let lint: ExecResult;
+    let test: ExecResult | undefined;
+    try {
+      lint = await exec("lint", fs);
+      test = lint.status === "success" ? await exec("test", fs) : undefined;
+    } finally {
+      taskRef.current = null;
+      setRunning(null);
+    }
     const cmp = compareTests(r.test?.tests, test?.tests);
     const ok = lint.status === "success" && test?.status === "success";
     const summary = lint.status !== "success"
@@ -586,7 +604,7 @@ export function ForgeIde({ projectId }: { projectId: string }) {
             <Tabs value={bottomTab} onValueChange={(v) => { setBottomTab(v as BottomTab); setBottomOpen(true); }}>
               <TabsList className="h-8 border-b-0">
                 <TabsTrigger value="problems">Problems {diagnostics.length > 0 && <Badge tone={diagnostics.some((d) => d.severity === "error") ? "danger" : "warning"}>{diagnostics.length}</Badge>}</TabsTrigger>
-                <TabsTrigger value="output">Output {running && running !== "loop" && <Spinner className="size-3" />}</TabsTrigger>
+                <TabsTrigger value="output">Output {running && running !== "loop" && running !== "retest" && <Spinner className="size-3" />}</TabsTrigger>
                 <TabsTrigger value="tests">Tests {lastTest?.tests && <Badge tone={lastTest.tests.some((t) => t.status === "fail") ? "danger" : "success"}>{lastTest.tests.filter((t) => t.status === "pass").length}/{lastTest.tests.length}</Badge>}</TabsTrigger>
                 <TabsTrigger value="security">Security {findings && <Badge tone={allFindings.some((f) => f.severity === "critical" || f.severity === "high") ? "danger" : "neutral"}>{allFindings.length}</Badge>}</TabsTrigger>
                 <TabsTrigger value="loop"><Workflow />Loop &amp; report</TabsTrigger>
@@ -601,7 +619,7 @@ export function ForgeIde({ projectId }: { projectId: string }) {
                     {diagnosis && <div className="border-t border-border p-3"><DiagnosisView d={diagnosis} /></div>}
                   </>
                 )}
-                {bottomTab === "output" && <OutputView runs={runs} running={running && running !== "loop" ? running : null} />}
+                {bottomTab === "output" && <OutputView runs={runs} running={running && running !== "loop" && running !== "retest" ? running : null} />}
                 {bottomTab === "tests" && (
                   <TestsView
                     result={lastTest}

@@ -1,5 +1,5 @@
 import "server-only";
-import { chat } from "./groq";
+import { AiError, chat } from "./groq";
 import { GNO_SYSTEM_PROMPT, numbered, taskInstruction, type AiTask } from "./prompts";
 import { validateRelativePath } from "../exec/limits";
 import { isPackageFile } from "../exec/package-files";
@@ -63,17 +63,24 @@ export async function runAi(req: AiRequest): Promise<AiResponse> {
     { json, maxTokens: req.task === "explain" || req.task === "chat" ? 2048 : 8192 },
   );
 
-  if (!json) return { kind: "markdown", markdown: res.content, model: res.model };
+  if (!json) {
+    if (!res.content.trim()) throw new AiError("The model returned an empty answer. Try again.", 502);
+    return { kind: "markdown", markdown: res.content, model: res.model };
+  }
   const obj = parseJsonObject(res.content);
 
   if (req.task === "explain_error" || req.task === "tx_explain") {
-    return {
-      kind: "diagnosis",
-      explanation: typeof obj.explanation === "string" ? obj.explanation : "",
+    const d = {
+      kind: "diagnosis" as const,
+      explanation: typeof obj.explanation === "string" ? obj.explanation.trim() : "",
       probableCauses: strList(obj.probable_causes),
       suggestedFixes: strList(obj.suggested_fixes),
       model: res.model,
     };
+    if (!d.explanation && !d.probableCauses.length && !d.suggestedFixes.length) {
+      throw new AiError("The model returned no explanation. Try again.", 502);
+    }
+    return d;
   }
 
   if (req.task === "security") {

@@ -113,7 +113,8 @@ export async function realmState(net: GnoNetwork, pkgPath: string): Promise<{ en
       const r = await vm.eval(net, pkgPath, e.name).catch((err: Error) => ({ ok: false, data: "", errorMessage: err.message }) as AbciResult);
       if (r.ok) {
         e.value = r.data;
-        if (!e.type) e.type = typeFromEval(r.data) ?? "";
+        // Types declared in this package read as their local name (State, not gno.land/r/x/y.State).
+        if (!e.type) e.type = (typeFromEval(r.data) ?? "").replace(`${pkgPath}.`, "");
       } else e.error = r.errorMessage;
       if (r.ok && /avl\/v0\.Tree/.test(r.data)) {
         const sz = await vm.eval(net, pkgPath, `${e.name}.Size()`).catch(() => null);
