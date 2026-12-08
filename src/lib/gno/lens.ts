@@ -64,40 +64,62 @@ export interface StateEntry {
 
 const MAX_STATE_ENTRIES = 60;
 
+/** "(0 int)" → "int"; "(\"g1…\" .uverse.address)" → "address". */
+export function typeFromEval(out: string): string | undefined {
+  const m = /\s([^\s()]+)\)\s*$/.exec(out.trim());
+  return m ? m[1].replace(/^\.uverse\./, "") : undefined;
+}
+
+interface PkgJson {
+  names: string[];
+  values: { T?: { "@type"?: string } }[];
+}
+
 /**
- * Package-level state: declarations from vm/qdoc, values from vm/qeval. Both
- * queries are read-only. Note that ALL realm state is publicly readable
- * on-chain; "exported" only says whether other code can access it by name.
+ * Package-level state. Names come from vm/qpkg_json (every package-level
+ * value, unlike vm/qdoc which omits some unexported declarations), values
+ * and types from vm/qeval, and file/line/doc from vm/qdoc when available.
+ * All queries are read-only. ALL realm state is publicly readable on-chain;
+ * "exported" only says whether other code can reference it by name.
  */
 export async function realmState(net: GnoNetwork, pkgPath: string): Promise<{ entries: StateEntry[]; truncated: boolean } | AbciResult> {
-  const doc = await pkgDoc(net, pkgPath);
-  if ("ok" in doc) return doc;
-  const entries: StateEntry[] = [];
-  for (const group of doc.values ?? []) {
-    for (const v of group.values) {
-      entries.push({
-        name: v.name,
-        type: v.type || group.signature.replace(/^(var|const)\s+/, ""),
-        kind: group.const ? "const" : "var",
-        exported: /^[A-Z]/.test(v.name),
-        file: group.file,
-        line: Number(group.line) || 0,
-        doc: v.doc || group.doc || undefined,
-      });
-    }
-  }
-  const truncated = entries.length > MAX_STATE_ENTRIES;
-  const shown = entries.filter((e) => e.name !== "_").slice(0, MAX_STATE_ENTRIES);
+  const pj = await vm.pkgJson(net, pkgPath);
+  if (!pj.ok) return pj;
+  const parsed = JSON.parse(pj.data) as PkgJson;
+  const names = parsed.names.filter((n, i) => {
+    const t = parsed.values[i]?.T?.["@type"];
+    return !n.includes(".") && n !== "_" && t !== "/gno.FuncType" && t !== "/gno.TypeType";
+  });
+
+  const doc = await pkgDoc(net, pkgPath).catch(() => null);
+  const docByName = new Map<string, { group: DocValue; v: DocValue["values"][number] }>();
+  if (doc && !("ok" in doc)) for (const g of doc.values ?? []) for (const v of g.values) docByName.set(v.name, { group: g, v });
+
+  const truncated = names.length > MAX_STATE_ENTRIES;
+  const entries: StateEntry[] = names.slice(0, MAX_STATE_ENTRIES).map((name) => {
+    const d = docByName.get(name);
+    return {
+      name,
+      type: d?.v.type || "",
+      kind: d?.group.const ? "const" : "var",
+      exported: /^[A-Z]/.test(name),
+      file: d?.group.file ?? "",
+      line: Number(d?.group.line) || 0,
+      doc: d?.v.doc || d?.group.doc || undefined,
+    };
+  });
   await Promise.all(
-    shown.map(async (e) => {
+    entries.map(async (e) => {
       const r = await vm.eval(net, pkgPath, e.name).catch((err: Error) => ({ ok: false, data: "", errorMessage: err.message }) as AbciResult);
-      if (r.ok) e.value = r.data;
-      else e.error = r.errorMessage;
+      if (r.ok) {
+        e.value = r.data;
+        if (!e.type) e.type = typeFromEval(r.data) ?? "";
+      } else e.error = r.errorMessage;
       if (r.ok && /avl\/v0\.Tree/.test(r.data)) {
-        const s = await vm.eval(net, pkgPath, `${e.name}.Size()`).catch(() => null);
-        if (s?.ok) e.size = s.data;
+        const sz = await vm.eval(net, pkgPath, `${e.name}.Size()`).catch(() => null);
+        if (sz?.ok) e.size = sz.data;
       }
     }),
   );
-  return { entries: shown, truncated };
+  return { entries, truncated };
 }

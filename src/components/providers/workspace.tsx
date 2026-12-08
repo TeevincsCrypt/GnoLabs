@@ -2,7 +2,7 @@
 import * as React from "react";
 import { api, type Health } from "@/lib/client/api";
 import { NETWORKS, type GnoNetwork, type NetworkId } from "@/lib/gno/networks";
-import { updateSettings, useSettings } from "@/lib/store/settings";
+import { getSettings, updateSettings, useSettings } from "@/lib/store/settings";
 
 export interface NetworkStatus {
   chainId: string;
@@ -78,6 +78,9 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   }, [network.id]);
 
   React.useEffect(() => {
+    // During hydration the settings snapshot is the server default; wait for
+    // the stored network so we do not query the wrong RPC first.
+    if (network.id !== getSettings().network) return;
     setStatus(null);
     refreshStatus();
     const t = setInterval(() => {

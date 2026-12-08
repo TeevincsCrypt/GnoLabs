@@ -1,3 +1,5 @@
-export default function Overview() {
-  return <div className="p-6 text-sm text-muted">Overview</div>;
+import { Overview } from "@/components/overview/overview";
+
+export default function OverviewPage() {
+  return <Overview />;
 }
