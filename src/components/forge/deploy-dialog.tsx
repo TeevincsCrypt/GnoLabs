@@ -125,7 +125,10 @@ export function DeployDialog({
   const checksPassed = checks.lint?.status === "success" && checks.test?.status === "success";
   const failingTests = checks.test?.tests?.some((t) => t.status === "fail");
   const wrongNetwork = wallet.connected && wallet.chainId !== network.chainId;
-  const pathTaken = existing && existing !== "error" && existing.status !== "absent";
+  const meta = existing && existing !== "error" ? existing : null;
+  // A parked (inert) path accepts a resubmission from the address that submitted it.
+  const resubmit = meta?.status === "inert" && (!meta.creator || meta.creator === wallet.address);
+  const pathTaken = Boolean(meta && meta.status !== "absent" && !resubmit);
   const feeNum = typeof fee === "number" ? fee : NaN;
   const pkgName = packageNameOf(files, pkgPath);
   const nameMatches = pathCheck.name === pkgName;
@@ -137,7 +140,7 @@ export function DeployDialog({
   if (wrongNetwork) blockers.push(`Adena is on ${wallet.chainId}; switch it to ${network.chainId}.`);
   if (!pathCheck.ok) blockers.push(pathCheck.errors[0]);
   else if (!nameMatches) blockers.push(`The package is named "${pkgName}" but the path ends in "${pathCheck.name}". They must match.`);
-  if (pathTaken) blockers.push(`${pkgPath} already exists on ${network.name} (${(existing as PkgMeta).status}). Package paths are immutable: choose another name.`);
+  if (pathTaken) blockers.push(meta?.status === "inert" ? `${pkgPath} holds a parked package submitted by another address (${meta.creator}). Choose another path.` : `${pkgPath} already exists on ${network.name} (${meta?.status}). Package paths are immutable: choose another name.`);
   if (!health?.exec.available) blockers.push("The gno toolchain is unavailable, so the package cannot be checked before deployment.");
   else if (!checksPassed) blockers.push(checks.running ? "Pre-deploy checks are running." : "The package must compile and its tests must pass.");
   if (!Number.isFinite(feeNum) || feeNum <= 0) blockers.push("Set a gas fee.");
@@ -218,6 +221,7 @@ export function DeployDialog({
                     {pathCheck.ok && existing === null && <p className="flex items-center gap-1.5 text-[11px] text-muted"><Spinner className="size-3" />Checking path on {network.name}…</p>}
                     {existing && existing !== "error" && existing.status === "absent" && <p className="text-[11px] text-accent">Path is free on {network.name}.</p>}
                     {existing === "error" && <p className="text-[11px] text-warning">Could not check whether the path exists.</p>}
+                    {resubmit && <p className="text-[11px] text-warning">A parked package is waiting at this path{meta?.creator ? " from your address" : ""}. Deploying again replaces it{meta?.creator ? "" : "; the chain accepts this only from the address that submitted it"}.</p>}
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">

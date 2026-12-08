@@ -389,7 +389,7 @@ function parseTypes(file: ParsedFile, i: number): number {
     if (!name) return from + 1;
     let k = from + name.length;
     let depth = 0;
-    let bodyStart = k;
+    const bodyStart = k;
     while (k < masked.length) {
       const c = masked[k];
       if (c === "{") {

@@ -88,7 +88,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       if (document.visibilityState === "visible") refreshStatus();
     }, 20_000);
     return () => clearInterval(t);
-  }, [refreshStatus]);
+  }, [refreshStatus, network.id]);
 
   const value: WorkspaceCtx = {
     health, healthError, refreshHealth,

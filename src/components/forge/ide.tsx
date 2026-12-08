@@ -41,7 +41,7 @@ type BottomTab = "problems" | "output" | "tests" | "security" | "loop";
 
 export function ForgeIde({ projectId }: { projectId: string }) {
   const router = useRouter();
-  const { health, network } = useWorkspace();
+  const { health } = useWorkspace();
   const [loaded, setLoaded] = React.useState<"loading" | "missing" | "ok">("loading");
   const [project, setProject] = React.useState<Project | null>(null);
   const [files, setFiles] = React.useState<ProjectFile[]>([]);
@@ -72,7 +72,10 @@ export function ForgeIde({ projectId }: { projectId: string }) {
   const editorRef = React.useRef<CodeEditorHandle>(null);
   const aiRef = React.useRef<AiPanelHandle>(null);
   const reportRef = React.useRef<DevReport | null>(null);
-  reportRef.current = report;
+  // Async handlers read the latest report after awaiting.
+  React.useEffect(() => {
+    reportRef.current = report;
+  }, [report]);
 
   // ---------- load ----------
   React.useEffect(() => {

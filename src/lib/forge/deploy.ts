@@ -21,8 +21,9 @@ export function feeFor(gasWanted: number, gp: { gas: string; price: string } | n
   const per = gp ? Number(gp.gas) : 0;
   // Unknown gas price: the developer must enter the fee; GnoStudio does not guess.
   if (!gp || !m || !per) return null;
-  const exact = (gasWanted * Number(m[1])) / per;
-  return { fee: Math.ceil(exact * 1.1), basis: `chain gas price ${gp.price} per ${gp.gas} gas + 10% margin` };
+  // Integer arithmetic: ceil(gasWanted × price ÷ per × 1.1) without float drift.
+  const fee = Math.ceil((gasWanted * Number(m[1]) * 11) / (per * 10));
+  return { fee, basis: `chain gas price ${gp.price} per ${gp.gas} gas + 10% margin` };
 }
 
 export function gnokeyCommand(opts: { net: GnoNetwork; pkgPath: string; gasWanted: number; fee: number; keyName?: string; simulateOnly?: boolean }): string {

@@ -282,7 +282,7 @@ function RenderTab({ network, path }: { network: GnoNetwork; path: string }) {
 function SourceTab({ network, path, files }: { network: GnoNetwork; path: string; files: Load<string[]> }) {
   const [selected, setSelected] = React.useState<string | null>(null);
   const [search, setSearch] = React.useState("");
-  const list = files.state === "ok" ? files.data : [];
+  const list = React.useMemo(() => (files.state === "ok" ? files.data : []), [files]);
   React.useEffect(() => {
     if (!selected && list.length) setSelected(list.find((f) => f.endsWith(".gno") && !f.endsWith("_test.gno")) ?? list[0]);
   }, [list, selected]);
