@@ -49,12 +49,31 @@ export function Field({ label, children, mono, className }: { label: string; chi
  * Markdown without raw HTML (react-markdown escapes it by default). Links
  * open in a new tab; relative realm links are left as plain text targets.
  */
-export function Markdown({ children, className, onLink }: { children: string; className?: string; onLink?: (href: string) => boolean }) {
+/** GitHub-style heading anchor: lower case, punctuation dropped, spaces to dashes. */
+export function headingSlug(text: string): string {
+  return text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
+}
+
+function textOf(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) return textOf(node.props.children);
+  return "";
+}
+
+function heading(Tag: "h1" | "h2" | "h3") {
+  return function Heading({ children }: { children?: React.ReactNode }) {
+    return <Tag id={headingSlug(textOf(children))}>{children}</Tag>;
+  };
+}
+
+export function Markdown({ children, className, onLink, anchors }: { children: string; className?: string; onLink?: (href: string) => boolean; anchors?: boolean }) {
   return (
     <div className={cn("prose-gno", className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          ...(anchors ? { h1: heading("h1"), h2: heading("h2"), h3: heading("h3") } : {}),
           a: ({ href, children }) => (
             <a
               href={href}
