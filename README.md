@@ -32,7 +32,7 @@ npm install
 cp .env.example .env.local
 toolchain/install-gno.sh /opt/gno-onyx   # gno toolchain pinned to Onyx's release
 # add GNO_BIN, GNOROOT (printed by the script) and GROQ_API_KEY to .env.local
-npm run dev                              # http://localhost:3000
+npm run dev                              # http://localhost:3000 (landing), /overview (workspace)
 ```
 
 Or with Docker: `docker build -t gnostudio . && docker run -p 3000:3000 gnostudio`.

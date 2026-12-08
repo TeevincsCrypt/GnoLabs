@@ -60,7 +60,7 @@ export function LoopView({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <ol className="grid gap-px bg-border sm:grid-cols-2 xl:grid-cols-5">
           {report.steps.map((s, i) => (
-            <li key={s.id} className={cn("flex items-start gap-2 bg-surface px-3 py-2.5", s.status === "running" && "bg-info-muted/20")}>
+            <li key={s.id} className={cn("flex items-start gap-2 bg-surface px-3 py-2.5", s.status === "running" && "bg-info-muted")}>
               <StepIcon status={s.status} />
               <div className="min-w-0">
                 <div className="text-xs font-medium"><span className="mr-1 text-subtle">{i + 1}.</span>{s.label}</div>
@@ -73,7 +73,7 @@ export function LoopView({
           <div className="border-t border-border p-3 text-xs">
             <div className="mb-1.5 font-medium">Retest comparison</div>
             <div className="grid gap-1 sm:grid-cols-2">
-              <div><span className="text-accent">Fixed:</span> {report.retestComparison.fixed.join(", ") || "none"}</div>
+              <div><span className="text-success">Fixed:</span> {report.retestComparison.fixed.join(", ") || "none"}</div>
               <div><span className="text-danger">Still failing:</span> {report.retestComparison.stillFailing.join(", ") || "none"}</div>
               <div><span className="text-warning">Newly failing:</span> {report.retestComparison.newlyFailing.join(", ") || "none"}</div>
               <div><span className="text-muted">Still passing:</span> {report.retestComparison.stillPassing}</div>

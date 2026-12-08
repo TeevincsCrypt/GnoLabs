@@ -22,6 +22,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated copy of monaco-editor (scripts/copy-monaco.mjs).
+    "public/monaco/**",
   ]),
 ]);
 

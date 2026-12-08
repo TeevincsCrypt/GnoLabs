@@ -134,7 +134,7 @@ function TxDetails({ tx, aiConfigured, ai, onExplain }: {
       <div className="space-y-4">
         <Card>
           <CardHeader
-            icon={e.success ? <CheckCircle2 className="text-accent" /> : <XCircle className="text-danger" />}
+            icon={e.success ? <CheckCircle2 className="text-success" /> : <XCircle className="text-danger" />}
             title={<span className="flex items-center gap-2">Confirmed facts {e.success ? <Badge tone="success">success</Badge> : <Badge tone="danger">failed</Badge>}</span>}
             description={`Read from ${tx.network.name} (${tx.network.chainId}) RPC`}
           />
@@ -173,7 +173,7 @@ function TxDetails({ tx, aiConfigured, ai, onExplain }: {
               {tx.source && (
                 <div>
                   <div className="mb-1 flex items-center gap-1.5 text-xs text-muted"><FileWarning className="size-3.5" />Failing line (source read from chain)</div>
-                  <pre className="overflow-x-auto rounded border border-border bg-[#0b0b0e] py-1.5 font-mono text-[12px] leading-[18px]">
+                  <pre className="overflow-x-auto rounded border border-border bg-code py-1.5 font-mono text-[12px] leading-[18px]">
                     {tx.source.lines.map((l, i) => {
                       const n = tx.source!.startLine + i;
                       return (
@@ -247,7 +247,7 @@ function TxDetails({ tx, aiConfigured, ai, onExplain }: {
         <Card>
           <details>
             <summary className="cursor-pointer px-4 py-3 text-xs font-medium">Raw execution log</summary>
-            <pre className="max-h-96 overflow-auto border-t border-border bg-[#0b0b0e] p-3 font-mono text-[11px] whitespace-pre-wrap">{e.log || "(empty)"}</pre>
+            <pre className="max-h-96 overflow-auto border-t border-border bg-code p-3 font-mono text-[11px] whitespace-pre-wrap">{e.log || "(empty)"}</pre>
           </details>
         </Card>
         {tx.network.webUrl && (

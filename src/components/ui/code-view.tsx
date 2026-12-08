@@ -1,17 +1,20 @@
 "use client";
-import { Editor } from "@/lib/client/monaco";
+import { defineThemes, Editor } from "@/lib/client/monaco";
+import { useSettings } from "@/lib/store/settings";
 import { languageFor } from "@/lib/forge/projects";
 import { LoadingBlock } from "./spinner";
 
 
 /** Read-only syntax-highlighted code (Monaco), used for on-chain source. */
 export function CodeView({ path, value, height = "100%", line }: { path: string; value: string; height?: string | number; line?: number }) {
+  const { editorTheme } = useSettings();
   return (
     <Editor
       path={`file:///readonly/${path}`}
       language={languageFor(path)}
       value={value}
-      theme="vs-dark"
+      theme={editorTheme}
+      beforeMount={defineThemes}
       height={height}
       loading={<LoadingBlock label="Loading viewer…" />}
       onMount={(ed) => {

@@ -28,10 +28,10 @@ export function ErrorState({ title = "Something went wrong", message, action, cl
 
 export function Notice({ tone = "info", children, className, icon }: { tone?: "info" | "warning" | "success" | "danger"; children: React.ReactNode; className?: string; icon?: React.ReactNode }) {
   const tones = {
-    info: "border-info/25 bg-info-muted/40 text-info",
-    warning: "border-warning/25 bg-warning-muted/40 text-warning",
-    success: "border-accent/25 bg-accent-muted/40 text-accent",
-    danger: "border-danger/25 bg-danger-muted/40 text-danger",
+    info: "border-info/25 bg-info-muted text-info",
+    warning: "border-warning/25 bg-warning-muted text-warning",
+    success: "border-success/25 bg-success-muted text-success",
+    danger: "border-danger/25 bg-danger-muted text-danger",
   };
   return (
     <div className={cn("flex items-start gap-2 rounded-md border px-3 py-2 text-xs", tones[tone], className)}>

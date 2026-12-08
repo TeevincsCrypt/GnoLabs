@@ -159,7 +159,7 @@ export function Overview() {
                 return (
                   <Link key={r.id} href={`/forge/${r.projectId}`} className="flex items-center gap-3 px-4 py-2 text-xs hover:bg-hover/30">
                     <span className="min-w-0 flex-1 truncate">{r.projectName}</span>
-                    <span className="text-accent">{passed} passed</span>
+                    <span className="text-success">{passed} passed</span>
                     {failed > 0 && <span className="text-danger">{failed} failed</span>}
                     {r.deployment && <DeployStatusBadge status={r.deployment.status} />}
                     <span className="text-subtle">{timeAgo(r.createdAt)}</span>

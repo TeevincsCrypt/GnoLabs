@@ -219,7 +219,7 @@ export function DeployDialog({
                     <Input id="pkgpath" value={pkgPath} onChange={(e) => setPkgPath(e.target.value.trim())} className="font-mono text-[12px]" disabled={phase === "signing"} />
                     {wallet.address && !namespace.ok && pathCheck.ok && <p className="text-[11px] text-warning">{namespace.reason} The chain rejects paths you do not own.</p>}
                     {pathCheck.ok && existing === null && <p className="flex items-center gap-1.5 text-[11px] text-muted"><Spinner className="size-3" />Checking path on {network.name}…</p>}
-                    {existing && existing !== "error" && existing.status === "absent" && <p className="text-[11px] text-accent">Path is free on {network.name}.</p>}
+                    {existing && existing !== "error" && existing.status === "absent" && <p className="text-[11px] text-success">Path is free on {network.name}.</p>}
                     {existing === "error" && <p className="text-[11px] text-warning">Could not check whether the path exists.</p>}
                     {resubmit && <p className="text-[11px] text-warning">A parked package is waiting at this path{meta?.creator ? " from your address" : ""}. Deploying again replaces it{meta?.creator ? "" : "; the chain accepts this only from the address that submitted it"}.</p>}
                   </div>
@@ -284,7 +284,7 @@ export function DeployDialog({
                   )}
                   {error && <ErrorState title="Not deployed" message={error} />}
                   <Button variant="primary" size="lg" className="w-full" disabled={blockers.length > 0 || !authorized || phase === "signing"} onClick={submit}>
-                    {phase === "signing" ? <><Spinner className="text-black" />Waiting for Adena approval…</> : <><Rocket />Review &amp; sign in Adena</>}
+                    {phase === "signing" ? <><Spinner className="text-white" />Waiting for Adena approval…</> : <><Rocket />Review &amp; sign in Adena</>}
                   </Button>
                 </div>
               </div>
@@ -305,7 +305,7 @@ function DeployResult({ record, live, network }: { record: DeploymentRecord; liv
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 text-sm font-medium">
-        {ok ? <CheckCircle2 className="size-4 text-accent" /> : <XCircle className="size-4 text-danger" />}
+        {ok ? <CheckCircle2 className="size-4 text-success" /> : <XCircle className="size-4 text-danger" />}
         {ok ? "Transaction committed" : "Transaction failed"}
         <DeployStatusBadge status={record.status} />
       </div>
@@ -355,7 +355,7 @@ function GnokeyGuide({ network, pkgPath, gasWanted, fee }: { network: { chainId:
 function CodeBlock({ code }: { code: string }) {
   return (
     <div className="relative mt-1.5">
-      <pre className="overflow-x-auto rounded-md border border-border bg-[#0b0b0e] p-3 pr-10 font-mono text-[11.5px] leading-relaxed">{code}</pre>
+      <pre className="overflow-x-auto rounded-md border border-border bg-code p-3 pr-10 font-mono text-[11.5px] leading-relaxed">{code}</pre>
       <CopyButton text={code} className="absolute right-1.5 top-1.5" />
     </div>
   );

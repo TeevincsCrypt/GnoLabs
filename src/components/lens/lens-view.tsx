@@ -266,7 +266,7 @@ function RenderTab({ network, path }: { network: GnoNetwork; path: string }) {
         {r.state === "loading" && <LoadingBlock label="Calling vm/qrender…" className="px-0" />}
         {r.state === "error" && <ErrorState title="Render failed" message={r.error.includes("not declared") || r.error.includes("Render") ? `${r.error} (the package may not define Render)` : r.error} />}
         {r.state === "ok" && (r.data.trim() === "" ? <div className="text-xs text-muted">Render returned an empty string.</div> : raw ? (
-          <pre className="overflow-auto whitespace-pre-wrap rounded border border-border bg-[#0b0b0e] p-3 font-mono text-xs">{r.data}</pre>
+          <pre className="overflow-auto whitespace-pre-wrap rounded border border-border bg-code p-3 font-mono text-xs">{r.data}</pre>
         ) : (
           <Markdown onLink={(href) => {
             // Render links like "/r/foo:bar" or ":bar" stay inside the lens.
@@ -380,7 +380,7 @@ function CallCommand({ network, path, f }: { network: GnoNetwork; path: string; 
   ].join("\n");
   return (
     <div className="relative mt-1.5">
-      <pre className="overflow-x-auto rounded border border-border bg-[#0b0b0e] p-2.5 pr-9 font-mono text-[11px]">{cmd}</pre>
+      <pre className="overflow-x-auto rounded border border-border bg-code p-2.5 pr-9 font-mono text-[11px]">{cmd}</pre>
       <CopyButton text={cmd} className="absolute right-1 top-1" />
       <p className="mt-1 text-[11px] text-subtle">Gas values are placeholders: simulate first with <code className="font-mono">-simulate only</code>.</p>
     </div>

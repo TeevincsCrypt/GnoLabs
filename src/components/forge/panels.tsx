@@ -55,7 +55,7 @@ export function OutputView({ runs, running }: { runs: ExecResult[]; running?: st
           </div>
           {r.message && <Notice tone={r.status === "success" ? "info" : "warning"} className="mb-1.5">{r.message}</Notice>}
           {(r.stdout || r.stderr) ? (
-            <pre className="max-h-72 overflow-auto rounded border border-border bg-[#0b0b0e] p-2 font-mono text-[11.5px] leading-relaxed text-fg/90 whitespace-pre-wrap">
+            <pre className="max-h-72 overflow-auto rounded border border-border bg-code p-2 font-mono text-[11.5px] leading-relaxed text-fg/90 whitespace-pre-wrap">
               {r.stdout}
               {r.stderr && <span className="text-danger/90">{r.stdout ? "\n" : ""}{r.stderr}</span>}
             </pre>
@@ -78,7 +78,7 @@ export function TestsView({ result, onOpenTest }: { result?: ExecResult; onOpenT
     <div>
       <div className="flex items-center gap-3 border-b border-border px-3 py-1.5 text-xs">
         <ExecStatusBadge status={result.status} action="test" />
-        <span className="text-accent">{pass} passed</span>
+        <span className="text-success">{pass} passed</span>
         <span className={fail ? "text-danger" : "text-muted"}>{fail} failed</span>
         <span className="text-subtle">{result.durationMs} ms</span>
       </div>
@@ -91,12 +91,12 @@ export function TestsView({ result, onOpenTest }: { result?: ExecResult; onOpenT
             onClick={() => setOpen((s) => { const n = new Set(s); if (n.has(t.name)) n.delete(t.name); else n.add(t.name); return n; })}
           >
             {t.output ? (open.has(t.name) ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />) : <span className="w-3" />}
-            {t.status === "pass" ? <CheckCircle2 className="size-3.5 text-accent" /> : t.status === "fail" ? <XCircle className="size-3.5 text-danger" /> : <MinusCircle className="size-3.5 text-muted" />}
+            {t.status === "pass" ? <CheckCircle2 className="size-3.5 text-success" /> : t.status === "fail" ? <XCircle className="size-3.5 text-danger" /> : <MinusCircle className="size-3.5 text-muted" />}
             <span className="font-mono">{t.name}</span>
             {onOpenTest && <span className="text-[10px] text-subtle underline-offset-2 hover:underline" onClick={(e) => { e.stopPropagation(); onOpenTest(t.name); }}>open</span>}
             <span className="ml-auto font-mono text-[11px] text-subtle">{t.gas !== undefined ? `${t.gas.toLocaleString()} gas · ` : ""}{t.durationMs !== undefined ? `${t.durationMs} ms` : ""}</span>
           </button>
-          {t.output && open.has(t.name) && <pre className="mx-3 mb-2 overflow-auto rounded border border-border bg-[#0b0b0e] p-2 font-mono text-[11px] whitespace-pre-wrap text-fg/90">{t.output}</pre>}
+          {t.output && open.has(t.name) && <pre className="mx-3 mb-2 overflow-auto rounded border border-border bg-code p-2 font-mono text-[11px] whitespace-pre-wrap text-fg/90">{t.output}</pre>}
         </div>
       ))}
     </div>
@@ -124,7 +124,7 @@ export function FindingCard({ f, onOpen }: { f: SecurityFinding; onOpen?: (file:
       </button>
       {open && (
         <div className="space-y-2 px-8 pb-3 text-xs">
-          {f.snippet && <pre className="overflow-auto rounded border border-border bg-[#0b0b0e] px-2 py-1 font-mono text-[11.5px]">{f.line}  {f.snippet}</pre>}
+          {f.snippet && <pre className="overflow-auto rounded border border-border bg-code px-2 py-1 font-mono text-[11.5px]">{f.line}  {f.snippet}</pre>}
           <div><div className="mb-0.5 font-medium text-muted">Why it matters</div><Markdown>{f.explanation}</Markdown></div>
           <div><div className="mb-0.5 font-medium text-muted">Remediation</div><Markdown>{f.remediation}</Markdown></div>
           {f.reference && <div className="text-[11px] text-subtle">Reference: {f.reference}</div>}
@@ -170,7 +170,7 @@ export function DiagnosisView({ d }: { d: { explanation: string; probableCauses:
 
 export function StepIcon({ status }: { status: string }) {
   switch (status) {
-    case "success": return <CheckCircle2 className="size-4 text-accent" />;
+    case "success": return <CheckCircle2 className="size-4 text-success" />;
     case "failure": return <XCircle className="size-4 text-danger" />;
     case "running": return <Spinner className="size-4 text-info" />;
     case "blocked": return <AlertTriangle className="size-4 text-warning" />;

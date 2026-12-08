@@ -568,7 +568,7 @@ export function ForgeIde({ projectId }: { projectId: string }) {
             {tabs.map((t) => (
               <div
                 key={t}
-                className={cn("group flex cursor-pointer items-center gap-1.5 border-r border-border px-3 text-xs", t === active ? "bg-[#0b0b0e] text-fg" : "text-muted hover:text-fg")}
+                className={cn("group flex cursor-pointer items-center gap-1.5 border-r border-border px-3 text-xs", t === active ? "bg-panel text-fg" : "text-muted hover:text-fg")}
                 onClick={() => setActive(t)}
                 onAuxClick={(e) => e.button === 1 && closeTab(t)}
               >

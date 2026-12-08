@@ -21,7 +21,7 @@ export function CopyButton({ text, className, label }: { text: string; className
         }
       }}
     >
-      {done ? <Check className="text-accent" /> : <Copy />}
+      {done ? <Check className="text-success" /> : <Copy />}
       {label}
     </Button>
   );
@@ -96,12 +96,12 @@ export function Markdown({ children, className, onLink, anchors }: { children: s
 
 export function PageHeader({ title, description, actions, icon }: { title: string; description?: React.ReactNode; actions?: React.ReactNode; icon?: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border px-6 py-4">
-      <div className="flex items-center gap-3">
-        {icon && <div className="rounded-md border border-border bg-panel p-1.5 text-accent [&_svg]:size-4">{icon}</div>}
+    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border bg-gradient-to-b from-surface to-white px-6 py-6">
+      <div className="flex items-center gap-3.5">
+        {icon && <div className="rounded-xl bg-ink p-2 text-white shadow-sm [&_svg]:size-[18px]">{icon}</div>}
         <div>
-          <h1 className="text-base font-semibold tracking-tight">{title}</h1>
-          {description && <p className="mt-0.5 text-xs text-muted">{description}</p>}
+          <h1 className="text-xl font-bold tracking-tight">{title}</h1>
+          {description && <p className="mt-0.5 text-[13px] text-muted">{description}</p>}
         </div>
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}

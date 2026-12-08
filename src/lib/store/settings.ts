@@ -7,7 +7,7 @@ export interface Settings {
   /** sent as x-gnostudio-exec-token when the server requires it */
   execToken: string;
   editorFontSize: number;
-  editorTheme: "gnostudio-dark" | "vs-dark" | "hc-black";
+  editorTheme: "gnostudio-light" | "gnostudio-dark" | "vs-dark" | "hc-black";
   wordWrap: boolean;
   /** default gas-wanted for deployments */
   deployGasWanted: number;
@@ -18,7 +18,7 @@ export const DEFAULT_SETTINGS: Settings = {
   network: "onyx",
   execToken: "",
   editorFontSize: 13,
-  editorTheme: "gnostudio-dark",
+  editorTheme: "gnostudio-light",
   wordWrap: false,
   deployGasWanted: 50_000_000,
   aiEnabled: true,

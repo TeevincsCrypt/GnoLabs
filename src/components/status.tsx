@@ -64,6 +64,6 @@ export function DeployStatusBadge({ status }: { status: DeploymentRecord["status
 }
 
 export function Dot({ tone }: { tone: "ok" | "warn" | "err" | "idle" }) {
-  const c = { ok: "bg-accent", warn: "bg-warning", err: "bg-danger", idle: "bg-subtle" }[tone];
+  const c = { ok: "bg-success", warn: "bg-warning", err: "bg-danger", idle: "bg-subtle" }[tone];
   return <span className={`inline-block size-1.5 shrink-0 rounded-full ${c}`} />;
 }

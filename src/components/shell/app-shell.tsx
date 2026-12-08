@@ -10,7 +10,7 @@ import { TooltipProvider } from "../ui/tooltip";
 
 function PageTitle() {
   const pathname = usePathname();
-  const current = NAV.find((n) => (n.href === "/" ? pathname === "/" : pathname.startsWith(n.href)));
+  const current = NAV.find((n) => pathname === n.href || pathname.startsWith(`${n.href}/`));
   return <>{current?.label}</>;
 }
 
@@ -26,7 +26,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
             </div>
           </div>
-          <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { background: "#18181d", border: "1px solid #24242b", color: "#ececf0", fontSize: 13 } }} />
+          <Toaster theme="light" position="bottom-right" toastOptions={{ style: { background: "#ffffff", border: "1px solid #ece7ea", color: "#150b14", fontSize: 13, boxShadow: "0 8px 24px rgba(21,11,20,0.08)" } }} />
         </WalletProvider>
       </WorkspaceProvider>
     </TooltipProvider>

@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Editor, type Monaco, type OnMount } from "@/lib/client/monaco";
+import { defineThemes, Editor, type Monaco, type OnMount } from "@/lib/client/monaco";
 import type { editor as MonacoEditor } from "monaco-editor";
 import { languageFor } from "@/lib/forge/projects";
 import type { Diagnostic } from "@/lib/types";
@@ -8,37 +8,6 @@ import { useSettings } from "@/lib/store/settings";
 import { LoadingBlock } from "../ui/spinner";
 
 // Monaco is self-hosted from /public/monaco (copied by scripts/copy-monaco.mjs).
-
-let themeDefined = false;
-function defineTheme(monaco: Monaco) {
-  if (themeDefined) return;
-  themeDefined = true;
-  monaco.editor.defineTheme("gnostudio-dark", {
-    base: "vs-dark",
-    inherit: true,
-    rules: [
-      { token: "comment", foreground: "6b6b76", fontStyle: "italic" },
-      { token: "keyword", foreground: "c792ea" },
-      { token: "string", foreground: "9ece6a" },
-      { token: "number", foreground: "f0b44c" },
-      { token: "type", foreground: "5ee0a6" },
-    ],
-    colors: {
-      "editor.background": "#0b0b0e",
-      "editor.foreground": "#e4e4ea",
-      "editorLineNumber.foreground": "#3c3c46",
-      "editorLineNumber.activeForeground": "#9a9aa6",
-      "editor.lineHighlightBackground": "#14141a",
-      "editor.selectionBackground": "#2a4a3c",
-      "editorCursor.foreground": "#3fcf8e",
-      "editorIndentGuide.background1": "#1c1c22",
-      "editorWidget.background": "#131317",
-      "editorWidget.border": "#24242b",
-      "editorGutter.background": "#0b0b0e",
-      "scrollbarSlider.background": "#2c2c3466",
-    },
-  });
-}
 
 export const MODEL_PREFIX = "file:///gnostudio/";
 export const modelUri = (projectId: string, path: string) => `${MODEL_PREFIX}${projectId}/${path}`;
@@ -128,7 +97,7 @@ export const CodeEditor = React.forwardRef<
       language={languageFor(path)}
       value={value}
       theme={settings.editorTheme}
-      beforeMount={defineTheme}
+      beforeMount={defineThemes}
       onMount={onMount}
       onChange={(v) => onChange(v ?? "")}
       loading={<LoadingBlock label="Loading editor…" />}

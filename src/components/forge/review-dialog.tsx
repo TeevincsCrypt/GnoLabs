@@ -84,9 +84,9 @@ export function ReviewDialog({
                           setSelected(n);
                         }}
                       />
-                      {isNew ? <FilePlus2 className="size-3.5 text-accent" /> : <FileCode2 className="size-3.5 text-muted" />}
+                      {isNew ? <FilePlus2 className="size-3.5 text-success" /> : <FileCode2 className="size-3.5 text-muted" />}
                       <span className="min-w-0 flex-1 truncate font-mono">{f.path}</span>
-                      <span className="font-mono text-[10px] text-accent">+{s.add}</span>
+                      <span className="font-mono text-[10px] text-success">+{s.add}</span>
                       <span className="font-mono text-[10px] text-danger">-{s.del}</span>
                     </label>
                   );

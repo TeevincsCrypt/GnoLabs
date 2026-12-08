@@ -11,9 +11,10 @@ the toolchain, the AI provider or the chain; nothing is staged.
 - Adena installed, on Onyx, funded from the faucet (≥ 1 GNOT is plenty).
 - An empty browser profile, so the Overview starts clean.
 
-## 1. Overview (20 s)
+## 1. Landing and Overview (20 s)
 
-Open **Overview**. Point out the toolchain card (real `gno version`), the AI
+Open `/` for the landing page, then **Open workspace** to reach
+**Overview** (`/overview`). Point out the toolchain card (real `gno version`), the AI
 card, the wallet card and the live Onyx card (block height and gas price
 read from the RPC).
 

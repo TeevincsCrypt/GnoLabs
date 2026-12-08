@@ -72,7 +72,7 @@ export function SettingsView() {
               <Input type="number" min={10} max={22} value={s.editorFontSize} onChange={(e) => updateSettings({ editorFontSize: Math.min(22, Math.max(10, Number(e.target.value) || 13)) })} className="w-24" />
             </Row>
             <Row label="Theme">
-              <Select value={s.editorTheme} onValueChange={(v) => updateSettings({ editorTheme: v as typeof s.editorTheme })} options={[{ value: "gnostudio-dark", label: `${BRAND.product} dark` }, { value: "vs-dark", label: "VS Dark" }, { value: "hc-black", label: "High contrast" }]} className="w-56" />
+              <Select value={s.editorTheme} onValueChange={(v) => updateSettings({ editorTheme: v as typeof s.editorTheme })} options={[{ value: "gnostudio-light", label: `${BRAND.product} light` }, { value: "gnostudio-dark", label: `${BRAND.product} ink (dark)` }, { value: "vs-dark", label: "VS Dark" }, { value: "hc-black", label: "High contrast" }]} className="w-56" />
             </Row>
             <Row label="Word wrap">
               <label className="flex items-center gap-2 text-xs"><input type="checkbox" className="accent-[var(--color-accent)]" checked={s.wordWrap} onChange={(e) => updateSettings({ wordWrap: e.target.checked })} />Wrap long lines</label>

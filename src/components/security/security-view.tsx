@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
-import { Editor } from "@/lib/client/monaco";
+import { defineThemes, Editor } from "@/lib/client/monaco";
+import { useSettings } from "@/lib/store/settings";
 import { Bot, ListChecks, Play, ShieldCheck } from "lucide-react";
 import { analyze, RULES } from "@/lib/analyzer";
 import { api } from "@/lib/client/api";
@@ -48,6 +49,7 @@ const SEV: Severity[] = ["critical", "high", "medium", "low", "info"];
 
 export function SecurityView() {
   const { health } = useWorkspace();
+  const { editorTheme } = useSettings();
   const projects = useStored(listProjects, ["projects"], [] as Project[]);
   const [source, setSource] = React.useState<"paste" | "project">("paste");
   const [code, setCode] = React.useState(SAMPLE);
@@ -125,7 +127,8 @@ export function SecurityView() {
                   value={code}
                   onChange={(v) => setCode(v ?? "")}
                   language="go"
-                  theme="vs-dark"
+                  theme={editorTheme}
+                  beforeMount={defineThemes}
                   path="file:///security/paste.gno"
                   loading={<LoadingBlock label="Loading editor…" />}
                   options={{ minimap: { enabled: false }, fontSize: 12.5, scrollBeyondLastLine: false, automaticLayout: true, tabSize: 4, insertSpaces: false }}

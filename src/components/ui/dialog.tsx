@@ -13,7 +13,7 @@ export const DialogClose = D.Close;
 export function DialogContent({ className, children, title, description, wide }: { className?: string; children: React.ReactNode; title: string; description?: React.ReactNode; wide?: boolean }) {
   return (
     <D.Portal>
-      <D.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px]" />
+      <D.Overlay className="fixed inset-0 z-50 bg-ink/25 backdrop-blur-[2px]" />
       <D.Content
         className={cn(
           "fixed left-1/2 top-1/2 z-50 max-h-[88vh] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-border bg-panel shadow-2xl outline-none",
@@ -55,7 +55,7 @@ export function ConfirmDialog({
   return (
     <AD.Root open={open} onOpenChange={onOpenChange}>
       <AD.Portal>
-        <AD.Overlay className="fixed inset-0 z-50 bg-black/60" />
+        <AD.Overlay className="fixed inset-0 z-50 bg-ink/25 backdrop-blur-[2px]" />
         <AD.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-panel p-5 shadow-2xl">
           <AD.Title className="text-sm font-semibold">{title}</AD.Title>
           <AD.Description asChild>

@@ -99,7 +99,7 @@ export function WalletMenu() {
           <div className="flex justify-between"><span className="text-muted">Wallet network</span><span>{walletNetworkLabel(w.chainId)} <span className="font-mono text-subtle">({w.chainId})</span></span></div>
           <div className="flex justify-between"><span className="text-muted">Balance (from wallet)</span><span className="font-mono">{formatUgnot(ugnotFromCoins(w.coins))}</span></div>
           {wrong && (
-            <div className="rounded border border-warning/30 bg-warning-muted/40 p-2 text-warning">
+            <div className="rounded border border-warning/30 bg-warning-muted p-2 text-warning">
               Adena is on {walletNetworkLabel(w.chainId)}, but GnoStudio is set to {network.name} ({network.chainId}).
             </div>
           )}
@@ -121,8 +121,8 @@ export function WalletMenu() {
 
 export function Topbar({ title }: { title?: React.ReactNode }) {
   return (
-    <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-4">
-      <div className="min-w-0 truncate text-[13px] text-muted">{title}</div>
+    <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-white/80 px-5 backdrop-blur">
+      <div className="min-w-0 truncate text-[14px] font-semibold text-fg">{title}</div>
       <div className="flex items-center gap-2">
         <NetworkMenu />
         <WalletMenu />

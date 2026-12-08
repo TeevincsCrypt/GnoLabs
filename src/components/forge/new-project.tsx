@@ -58,7 +58,7 @@ export function NewProjectDialog({ open, onOpenChange, initialTemplate }: { open
                 type="button"
                 key={t.id}
                 onClick={() => setTemplateId(t.id)}
-                className={cn("rounded-md border p-3 text-left transition-colors cursor-pointer", templateId === t.id ? "border-accent/60 bg-accent-muted/30" : "border-border hover:border-border-strong hover:bg-hover/40")}
+                className={cn("rounded-md border p-3 text-left transition-colors cursor-pointer", templateId === t.id ? "border-accent/60 bg-accent-muted" : "border-border hover:border-border-strong hover:bg-hover/40")}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[13px] font-medium">{t.title}</span>

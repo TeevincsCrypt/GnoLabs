@@ -25,7 +25,7 @@ Deploy dialog ── Adena DoContract (user signs in the wallet) ──▶ chain
 
 | Path | What lives there |
 |---|---|
-| `src/app/` | Pages (Overview, GnoForge, GnoLens, Debugger, Security, Deployments, Docs, Settings) and API route handlers. |
+| `src/app/` | `page.tsx` is the public landing page at `/`. The `(workspace)` route group holds the app pages, which share the sidebar shell: Overview (`/overview`), GnoForge, GnoLens, Debugger, Security, Deployments, Docs, Settings. `api/` holds the route handlers. |
 | `src/components/` | UI. `forge/` is the IDE, `lens/`, `debugger/`, `security/`, `deployments/`, `overview/`, `settings/` are the other screens, `ui/` the design system, `shell/` the sidebar and top bar, `providers/` workspace and wallet state. |
 | `src/lib/exec/` | Execution adapter: path and size limits, the local runner, output parsers. |
 | `src/lib/gno/` | Network definitions, JSON-RPC client, tx decoding and execution parsing, indexer queries, GnoLens queries, package path rules, the validator. |

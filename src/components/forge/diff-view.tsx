@@ -53,7 +53,7 @@ export function DiffView({ before, after, className }: { before: string; after: 
   const r = React.useMemo(() => rows(before, after), [before, after]);
   if (before === after) return <div className="px-3 py-2 text-xs text-muted">No changes.</div>;
   return (
-    <div className={cn("overflow-auto rounded-md border border-border bg-[#0b0b0e] font-mono text-[12px] leading-[18px]", className)}>
+    <div className={cn("overflow-auto rounded-md border border-border bg-code font-mono text-[12px] leading-[18px]", className)}>
       <table className="w-full border-collapse">
         <tbody>
           {r.map((row, i) =>
@@ -62,11 +62,11 @@ export function DiffView({ before, after, className }: { before: string; after: 
                 <td colSpan={3} className="px-3 py-0.5 text-[11px]">⋯ {row.text}</td>
               </tr>
             ) : (
-              <tr key={i} className={row.kind === "add" ? "bg-accent/10" : row.kind === "del" ? "bg-danger/10" : ""}>
+              <tr key={i} className={row.kind === "add" ? "bg-success/10" : row.kind === "del" ? "bg-danger/10" : ""}>
                 <td className="w-10 select-none px-2 text-right text-subtle">{row.oldNo ?? ""}</td>
                 <td className="w-10 select-none px-2 text-right text-subtle">{row.newNo ?? ""}</td>
                 <td className="whitespace-pre px-2">
-                  <span className={cn("mr-2 select-none", row.kind === "add" ? "text-accent" : row.kind === "del" ? "text-danger" : "text-subtle")}>
+                  <span className={cn("mr-2 select-none", row.kind === "add" ? "text-success" : row.kind === "del" ? "text-danger" : "text-subtle")}>
                     {row.kind === "add" ? "+" : row.kind === "del" ? "-" : " "}
                   </span>
                   {row.text.replace(/\t/g, "    ")}
