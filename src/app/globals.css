@@ -87,5 +87,6 @@ body {
 .prose-gno table { border-collapse: collapse; margin: 0.7em 0; font-size: 0.8125rem; display: block; overflow-x: auto; }
 .prose-gno th, .prose-gno td { border: 1px solid var(--color-border); padding: 0.35em 0.6em; text-align: left; }
 .prose-gno th { background: var(--color-surface); font-weight: 600; }
+.prose-gno td:first-child { white-space: nowrap; }
 .prose-gno hr { border-color: var(--color-border); margin: 1em 0; }
 .prose-gno img { max-width: 100%; }
