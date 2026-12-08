@@ -382,7 +382,13 @@ export function ForgeIde({ projectId }: { projectId: string }) {
       const next: DevReport = {
         ...cur, retestLint: lint, retest: test,
         retestComparison: { ...cmp, compileBefore: cur.lint?.status, compileAfter: lint.status },
-        steps: cur.steps.map((s) => (s.id === "retest" ? { ...s, status: ok ? "success" : "failure", summary, finishedAt: Date.now() } : s)),
+        steps: cur.steps.map((s) => {
+          if (s.id === "retest") return { ...s, status: ok ? "success" : "failure", summary, finishedAt: Date.now() };
+          // Retest without an applied AI fix: the code was changed by hand.
+          if (s.id === "fix" && !cur.fixesApplied?.length && (s.status === "pending" || s.status === "skipped"))
+            return { ...s, status: "skipped", summary: "No AI fix applied; retested the current code" };
+          return s;
+        }),
       };
       persistReport(next);
       return next;
@@ -588,7 +594,7 @@ export function ForgeIde({ projectId }: { projectId: string }) {
               </TabsList>
             </Tabs>
             {bottomOpen && (
-              <div className="min-h-0 flex-1 overflow-y-auto border-t border-border">
+              <div role="tabpanel" aria-label={bottomTab} className="min-h-0 flex-1 overflow-y-auto border-t border-border">
                 {bottomTab === "problems" && (
                   <>
                     <ProblemsList diagnostics={diagnostics} onOpen={openFile} onExplain={health?.ai.configured ? explainErrors : undefined} explaining={explaining} />

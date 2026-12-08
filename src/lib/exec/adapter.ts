@@ -112,6 +112,14 @@ export async function execute(action: ExecAction, files: ProjectFile[]): Promise
       diagnostics: [], toolchain: { mode: "remote" }, message: `Worker returned HTTP ${res.status}.`,
     };
   }
-  const r = (await res.json()) as ExecResult;
+  // The worker answers like this server's own /api/forge/exec: { result: ExecResult }.
+  const body = (await res.json()) as { result?: ExecResult };
+  const r = body.result;
+  if (!r || typeof r.status !== "string") {
+    return {
+      action, status: "error", exitCode: null, durationMs: 0, command: `gno ${action}`, stdout: "", stderr: JSON.stringify(body).slice(0, 4000),
+      diagnostics: [], toolchain: { mode: "remote" }, message: "The worker's response was not a GnoStudio execution result.",
+    };
+  }
   return { ...r, toolchain: { mode: "remote", version: r.toolchain?.version ?? status.version } };
 }

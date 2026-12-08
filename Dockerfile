@@ -36,7 +36,8 @@ FROM node:22-bookworm-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000 \
     GNOSTUDIO_EXEC_MODE=local \
     GNO_BIN=/opt/gno/bin/gno GNOROOT=/opt/gno/root GNOHOME=/opt/gno/home
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+# CA roots for gno fetching packages over HTTPS (node bundles its own).
+COPY --from=toolchain /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=toolchain /opt/gno/ /opt/gno/
 RUN chown -R node:node /opt/gno/home
 WORKDIR /app
