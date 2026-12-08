@@ -109,8 +109,30 @@ export interface DevReport {
   test?: ExecResult;
   retest?: ExecResult;
   security?: SecurityFinding[];
-  fixesApplied?: { at: number; summary: string; files: string[] }[];
+  fmt?: ExecResult;
+  fixesApplied?: { at: number; summary: string; files: string[]; source: string }[];
+  retestComparison?: {
+    fixed: string[];
+    stillFailing: string[];
+    newlyFailing: string[];
+    stillPassing: number;
+    added: string[];
+    removed: string[];
+    compileBefore?: ExecStatus;
+    compileAfter?: ExecStatus;
+  };
+  retestLint?: ExecResult;
   deployment?: DeploymentRecord;
+  verification?: {
+    checkedAt: number;
+    meta?: { status: string; creator?: string; height?: number };
+    metaError?: string;
+    files?: string[];
+    missingFiles?: string[];
+    renderOk?: boolean;
+    renderError?: string;
+  };
+  toolchain?: string;
 }
 
 export interface DeploymentRecord {

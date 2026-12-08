@@ -29,9 +29,11 @@ if [ ! -d "$PREFIX/gnoroot/.git" ]; then
 fi
 
 echo "==> building gno, gnokey, gnodev"
-( cd "$PREFIX/gnoroot/gnovm" && GOBIN="$PREFIX/bin" go install ./cmd/gno )
-( cd "$PREFIX/gnoroot/gno.land" && GOBIN="$PREFIX/bin" go install ./cmd/gnokey )
-( cd "$PREFIX/gnoroot/contribs/gnodev" && GOBIN="$PREFIX/bin" go install . ) || \
+# Stamp the tag into `gno version` so GnoStudio can show which toolchain runs.
+LDFLAGS="-X github.com/gnolang/gno/tm2/pkg/version.Version=$GNO_VERSION"
+( cd "$PREFIX/gnoroot/gnovm" && GOBIN="$PREFIX/bin" go install -ldflags "$LDFLAGS" ./cmd/gno )
+( cd "$PREFIX/gnoroot/gno.land" && GOBIN="$PREFIX/bin" go install -ldflags "$LDFLAGS" ./cmd/gnokey )
+( cd "$PREFIX/gnoroot/contribs/gnodev" && GOBIN="$PREFIX/bin" go install -ldflags "$LDFLAGS" . ) || \
   echo "warning: gnodev failed to build (optional)"
 
 if [ ! -d "$PREFIX/genesis/.git" ]; then

@@ -43,3 +43,4 @@ next-env.d.ts
 # generated from templates/ by scripts/gen-templates.mjs
 /src/lib/templates/generated.ts
 /src/lib/gno/onyx-packages.generated.ts
+/public/monaco/

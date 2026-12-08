@@ -202,7 +202,8 @@ export async function runLocal(action: ExecAction, input: ProjectFile[], tc = lo
     }
 
     if (action === "test") {
-      result.tests = parseTests(stdout);
+      // gno test -v writes its per-test results to stderr.
+      result.tests = parseTests(`${stdout}\n${stderr}`);
       if (/\[no test files\]/.test(combined)) result.message = "No *_test.gno files: nothing was tested.";
     }
 

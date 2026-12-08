@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: #09090b;
+  --color-surface: #0e0e11;
+  --color-panel: #131317;
+  --color-elevated: #18181d;
+  --color-hover: #1d1d23;
+  --color-border: #24242b;
+  --color-border-strong: #33333c;
+  --color-fg: #ececf0;
+  --color-muted: #9a9aa6;
+  --color-subtle: #6b6b76;
+  --color-accent: #3fcf8e;
+  --color-accent-strong: #5ee0a6;
+  --color-accent-muted: #12382a;
+  --color-danger: #f47174;
+  --color-danger-muted: #3a1618;
+  --color-warning: #f0b44c;
+  --color-warning-muted: #3a2a10;
+  --color-info: #6aa9ff;
+  --color-info-muted: #142a4a;
+  --color-critical: #ff4d6d;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-spin-slow: spin 1.2s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
+
+* {
+  border-color: var(--color-border);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+}
+
+/* Thin scrollbars, VS Code style */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c34 transparent;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--color-accent) 70%, transparent);
+  outline-offset: 1px;
+}
+
+/* Markdown rendered from realms and AI answers */
+.prose-gno {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-fg);
+  overflow-wrap: anywhere;
+}
+.prose-gno h1 { font-size: 1.35rem; font-weight: 600; margin: 0.8em 0 0.5em; }
+.prose-gno h2 { font-size: 1.15rem; font-weight: 600; margin: 1em 0 0.5em; }
+.prose-gno h3, .prose-gno h4 { font-size: 1rem; font-weight: 600; margin: 1em 0 0.4em; }
+.prose-gno p { margin: 0.5em 0; }
+.prose-gno a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-gno ul { list-style: disc; padding-left: 1.4em; margin: 0.5em 0; }
+.prose-gno ol { list-style: decimal; padding-left: 1.4em; margin: 0.5em 0; }
+.prose-gno li { margin: 0.2em 0; }
+.prose-gno code { font-family: var(--font-mono); font-size: 0.8em; background: var(--color-elevated); border: 1px solid var(--color-border); border-radius: 4px; padding: 0.1em 0.35em; }
+.prose-gno pre { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 0.8em 1em; overflow-x: auto; margin: 0.7em 0; }
+.prose-gno pre code { background: none; border: 0; padding: 0; font-size: 0.8rem; }
+.prose-gno blockquote { border-left: 3px solid var(--color-border-strong); padding-left: 0.9em; color: var(--color-muted); margin: 0.6em 0; }
+.prose-gno table { border-collapse: collapse; margin: 0.7em 0; font-size: 0.8125rem; display: block; overflow-x: auto; }
+.prose-gno th, .prose-gno td { border: 1px solid var(--color-border); padding: 0.35em 0.6em; text-align: left; }
+.prose-gno th { background: var(--color-panel); font-weight: 600; }
+.prose-gno hr { border-color: var(--color-border); margin: 1em 0; }
+.prose-gno img { max-width: 100%; }
