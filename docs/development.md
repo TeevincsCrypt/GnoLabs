@@ -10,6 +10,9 @@ npm run verify:templates  # gno fmt/lint/test over every template (needs GNO_BIN
 npm run build             # production build
 ```
 
+Browser checks of the loop, the AI fix flow and the deploy dialog live in
+`e2e/` (see `e2e/README.md`); they need the toolchain and a local gnodev.
+
 This project uses Next.js 16 with `cacheComponents` enabled. Read the guides
 in `node_modules/next/dist/docs/` before changing routing or data fetching.
 In particular:

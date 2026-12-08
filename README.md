@@ -65,5 +65,5 @@ The same documents are available in the app under **Documentation**.
 ## Stack
 
 Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Radix primitives,
-Lucide, Monaco, Groq, Adena. Tests with Vitest; browser checks with
-Playwright.
+Lucide, Monaco, Groq, Adena. Unit tests with Vitest (`npm test`); browser
+checks of the loop, AI fix and deploy flows with Playwright (`e2e/`).
