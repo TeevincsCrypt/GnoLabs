@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   Activity, Braces, Calculator, Code2, Database, ExternalLink, FileCode2, FunctionSquare, History, Layers, ScanSearch, Search, Trash2,
 } from "lucide-react";
+import { getSettings } from "@/lib/store/settings";
 import { api, ApiError } from "@/lib/client/api";
 import { addLensHistory, clearLensHistory, lensHistory } from "@/lib/store/db";
 import { useStored } from "@/lib/store/hooks";
@@ -40,6 +41,8 @@ function useLens<T>(network: string, op: string, params: Record<string, string> 
   const key = params ? JSON.stringify(params) : null;
   React.useEffect(() => {
     if (!key) return setS({ state: "idle" });
+    // Before settings hydrate, the default network is not the user's one.
+    if (network !== getSettings().network) return;
     let alive = true;
     setS({ state: "loading" });
     api.lens<T>(network, op, JSON.parse(key)).then(
@@ -66,7 +69,7 @@ export function NetworkCard() {
           <div>
             <Field label="Chain ID" mono>{status.chainId} {!status.chainIdMatches && <Badge tone="warning">expected {network.chainId}</Badge>}</Field>
             <Field label="Latest block" mono>#{formatNumber(status.latestBlockHeight)} <span className="text-subtle">· {timeAgo(status.latestBlockTime)}</span></Field>
-            <Field label="Node version" mono>{status.version}</Field>
+            <Field label="Release" mono>{status.buildVersion ?? <span className="text-subtle">not reported by this node</span>}</Field>
             <Field label="Syncing">{status.catchingUp ? <Badge tone="warning">catching up</Badge> : <Badge tone="success">in sync</Badge>}</Field>
             <Field label="Min gas price" mono>{gp.state === "ok" && gp.data ? `${gp.data.price} per ${gp.data.gas} gas` : gp.state === "loading" ? "…" : "unavailable"}</Field>
             <Field label="RPC" mono>{network.rpcUrl}</Field>
@@ -216,7 +219,7 @@ function PackageInspector({ network, path }: { network: GnoNetwork; path: string
               {storage.state === "ok" && storage.data.storageBytes !== undefined && <span>Storage <span className="font-mono text-fg">{formatNumber(storage.data.storageBytes)} B</span> · deposit <span className="font-mono text-fg">{formatUgnot(storage.data.depositUgnot)}</span></span>}
               {files.state === "ok" && <span>{files.data.length} files</span>}
             </div>
-            {meta.state === "ok" && meta.data.status === "inert" && <Notice tone="warning" className="mt-2">Inert: the package is stored but not enabled yet (Onyx code submission policy). It cannot be called or rendered until approved.</Notice>}
+            {meta.state === "ok" && meta.data.status === "inert" && <Notice tone="warning" className="mt-2">Inert (parked): the package was submitted but is not enabled. Onyx parks new code until its approver type-checks it and runs init(); a valid package normally goes live within seconds, while one that fails those checks stays parked indefinitely. Parked packages cannot be read, rendered or called.{meta.data.reason && <> Chain reason: <span className="font-mono">{meta.data.reason}</span></>}</Notice>}
           </div>
           {webUrl && <Button asChild size="sm" variant="ghost"><a href={webUrl} target="_blank" rel="noreferrer">gnoweb<ExternalLink /></a></Button>}
         </div>

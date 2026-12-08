@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import Editor from "@monaco-editor/react";
+import { Editor } from "@/lib/client/monaco";
 import { Bot, ListChecks, Play, ShieldCheck } from "lucide-react";
 import { analyze, RULES } from "@/lib/analyzer";
 import { api } from "@/lib/client/api";
@@ -25,7 +25,7 @@ const SAMPLE = `package vault
 
 import "chain/runtime/unsafe"
 
-var Owner address // exported and mutable: anyone can overwrite it
+var Owner = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
 
 var balances = map[string]int{}
 
@@ -38,7 +38,7 @@ func Withdraw(cur realm, amount int) {
 	balances[caller.String()] -= amount
 }
 
-// Balances returns the internal map, letting callers mutate it.
+// Balances exposes the internal map. Look at what it returns.
 func Balances() map[string]int {
 	return balances
 }

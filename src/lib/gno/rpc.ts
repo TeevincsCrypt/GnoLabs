@@ -55,7 +55,10 @@ export async function rpcCall<T>(net: GnoNetwork, method: string, params: Record
 
 export interface NodeStatus {
   network: string;
+  /** node_info.version: constant across chains (tm2 protocol), identifies no release */
   version: string;
+  /** the release the node runs (/status build_version), when the node reports it */
+  buildVersion?: string;
   moniker: string;
   latestBlockHeight: string;
   latestBlockTime: string;
@@ -65,12 +68,14 @@ export interface NodeStatus {
 
 export async function getStatus(net: GnoNetwork): Promise<NodeStatus> {
   const r = await rpcCall<{
-    node_info: { network: string; version: string; moniker: string; other?: { tx_index?: string } };
+    node_info: { network: string; version: string; moniker: string; build_version?: string; other?: { tx_index?: string; build_version?: string } };
     sync_info: { latest_block_height: string; latest_block_time: string; catching_up: boolean };
+    build_version?: string;
   }>(net, "status");
   return {
     network: r.node_info.network,
     version: r.node_info.version,
+    buildVersion: r.build_version || r.node_info.build_version || r.node_info.other?.build_version || undefined,
     moniker: r.node_info.moniker,
     latestBlockHeight: r.sync_info.latest_block_height,
     latestBlockTime: r.sync_info.latest_block_time,

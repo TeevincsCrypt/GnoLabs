@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import Editor, { loader, type Monaco, type OnMount } from "@monaco-editor/react";
+import { Editor, type Monaco, type OnMount } from "@/lib/client/monaco";
 import type { editor as MonacoEditor } from "monaco-editor";
 import { languageFor } from "@/lib/forge/projects";
 import type { Diagnostic } from "@/lib/types";
@@ -8,7 +8,6 @@ import { useSettings } from "@/lib/store/settings";
 import { LoadingBlock } from "../ui/spinner";
 
 // Monaco is self-hosted from /public/monaco (copied by scripts/copy-monaco.mjs).
-loader.config({ paths: { vs: "/monaco/vs" } });
 
 let themeDefined = false;
 function defineTheme(monaco: Monaco) {

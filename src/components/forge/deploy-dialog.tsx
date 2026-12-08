@@ -313,7 +313,7 @@ function DeployResult({ record, live, network }: { record: DeploymentRecord; liv
         {record.error && <Field label="Error"><span className="text-danger">{record.error}</span></Field>}
         {ok && <Field label="On-chain status">{live ? <span className="font-mono">{live.status}</span> : <span className="inline-flex items-center gap-1.5 text-muted"><Spinner className="size-3" />Checking vm/qpkgmeta…</span>}</Field>}
       </div>
-      {live?.status === "inert" && <Notice tone="warning">The package is inert: Onyx parks new packages until its approvals oracle enables them. GnoStudio keeps checking for up to 90 seconds; you can also re-check from Deployments.</Notice>}
+      {live?.status === "inert" && <Notice tone="warning">The package is inert (parked). Onyx does not type-check at submission: its approver checks the package and enables it, usually within seconds. A package still parked after a minute either waits on a parked import (re-checked for about 10 minutes) or failed the approver’s checks; lint it against the chain’s release and redeploy to the same path with the same key. Re-check any time from Deployments.</Notice>}
       <div className="flex flex-wrap gap-2">
         {record.txHash && <Button asChild variant="secondary"><Link href={`/debugger?network=${network.id}&hash=${encodeURIComponent(record.txHash)}`}>Open in Debugger</Link></Button>}
         {ok && <Button asChild variant="secondary"><Link href={`/lens?network=${network.id}&path=${encodeURIComponent(record.pkgPath)}`}>Inspect in GnoLens</Link></Button>}

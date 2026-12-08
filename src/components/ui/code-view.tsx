@@ -1,9 +1,8 @@
 "use client";
-import Editor, { loader } from "@monaco-editor/react";
+import { Editor } from "@/lib/client/monaco";
 import { languageFor } from "@/lib/forge/projects";
 import { LoadingBlock } from "./spinner";
 
-loader.config({ paths: { vs: "/monaco/vs" } });
 
 /** Read-only syntax-highlighted code (Monaco), used for on-chain source. */
 export function CodeView({ path, value, height = "100%", line }: { path: string; value: string; height?: string | number; line?: number }) {

@@ -10,7 +10,7 @@ export interface GnoNetwork {
   name: string;
   chainId: string;
   rpcUrl: string;
-  /** tx-indexer GraphQL endpoint, when the network has one */
+  /** tx-indexer GraphQL endpoint (tx-indexer serves GraphQL at /graphql/query) */
   indexerUrl?: string;
   /** gnoweb base URL for links */
   webUrl?: string;
@@ -26,7 +26,7 @@ export const NETWORKS: Record<NetworkId, GnoNetwork> = {
     name: "Onyx Testnet",
     chainId: "onyx-1",
     rpcUrl: "https://rpc.onyx.testnets.gno.land:443",
-    indexerUrl: "https://indexer.onyx.testnets.gno.land/graphql",
+    indexerUrl: "https://indexer.onyx.testnets.gno.land/graphql/query",
     webUrl: "https://onyx.testnets.gno.land",
     faucetUrl: "https://faucet.gno.land",
     readOnly: false,
@@ -38,7 +38,7 @@ export const NETWORKS: Record<NetworkId, GnoNetwork> = {
     name: "Mainnet",
     chainId: "gnoland-1",
     rpcUrl: "https://rpc.gno.land:443",
-    indexerUrl: "https://indexer.gno.land/graphql",
+    indexerUrl: "https://indexer.gno.land/graphql/query",
     webUrl: "https://gno.land",
     readOnly: true,
     description: "Gno.land mainnet. Read-only in GnoStudio: inspection only, no deployments.",

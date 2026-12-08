@@ -46,7 +46,7 @@ export function NetworkMenu() {
             <>
               <div className="flex justify-between"><span className="text-muted">Chain ID</span><span className="font-mono">{status.chainId}</span></div>
               <div className="flex justify-between"><span className="text-muted">Block height</span><span className="font-mono">{formatNumber(status.latestBlockHeight)}</span></div>
-              <div className="flex justify-between"><span className="text-muted">Node version</span><span className="font-mono">{status.version}</span></div>
+              {status.buildVersion && <div className="flex justify-between"><span className="text-muted">Release</span><span className="font-mono">{status.buildVersion}</span></div>}
               {!status.chainIdMatches && <div className="text-warning">Chain ID differs from the expected {network.chainId}.</div>}
             </>
           )}

@@ -9,6 +9,7 @@ export interface NetworkStatus {
   latestBlockHeight: string;
   latestBlockTime: string;
   version: string;
+  buildVersion?: string;
   catchingUp: boolean;
   chainIdMatches: boolean;
   rpcUrl: string;
