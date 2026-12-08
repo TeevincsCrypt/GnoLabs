@@ -83,6 +83,9 @@ others.
 
 ## Vercel
 
+The hosted instance at https://gnostudio.vercel.app is a Vercel project
+linked to this repository: every push to `main` deploys to production.
+
 Vercel functions cannot run the gno binary, so a Vercel deployment uses a
 worker for builds and tests:
 

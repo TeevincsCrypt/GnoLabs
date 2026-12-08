@@ -5,6 +5,8 @@ write a realm, compile and test it with the real gno toolchain, review it for
 security problems, deploy it to the Onyx testnet from your wallet, and
 inspect it on chain, in one loop.
 
+Live: https://gnostudio.vercel.app (Vercel, deployed from `main`).
+
 > GnoStudio is an independent developer tool. It is not an official Gno.land
 > or NewTendermint product. Product names are configurable
 > (`NEXT_PUBLIC_PRODUCT_NAME`, `NEXT_PUBLIC_FORGE_NAME`, `NEXT_PUBLIC_LENS_NAME`).
