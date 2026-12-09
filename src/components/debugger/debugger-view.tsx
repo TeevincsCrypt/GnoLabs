@@ -108,7 +108,7 @@ export function DebuggerView() {
 
         {state.s === "idle" && (
           <Card>
-            <EmptyState icon={<Bug />} title="Paste a transaction hash" description={<>GnoStudio queries the <span className="font-mono">tx</span> endpoint of {network.name}&apos;s RPC directly. Hashes from your deployments are linked from the Deployments page.</>} />
+            <EmptyState icon={<Bug />} title="Paste a transaction hash" description={<>GnoLabs queries the <span className="font-mono">tx</span> endpoint of {network.name}&apos;s RPC directly. Hashes from your deployments are linked from the Deployments page.</>} />
           </Card>
         )}
         {state.s === "loading" && <Card><LoadingBlock label="Querying the node…" /></Card>}

@@ -46,7 +46,7 @@ export type ExecStatus =
   | "toolchain_unavailable"
   | "dependency_missing"
   | "timeout"
-  | "error"; // GnoStudio could not run the tool
+  | "error"; // GnoLabs could not run the tool
 
 export interface TestCase {
   name: string;

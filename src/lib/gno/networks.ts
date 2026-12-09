@@ -15,7 +15,7 @@ export interface GnoNetwork {
   /** gnoweb base URL for links */
   webUrl?: string;
   faucetUrl?: string;
-  /** GnoStudio never prepares write transactions on read-only networks */
+  /** GnoLabs never prepares write transactions on read-only networks */
   readOnly: boolean;
   description: string;
 }
@@ -41,7 +41,7 @@ export const NETWORKS: Record<NetworkId, GnoNetwork> = {
     indexerUrl: "https://indexer.gno.land/graphql/query",
     webUrl: "https://gno.land",
     readOnly: true,
-    description: "Gno.land mainnet. Read-only in GnoStudio: inspection only, no deployments.",
+    description: "Gno.land mainnet. Read-only in GnoLabs: inspection only, no deployments.",
   },
   local: {
     id: "local",
@@ -50,7 +50,7 @@ export const NETWORKS: Record<NetworkId, GnoNetwork> = {
     rpcUrl: process.env.NEXT_PUBLIC_LOCAL_RPC_URL || "http://127.0.0.1:26657",
     webUrl: "http://127.0.0.1:8888",
     readOnly: false,
-    description: "A local gnodev node. Only reachable when GnoStudio's server runs on the same machine.",
+    description: "A local gnodev node. Only reachable when GnoLabs's server runs on the same machine.",
   },
 };
 

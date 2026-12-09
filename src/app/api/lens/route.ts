@@ -12,7 +12,7 @@ import type { AbciResult } from "@/lib/gno/rpc";
  *   GET /api/lens?network=onyx&op=<op>&path=<pkgPath>[&...]
  */
 export async function GET(req: Request) {
-  const limited = rateLimit(req, "lens", Number(process.env.GNOSTUDIO_LENS_RATE_PER_MIN || 240));
+  const limited = rateLimit(req, "lens", Number(process.env.GNOLABS_LENS_RATE_PER_MIN || 240));
   if (limited) return limited;
   const url = new URL(req.url);
   const net = resolveNetwork(url.searchParams.get("network"));

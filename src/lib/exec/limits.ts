@@ -4,9 +4,9 @@ export const EXEC_LIMITS = {
   maxFileBytes: 256 * 1024,
   maxTotalBytes: 1024 * 1024,
   maxPathLength: 200,
-  timeoutMs: Number(process.env.GNOSTUDIO_EXEC_TIMEOUT_MS || 60_000),
+  timeoutMs: Number(process.env.GNOLABS_EXEC_TIMEOUT_MS || 60_000),
   maxOutputBytes: 512 * 1024,
-  maxConcurrent: Number(process.env.GNOSTUDIO_EXEC_CONCURRENCY || 2),
+  maxConcurrent: Number(process.env.GNOLABS_EXEC_CONCURRENCY || 2),
 } as const;
 
 const SEGMENT_RE = /^[A-Za-z0-9_][A-Za-z0-9_.-]*$/;

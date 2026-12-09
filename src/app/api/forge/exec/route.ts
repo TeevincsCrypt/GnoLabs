@@ -10,7 +10,7 @@ const ACTIONS: ExecAction[] = ["fmt", "lint", "test"];
  * in a private temp directory. No shell, no user-controlled arguments.
  */
 export async function POST(req: Request) {
-  const denied = checkExecToken(req) ?? rateLimit(req, "exec", Number(process.env.GNOSTUDIO_EXEC_RATE_PER_MIN || 30));
+  const denied = checkExecToken(req) ?? rateLimit(req, "exec", Number(process.env.GNOLABS_EXEC_RATE_PER_MIN || 30));
   if (denied) return denied;
   const body = await readJson<{ action?: string; files?: unknown }>(req);
   if (body instanceof Response) return body;

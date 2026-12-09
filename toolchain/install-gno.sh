@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the Gno toolchain GnoStudio's execution adapter uses, pinned to the
+# Installs the Gno toolchain GnoLabs's execution adapter uses, pinned to the
 # version the Onyx testnet (onyx-1) runs, and seeds the gno module cache with
 # the packages deployed in Onyx's genesis so builds work offline.
 #
@@ -29,7 +29,7 @@ if [ ! -d "$PREFIX/gnoroot/.git" ]; then
 fi
 
 echo "==> building gno, gnokey, gnodev"
-# Stamp the tag into `gno version` so GnoStudio can show which toolchain runs.
+# Stamp the tag into `gno version` so GnoLabs can show which toolchain runs.
 LDFLAGS="-X github.com/gnolang/gno/tm2/pkg/version.Version=$GNO_VERSION"
 ( cd "$PREFIX/gnoroot/gnovm" && GOBIN="$PREFIX/bin" go install -ldflags "$LDFLAGS" ./cmd/gno )
 ( cd "$PREFIX/gnoroot/gno.land" && GOBIN="$PREFIX/bin" go install -ldflags "$LDFLAGS" ./cmd/gnokey )
@@ -42,17 +42,17 @@ if [ ! -d "$PREFIX/genesis/.git" ]; then
 fi
 
 echo "==> seeding the gno module cache"
-mkdir -p "$PREFIX/gnoroot/misc/gnostudio-seed"
-cp "$HERE/seed-modcache/main.go" "$PREFIX/gnoroot/misc/gnostudio-seed/main.go"
-( cd "$PREFIX/gnoroot" && go run ./misc/gnostudio-seed \
+mkdir -p "$PREFIX/gnoroot/misc/gnolabs-seed"
+cp "$HERE/seed-modcache/main.go" "$PREFIX/gnoroot/misc/gnolabs-seed/main.go"
+( cd "$PREFIX/gnoroot" && go run ./misc/gnolabs-seed \
     -examples "$PREFIX/genesis/examples" \
     -list "$HERE/onyx-genesis-packages.txt" )
 
 cat <<MSG
 
-Done. Configure GnoStudio with:
+Done. Configure GnoLabs with:
 
-  GNOSTUDIO_EXEC_MODE=local
+  GNOLABS_EXEC_MODE=local
   GNO_BIN=$PREFIX/bin/gno
   GNOROOT=$PREFIX/gnoroot
   GNOKEY_BIN=$PREFIX/bin/gnokey

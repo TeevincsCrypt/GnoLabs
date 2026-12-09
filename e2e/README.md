@@ -1,6 +1,6 @@
 # Browser checks
 
-Playwright scripts that drive GnoStudio against a real toolchain and a local
+Playwright scripts that drive GnoLabs against a real toolchain and a local
 gnodev node. They are not part of `npm test` because they need those
 services running.
 
@@ -22,5 +22,5 @@ node e2e/ai-fix.mjs
 GNOKEY=/opt/gno-onyx/bin/gnokey GNOKEY_HOME=~/.config/gno node e2e/deploy-local.mjs
 ```
 
-The test wallet exists only in these scripts. GnoStudio itself talks to the
+The test wallet exists only in these scripts. GnoLabs itself talks to the
 real Adena extension.

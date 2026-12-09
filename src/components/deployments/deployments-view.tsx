@@ -105,7 +105,7 @@ export function DeploymentsView() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "gnostudio-deployments.json";
+    a.download = "gnolabs-deployments.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -183,7 +183,7 @@ export function DeploymentsView() {
         open={Boolean(del)}
         onOpenChange={(o) => !o && setDel(null)}
         title="Remove this record?"
-        description="This only removes GnoStudio's local record. The package stays on-chain; deployments are permanent."
+        description="This only removes GnoLabs's local record. The package stays on-chain; deployments are permanent."
         confirmLabel="Remove record"
         danger
         onConfirm={async () => { if (del) await deleteDeployment(del.id); setDel(null); }}

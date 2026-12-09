@@ -39,14 +39,14 @@ In `escrow.gno`, delete the caller check in `Release`:
 Save (Ctrl+S) and click **Run loop**. The loop runs validate, format,
 compile, test, security and inspect. Compile succeeds; the Tests panel shows
 `TestOnlyBuyerReleases` failing with `func should abort`, the five others
-passing. Note that GnoStudio distinguishes the two: the code compiles, a
+passing. Note that GnoLabs distinguishes the two: the code compiles, a
 test fails.
 
 ## 4. AI fix with review (45 s)
 
 In the **Loop** tab click **Fix with AI**. The AI receives the real failure
 output and the files and proposes a patch. The review dialog shows the diff;
-nothing has changed yet. Accept it. GnoStudio snapshots the project first
+nothing has changed yet. Accept it. GnoLabs snapshots the project first
 (menu → History shows the snapshot).
 
 If the model proposes something else, reject it and restore the three lines

@@ -1,5 +1,5 @@
 // OpenAI-compatible test endpoint for e2e/ai-fix.mjs. Returns the escrow
-// template's Release check as a "fix", plus one invalid path that GnoStudio
+// template's Release check as a "fix", plus one invalid path that GnoLabs
 // must reject. Never point a real deployment at this.
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";

@@ -5,15 +5,15 @@ import Editor, { DiffEditor, loader, type Monaco } from "@monaco-editor/react";
 // scripts/copy-monaco.mjs), never from a CDN.
 loader.config({ paths: { vs: "/monaco/vs" } });
 
-export const DEFAULT_EDITOR_THEME = "gnostudio-light";
+export const DEFAULT_EDITOR_THEME = "gnolabs-light";
 
 let themesDefined = false;
 
-/** GnoStudio's editor themes: white, and brown-black ("ink"). Pass as beforeMount. */
+/** GnoLabs's editor themes: white, and brown-black ("ink"). Pass as beforeMount. */
 export function defineThemes(monaco: Monaco) {
   if (themesDefined) return;
   themesDefined = true;
-  monaco.editor.defineTheme("gnostudio-light", {
+  monaco.editor.defineTheme("gnolabs-light", {
     base: "vs",
     inherit: true,
     rules: [
@@ -40,7 +40,7 @@ export function defineThemes(monaco: Monaco) {
       "scrollbarSlider.background": "#d8d0d466",
     },
   });
-  monaco.editor.defineTheme("gnostudio-dark", {
+  monaco.editor.defineTheme("gnolabs-dark", {
     base: "vs-dark",
     inherit: true,
     rules: [

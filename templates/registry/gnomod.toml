@@ -1,2 +1,2 @@
-module = "gno.land/r/gnostudio/registry"
+module = "gno.land/r/gnolabs/registry"
 gno = "0.9"

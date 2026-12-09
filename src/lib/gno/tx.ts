@@ -57,7 +57,7 @@ export function decodeTx(txB64: string): DecodedTx | { error: string } {
   }
 }
 
-// "Decrement at gno.land/r/gnostudio/counter/counter.gno:30"
+// "Decrement at gno.land/r/gnolabs/counter/counter.gno:30"
 const FRAME_RE = /^\s*(?:panic: .*|)([\w.()*[\]]+) at ((gno\.land\/[\w/.-]+?)\/([\w.-]+\.gno)):(\d+)/;
 
 export function parseExecution(d: RawDeliverTx): TxExecution {

@@ -65,7 +65,7 @@ describe("deployment helpers", () => {
   it("sends only package files, with the module set to the deploy path", () => {
     const files = deploymentFiles(
       [
-        { path: "gnomod.toml", content: 'module = "gno.land/r/gnostudio/counter"\ngno = "0.9"\n' },
+        { path: "gnomod.toml", content: 'module = "gno.land/r/gnolabs/counter"\ngno = "0.9"\n' },
         { path: "counter.gno", content: "package counter\n" },
         { path: "notes.txt", content: "scratch" },
       ],

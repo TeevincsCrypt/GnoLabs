@@ -9,7 +9,7 @@ import { LoadingBlock } from "../ui/spinner";
 
 // Monaco is self-hosted from /public/monaco (copied by scripts/copy-monaco.mjs).
 
-export const MODEL_PREFIX = "file:///gnostudio/";
+export const MODEL_PREFIX = "file:///gnolabs/";
 export const modelUri = (projectId: string, path: string) => `${MODEL_PREFIX}${projectId}/${path}`;
 
 export interface CodeEditorHandle {
@@ -64,7 +64,7 @@ export const CodeEditor = React.forwardRef<
       const ds = diagnostics.filter((d) => d.file === p);
       monaco.editor.setModelMarkers(
         model,
-        "gnostudio",
+        "gnolabs",
         ds.map((d) => {
           const line = Math.min(Math.max(1, d.line || 1), model.getLineCount());
           const col = d.column ?? 1;

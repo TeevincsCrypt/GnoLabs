@@ -91,7 +91,7 @@ export async function toolchainVersion(tc: LocalToolchain): Promise<{ available:
 }
 
 async function materialize(files: ProjectFile[]): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), "gnostudio-"));
+  const dir = await mkdtemp(join(tmpdir(), "gnolabs-"));
   for (const f of files) {
     const target = join(dir, f.path);
     await mkdir(dirname(target), { recursive: true });
@@ -126,7 +126,7 @@ const ACTION_ARGS: Record<ExecAction, string[]> = {
   // fmt rewrites files in the temp workspace; we diff them against the input.
   fmt: ["fmt", "-w", "."],
   // lint type-checks the package (gno test skips type-checking when a
-  // package has no tests, so lint is GnoStudio's compile step).
+  // package has no tests, so lint is GnoLabs's compile step).
   lint: ["lint", "."],
   test: ["test", "-v", "."],
 };
@@ -191,7 +191,7 @@ export async function runLocal(action: ExecAction, input: ProjectFile[], tc = lo
     if (missing.length) {
       result.status = "dependency_missing";
       result.message =
-        `Could not resolve ${missing.join(", ")}. GnoStudio's toolchain resolves imports from its module cache ` +
+        `Could not resolve ${missing.join(", ")}. GnoLabs's toolchain resolves imports from its module cache ` +
         `(seeded with the Onyx genesis package set) and otherwise from the chain. Check the import path.`;
       result.diagnostics.unshift(
         ...missing.map((m) => ({
@@ -220,7 +220,7 @@ export async function runLocal(action: ExecAction, input: ProjectFile[], tc = lo
   } catch (e) {
     return {
       ...base, status: "error", exitCode: null, durationMs: 0, stdout: "", stderr: String(e), diagnostics: [],
-      message: "GnoStudio failed to prepare or run the workspace.",
+      message: "GnoLabs failed to prepare or run the workspace.",
     };
   } finally {
     release();

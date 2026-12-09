@@ -1,6 +1,6 @@
 # Known limitations
 
-GnoStudio reports only what it measured. These are the places where it
+GnoLabs reports only what it measured. These are the places where it
 measures less than you might expect.
 
 ## Editor
@@ -33,7 +33,7 @@ measures less than you might expect.
 
 - 13 pattern rules over a lightweight scanner, not a type-checker or a
   formal verifier. It can miss vulnerabilities and can flag safe code.
-- AI findings are model output. GnoStudio discards findings that point at a
+- AI findings are model output. GnoLabs discards findings that point at a
   file or line that does not exist, but cannot check whether the reasoning is
   right. Neither is an audit.
 
@@ -64,12 +64,12 @@ measures less than you might expect.
 ## Wallet and deployment
 
 - Adena is the only browser wallet supported. Adena has no programmatic
-  disconnect; *Disconnect* makes GnoStudio forget the connection, and you
+  disconnect; *Disconnect* makes GnoLabs forget the connection, and you
   revoke the site in Adena's settings.
 - Deployment from the browser covers `addpkg`. Function calls are offered as
   gnokey commands in GnoLens.
-- Mainnet is read-only in GnoStudio by design.
-- After a deployment, GnoStudio polls for the package to go live for 90 s;
+- Mainnet is read-only in GnoLabs by design.
+- After a deployment, GnoLabs polls for the package to go live for 90 s;
   re-check later from Deployments if it is still parked.
 
 ## Hosting

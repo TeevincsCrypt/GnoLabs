@@ -65,7 +65,7 @@ export function WalletMenu() {
   if (w.installed === null) return <Button size="sm" variant="secondary" disabled><Wallet />Wallet</Button>;
   if (!w.installed) {
     return (
-      <Tip content="Adena is the browser wallet for Gno.land. GnoStudio never asks for keys or seed phrases.">
+      <Tip content="Adena is the browser wallet for Gno.land. GnoLabs never asks for keys or seed phrases.">
         <Button size="sm" variant="secondary" asChild>
           <a href={ADENA_INSTALL_URL} target="_blank" rel="noreferrer"><Wallet />Install Adena<ExternalLink /></a>
         </Button>
@@ -100,7 +100,7 @@ export function WalletMenu() {
           <div className="flex justify-between"><span className="text-muted">Balance (from wallet)</span><span className="font-mono">{formatUgnot(ugnotFromCoins(w.coins))}</span></div>
           {wrong && (
             <div className="rounded border border-warning/30 bg-warning-muted p-2 text-warning">
-              Adena is on {walletNetworkLabel(w.chainId)}, but GnoStudio is set to {network.name} ({network.chainId}).
+              Adena is on {walletNetworkLabel(w.chainId)}, but GnoLabs is set to {network.name} ({network.chainId}).
             </div>
           )}
           {w.error && <div className="text-danger">{w.error}</div>}
@@ -113,7 +113,7 @@ export function WalletMenu() {
         <DropdownItem onSelect={() => void w.refresh()}><RefreshCw /> Refresh account</DropdownItem>
         <DropdownSeparator />
         <DropdownItem onSelect={w.disconnect}><LogOut /> Disconnect</DropdownItem>
-        <div className="px-2 pb-1 text-[10px] text-subtle">Disconnect makes GnoStudio forget this account. To revoke access entirely, remove the site in Adena’s settings.</div>
+        <div className="px-2 pb-1 text-[10px] text-subtle">Disconnect makes GnoLabs forget this account. To revoke access entirely, remove the site in Adena’s settings.</div>
       </DropdownContent>
     </Dropdown>
   );

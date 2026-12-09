@@ -18,7 +18,7 @@ export class RpcError extends Error {
   }
 }
 
-const TIMEOUT_MS = Number(process.env.GNOSTUDIO_RPC_TIMEOUT_MS || 12_000);
+const TIMEOUT_MS = Number(process.env.GNOLABS_RPC_TIMEOUT_MS || 12_000);
 
 export async function rpcCall<T>(net: GnoNetwork, method: string, params: Record<string, unknown> = {}): Promise<T> {
   let res: Response;

@@ -1,7 +1,7 @@
 # Deploying to Onyx
 
 Onyx (`onyx-1`) is the current Gno.land testnet. It runs mainnet's release
-line, takes each upgrade first, and uses the same rules for code. GnoStudio
+line, takes each upgrade first, and uses the same rules for code. GnoLabs
 deploys only to Onyx and a local gnodev; mainnet is read-only.
 
 | Setting | Value |
@@ -17,7 +17,7 @@ deploys only to Onyx and a local gnodev; mainnet is read-only.
 1. **Lint against Onyx's release.** Onyx runs the `inert` code-submission
    policy: it stores a submitted package without type-checking it, so a
    simulation or a broadcast succeeds even for code that does not compile.
-   The package is then parked and never enabled. GnoStudio's deploy dialog
+   The package is then parked and never enabled. GnoLabs's deploy dialog
    runs `gno lint` and `gno test` first and blocks the deployment if either
    fails. Make sure the server's toolchain is the release Onyx runs (Settings
    shows the gno version; GnoLens shows the node's release when the node
@@ -33,20 +33,20 @@ deploys only to Onyx and a local gnodev; mainnet is read-only.
    accepts a resubmission from the same key.
 5. **Fund the account** from the faucet. The fee is gas wanted × the chain's
    gas price (`auth/gasprice`, `1ugnot` per 1000 gas when this was written);
-   GnoStudio reads the price from the chain and adds 10%. The account also
+   GnoLabs reads the price from the chain and adds 10%. The account also
    pays the storage deposit when the package is enabled, so keep a margin.
 
 ## With Adena
 
 1. Install Adena, create or import an account, and fund it on Onyx.
-2. In GnoStudio, connect the wallet from the top bar. If the wallet is on
+2. In GnoLabs, connect the wallet from the top bar. If the wallet is on
    another network, the top bar says so and offers to switch; Adena asks
    you to approve the switch (and to add the network if it does not know it).
 3. Open the project in GnoForge and click **Deploy**.
 4. Review the path, gas and fee, wait for the lint and test gate, tick the
    authorization box, and click **Sign in Adena**. Adena shows the
    transaction; nothing is sent until you approve it there.
-5. GnoStudio shows the transaction hash, height and gas used from the
+5. GnoLabs shows the transaction hash, height and gas used from the
    chain's response, then polls `vm/qpkgmeta_json` until the package is
    `live` (up to 90 s).
 

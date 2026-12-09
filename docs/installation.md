@@ -1,14 +1,14 @@
 # Installation
 
-GnoStudio needs Node.js 20.9 or newer. Building and testing Gno code also
+GnoLabs needs Node.js 20.9 or newer. Building and testing Gno code also
 needs the gno toolchain; without it every other feature still works and the
 IDE reports the toolchain as unavailable.
 
 ## 1. Run the app
 
 ```bash
-git clone <this repository> gnostudio
-cd gnostudio
+git clone <this repository> gnolabs
+cd gnolabs
 npm install
 cp .env.example .env.local        # then edit it
 npm run dev                       # http://localhost:3000
@@ -40,7 +40,7 @@ gno requires). It:
 Then add to `.env.local`:
 
 ```bash
-GNOSTUDIO_EXEC_MODE=local
+GNOLABS_EXEC_MODE=local
 GNO_BIN=/opt/gno-onyx/bin/gno
 GNOROOT=/opt/gno-onyx/gnoroot
 ```
@@ -64,8 +64,8 @@ GNOROOT=/opt/gno-onyx/gnoroot /opt/gno-onyx/bin/gnodev local .
 ```
 
 gnodev serves RPC at `http://127.0.0.1:26657` (chain ID `dev`) and gnoweb at
-`http://127.0.0.1:8888`. The *Local gnodev* network appears in GnoStudio when
-`GNOSTUDIO_ENABLE_LOCAL_NETWORK=1` or in development mode.
+`http://127.0.0.1:8888`. The *Local gnodev* network appears in GnoLabs when
+`GNOLABS_ENABLE_LOCAL_NETWORK=1` or in development mode.
 
 ## Docker (app + toolchain)
 
@@ -73,27 +73,27 @@ The `Dockerfile` builds the toolchain and the app into one image that runs in
 local execution mode:
 
 ```bash
-docker build -t gnostudio .
-docker run -p 3000:3000 -e GNOSTUDIO_EXEC_TOKEN=change-me gnostudio
+docker build -t gnolabs .
+docker run -p 3000:3000 -e GNOLABS_EXEC_TOKEN=change-me gnolabs
 ```
 
 The same image serves as the execution worker for a Vercel deployment (see
-below). Set `GNOSTUDIO_EXEC_TOKEN` whenever the container is reachable by
+below). Set `GNOLABS_EXEC_TOKEN` whenever the container is reachable by
 others.
 
 ## Vercel
 
-The hosted instance at https://gnostudio.vercel.app is a Vercel project
+The hosted instance at https://gnolabs.vercel.app is a Vercel project
 linked to this repository: every push to `main` deploys to production.
 
 Vercel functions cannot run the gno binary, so a Vercel deployment uses a
 worker for builds and tests:
 
 1. Deploy the Docker image somewhere with a public HTTPS URL, with
-   `GNOSTUDIO_EXEC_TOKEN=<secret>`.
-2. In the Vercel project set `GNOSTUDIO_EXEC_MODE=remote`,
-   `GNOSTUDIO_WORKER_URL=https://<worker>` and
-   `GNOSTUDIO_WORKER_TOKEN=<the same secret>`, plus `GROQ_API_KEY`.
+   `GNOLABS_EXEC_TOKEN=<secret>`.
+2. In the Vercel project set `GNOLABS_EXEC_MODE=remote`,
+   `GNOLABS_WORKER_URL=https://<worker>` and
+   `GNOLABS_WORKER_TOKEN=<the same secret>`, plus `GROQ_API_KEY`.
 3. Deploy. The Settings page shows whether the worker answered and which gno
    version it runs.
 
@@ -102,6 +102,6 @@ the security analyzer, AI, deployment and the editor; builds and tests report
 that no toolchain is available.
 
 To let the public use the worker through your Vercel app without handing out
-the token, leave `GNOSTUDIO_EXEC_TOKEN` unset on Vercel (the browser then
+the token, leave `GNOLABS_EXEC_TOKEN` unset on Vercel (the browser then
 needs no token) and keep it set on the worker: only your Vercel server knows
-the worker token. Tune `GNOSTUDIO_EXEC_RATE_PER_MIN` to taste.
+the worker token. Tune `GNOLABS_EXEC_RATE_PER_MIN` to taste.

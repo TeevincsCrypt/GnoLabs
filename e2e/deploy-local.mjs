@@ -1,5 +1,5 @@
 // Drives the deploy dialog with a test wallet. The wallet implements the
-// injected Adena methods GnoStudio calls; its DoContract signs and broadcasts
+// injected Adena methods GnoLabs calls; its DoContract signs and broadcasts
 // the real addpkg transaction with gnokey against a local gnodev node.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";

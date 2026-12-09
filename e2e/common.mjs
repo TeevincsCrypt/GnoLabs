@@ -6,11 +6,11 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 
 export const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
 
-/** A browser context with GnoStudio's network set to the local gnodev node. */
+/** A browser context with GnoLabs's network set to the local gnodev node. */
 export async function localContext() {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await ctx.addInitScript(() => localStorage.setItem("gnostudio:settings", JSON.stringify({ network: "local" })));
+  await ctx.addInitScript(() => localStorage.setItem("gnolabs:settings", JSON.stringify({ network: "local" })));
   return { browser, ctx };
 }
 

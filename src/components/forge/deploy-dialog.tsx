@@ -134,7 +134,7 @@ export function DeployDialog({
   const nameMatches = pathCheck.name === pkgName;
 
   const blockers: string[] = [];
-  if (network.readOnly) blockers.push(`${network.name} is read-only in GnoStudio. Switch to Onyx Testnet or a local node.`);
+  if (network.readOnly) blockers.push(`${network.name} is read-only in GnoLabs. Switch to Onyx Testnet or a local node.`);
   if (!wallet.installed) blockers.push("Install the Adena wallet extension, or use the gnokey workflow.");
   else if (!wallet.connected) blockers.push("Connect Adena.");
   if (wrongNetwork) blockers.push(`Adena is on ${wallet.chainId}; switch it to ${network.chainId}.`);
@@ -159,7 +159,7 @@ export function DeployDialog({
       const res = await addPackage({
         creator: wallet.address, pkgName, pkgPath, files, gasWanted, gasFee: feeNum,
         network: { chainId: network.chainId, rpcUrl: network.rpcUrl },
-        memo: "Deployed with GnoStudio",
+        memo: "Deployed with GnoLabs",
       });
       const check = res.check_tx?.ResponseBase;
       const deliver = res.deliver_tx?.ResponseBase;
@@ -333,8 +333,8 @@ function GnokeyGuide({ network, pkgPath, gasWanted, fee }: { network: { chainId:
   const real = gnokeyCommand({ net, pkgPath, gasWanted, fee: fee ?? 0 });
   return (
     <div className="space-y-4 text-xs">
-      <Notice tone="info">Use this if you prefer the CLI or a hardware-backed key. GnoStudio never handles your keys: commands run on your machine and gnokey asks for your password locally.</Notice>
-      {network.readOnly && <Notice tone="warning">{network.name} is read-only in GnoStudio; these commands are shown for reference only.</Notice>}
+      <Notice tone="info">Use this if you prefer the CLI or a hardware-backed key. GnoLabs never handles your keys: commands run on your machine and gnokey asks for your password locally.</Notice>
+      {network.readOnly && <Notice tone="warning">{network.name} is read-only in GnoLabs; these commands are shown for reference only.</Notice>}
       <ol className="list-decimal space-y-3 pl-4">
         <li>Export the project (Download in GnoForge) and unzip it, or copy the package files into a folder. Make sure <span className="font-mono">gnomod.toml</span> declares <span className="font-mono">module = &quot;{pkgPath}&quot;</span>.</li>
         <li>

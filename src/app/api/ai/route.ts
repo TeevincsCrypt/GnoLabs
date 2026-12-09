@@ -8,7 +8,7 @@ import { fail, json, rateLimit, readJson } from "@/lib/server/http";
  * the browser after the developer reviews the diff.
  */
 export async function POST(req: Request) {
-  const limited = rateLimit(req, "ai", Number(process.env.GNOSTUDIO_AI_RATE_PER_MIN || 20));
+  const limited = rateLimit(req, "ai", Number(process.env.GNOLABS_AI_RATE_PER_MIN || 20));
   if (limited) return limited;
   const body = await readJson<Partial<AiRequest>>(req);
   if (body instanceof Response) return body;

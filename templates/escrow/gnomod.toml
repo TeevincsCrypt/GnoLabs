@@ -1,2 +1,2 @@
-module = "gno.land/r/gnostudio/escrow"
+module = "gno.land/r/gnolabs/escrow"
 gno = "0.9"

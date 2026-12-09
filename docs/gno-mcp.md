@@ -12,40 +12,40 @@ describes it as work in progress, unaudited and pre-release.
   and transaction history), writes (call, run, deploy) with an agent key or
   a user-authorized session, and key and faucet management.
 - Built-in profiles for Onyx (`onyx-1`), mainnet (`gnoland-1`, read-only)
-  and local gnodev, matching GnoStudio's networks.
+  and local gnodev, matching GnoLabs's networks.
 - A `gno` skill: reference notes on interrealm semantics, security, patterns,
   Render, the stdlib and per-network facts, plus `gno-build`, `gno-audit`,
   `gno-debug` and `gno-onboard` workflows.
 - Safety design: keys stay in gnokey, no signing on mainnet, chain output
   wrapped as untrusted content, an append-only write log.
 
-## Fit with GnoStudio
+## Fit with GnoLabs
 
 | Question | Assessment |
 |---|---|
-| Can GnoStudio's server call it? | It is a stdio (and container) MCP server meant for agent clients such as Claude Code or Cursor. A Next.js route could spawn it, but that adds a Go binary next to the gno toolchain for reads GnoStudio already makes directly over RPC. |
-| Does it replace GnoStudio's chain layer? | No. GnoLens and the Debugger need structured results (state lists, decoded messages, stack frames, source excerpts); gnomcp returns agent-oriented text budgets and envelopes. |
-| Does it fit the AI assistant? | Partly. GnoStudio uses Groq chat completions without tool calling, so the model never acts on the chain. Wiring MCP tools to the model would let it query realms on its own, which conflicts with GnoStudio's rule that every chain fact on screen comes from a deterministic query, not from the model. |
-| Write path | gnomcp signs with agent keys or sessions authorized through gnokey. GnoStudio signs only in the user's wallet, per transaction. Different trust models; GnoStudio's is the one the product requires. |
+| Can GnoLabs's server call it? | It is a stdio (and container) MCP server meant for agent clients such as Claude Code or Cursor. A Next.js route could spawn it, but that adds a Go binary next to the gno toolchain for reads GnoLabs already makes directly over RPC. |
+| Does it replace GnoLabs's chain layer? | No. GnoLens and the Debugger need structured results (state lists, decoded messages, stack frames, source excerpts); gnomcp returns agent-oriented text budgets and envelopes. |
+| Does it fit the AI assistant? | Partly. GnoLabs uses Groq chat completions without tool calling, so the model never acts on the chain. Wiring MCP tools to the model would let it query realms on its own, which conflicts with GnoLabs's rule that every chain fact on screen comes from a deterministic query, not from the model. |
+| Write path | gnomcp signs with agent keys or sessions authorized through gnokey. GnoLabs signs only in the user's wallet, per transaction. Different trust models; GnoLabs's is the one the product requires. |
 
 ## Decision
 
-Not integrated as a runtime dependency. GnoStudio already implements the
+Not integrated as a runtime dependency. GnoLabs already implements the
 reads it needs with typed RPC calls, and its AI deliberately has no chain
 tools.
 
 What was used:
 
 - **Facts, cross-checked.** Its network notes confirmed or corrected several
-  details in GnoStudio: the tx-indexer GraphQL endpoint is `/graphql/query`
-  (fixed), `node_info.version` identifies no release so GnoStudio now shows
+  details in GnoLabs: the tx-indexer GraphQL endpoint is `/graphql/query`
+  (fixed), `node_info.version` identifies no release so GnoLabs now shows
   the node's `build_version` when present (fixed), simulation does not
   type-check on an inert chain (the deploy dialog's lint gate exists for
   this reason), and the `qpkgmeta_json` statuses and approver behaviour
   (reflected in GnoLens and the deploy messages).
 - **Recommendation for users.** Developers who also work with an AI coding
-  agent can install gnomcp alongside GnoStudio: the agent gets chain tools,
-  GnoStudio gives the human a visual workspace over the same networks.
+  agent can install gnomcp alongside GnoLabs: the agent gets chain tools,
+  GnoLabs gives the human a visual workspace over the same networks.
 
 Re-evaluate when gnomcp ships a stable, audited release or an HTTP transport
 that a web server can call without spawning processes.

@@ -1,15 +1,15 @@
-<p><img src="public/brand/logo.png" alt="GnoStudio logo" width="72"></p>
+<p><img src="public/brand/logo.png" alt="GnoLabs logo" width="72"></p>
 
-# GnoStudio
+# GnoLabs
 
 **Build. Test. Inspect. Deploy.** A web workspace for Gno.land developers:
 write a realm, compile and test it with the real gno toolchain, review it for
 security problems, deploy it to the Onyx testnet from your wallet, and
 inspect it on chain, in one loop.
 
-Live: https://gnostudio.vercel.app (Vercel, deployed from `main`).
+Live: https://gnolabs.vercel.app (Vercel, deployed from `main`).
 
-> GnoStudio is an independent developer tool. It is not an official Gno.land
+> GnoLabs is an independent developer tool. It is not an official Gno.land
 > or NewTendermint product. Product names are configurable
 > (`NEXT_PUBLIC_PRODUCT_NAME`, `NEXT_PUBLIC_FORGE_NAME`, `NEXT_PUBLIC_LENS_NAME`) and so is the
 > logo (`NEXT_PUBLIC_LOGO_URL`).
@@ -40,7 +40,7 @@ toolchain/install-gno.sh /opt/gno-onyx   # gno toolchain pinned to Onyx's releas
 npm run dev                              # http://localhost:3000 (landing), /overview (workspace)
 ```
 
-Or with Docker: `docker build -t gnostudio . && docker run -p 3000:3000 gnostudio`.
+Or with Docker: `docker build -t gnolabs . && docker run -p 3000:3000 gnolabs`.
 
 ## Documentation
 
@@ -62,7 +62,7 @@ The same documents are available in the app under **Documentation**.
 - The execution endpoint runs only `gno fmt`, `gno lint` and `gno test` on
   files written to a private temporary directory, without a shell, with time,
   size, output, concurrency and rate limits, and optionally behind a token.
-- GnoStudio never asks for a mnemonic or private key. Deployments are signed
+- GnoLabs never asks for a mnemonic or private key. Deployments are signed
   in Adena after an explicit confirmation; mainnet is read-only.
 - AI output never changes code until the user accepts the diff, and a
   snapshot is taken first.

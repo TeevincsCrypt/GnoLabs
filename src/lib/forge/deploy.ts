@@ -19,7 +19,7 @@ export function packageNameOf(files: ProjectFile[], pkgPath: string): string {
 export function feeFor(gasWanted: number, gp: { gas: string; price: string } | null): { fee: number; basis: string } | null {
   const m = gp ? /^(\d+)ugnot$/.exec(gp.price) : null;
   const per = gp ? Number(gp.gas) : 0;
-  // Unknown gas price: the developer must enter the fee; GnoStudio does not guess.
+  // Unknown gas price: the developer must enter the fee; GnoLabs does not guess.
   if (!gp || !m || !per) return null;
   // Integer arithmetic: ceil(gasWanted × price ÷ per × 1.1) without float drift.
   const fee = Math.ceil((gasWanted * Number(m[1]) * 11) / (per * 10));

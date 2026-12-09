@@ -1,2 +1,2 @@
-module = "gno.land/r/gnostudio/tokenregistry"
+module = "gno.land/r/gnolabs/tokenregistry"
 gno = "0.9"

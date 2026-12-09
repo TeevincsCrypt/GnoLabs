@@ -36,7 +36,7 @@ export const api = {
     const token = getSettings().execToken;
     const r = await request<{ result: ExecResult }>("/api/forge/exec", {
       method: "POST",
-      headers: { "content-type": "application/json", ...(token ? { "x-gnostudio-exec-token": token } : {}) },
+      headers: { "content-type": "application/json", ...(token ? { "x-gnolabs-exec-token": token } : {}) },
       body: JSON.stringify({ action, files }),
     });
     return r.result;

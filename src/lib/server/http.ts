@@ -54,18 +54,18 @@ function safeEqual(a: string, b: string): boolean {
   return ab.length === bb.length && timingSafeEqual(ab, bb);
 }
 
-/** When GNOSTUDIO_EXEC_TOKEN is set, toolchain execution requires it. */
+/** When GNOLABS_EXEC_TOKEN is set, toolchain execution requires it. */
 export function checkExecToken(req: Request): Response | null {
-  const expected = process.env.GNOSTUDIO_EXEC_TOKEN;
+  const expected = process.env.GNOLABS_EXEC_TOKEN;
   if (!expected) return null;
-  const got = req.headers.get("x-gnostudio-exec-token") ?? "";
+  const got = req.headers.get("x-gnolabs-exec-token") ?? "";
   if (!safeEqual(got, expected)) return fail("A valid execution token is required (set it in Settings).", 401);
   return null;
 }
 
 /** The local gnodev network is only reachable when the server runs next to it. */
 export function localNetworkEnabled(): boolean {
-  const v = process.env.GNOSTUDIO_ENABLE_LOCAL_NETWORK;
+  const v = process.env.GNOLABS_ENABLE_LOCAL_NETWORK;
   if (v) return v === "1" || v === "true";
   return process.env.NODE_ENV === "development";
 }
@@ -75,7 +75,7 @@ export function resolveNetwork(id: string | null | undefined): GnoNetwork | Resp
   const net = NETWORKS[nid];
   if (!net) return fail(`Unknown network "${id}".`, 400);
   if (nid === "local" && !localNetworkEnabled()) {
-    return fail("The local network is disabled on this server (set GNOSTUDIO_ENABLE_LOCAL_NETWORK=1).", 403);
+    return fail("The local network is disabled on this server (set GNOLABS_ENABLE_LOCAL_NETWORK=1).", 403);
   }
   return net;
 }

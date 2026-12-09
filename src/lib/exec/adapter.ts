@@ -3,12 +3,12 @@ import type { ExecAction, ExecResult, ProjectFile } from "../types";
 import { localToolchainFromEnv, runLocal, toolchainVersion } from "./local";
 
 /**
- * Execution adapter. GnoStudio never simulates toolchain results: it either
- * runs the real gno binary (local), forwards the request to a GnoStudio worker
+ * Execution adapter. GnoLabs never simulates toolchain results: it either
+ * runs the real gno binary (local), forwards the request to a GnoLabs worker
  * that does (remote), or reports that no toolchain is available (disabled).
  *
- *   GNOSTUDIO_EXEC_MODE=local|remote|disabled|auto (default auto)
- *   auto = local if the gno binary runs, else remote if GNOSTUDIO_WORKER_URL
+ *   GNOLABS_EXEC_MODE=local|remote|disabled|auto (default auto)
+ *   auto = local if the gno binary runs, else remote if GNOLABS_WORKER_URL
  *          is set, else disabled.
  */
 export type ExecMode = "local" | "remote" | "disabled";
@@ -33,12 +33,12 @@ export async function execStatus(force = false): Promise<ExecStatusInfo> {
 }
 
 async function computeStatus(): Promise<ExecStatusInfo> {
-  const configured = (process.env.GNOSTUDIO_EXEC_MODE || "auto").toLowerCase();
-  const requiresToken = Boolean(process.env.GNOSTUDIO_EXEC_TOKEN);
-  const workerUrl = process.env.GNOSTUDIO_WORKER_URL;
+  const configured = (process.env.GNOLABS_EXEC_MODE || "auto").toLowerCase();
+  const requiresToken = Boolean(process.env.GNOLABS_EXEC_TOKEN);
+  const workerUrl = process.env.GNOLABS_WORKER_URL;
 
   if (configured === "disabled") {
-    return { mode: "disabled", available: false, requiresToken, detail: "Execution is disabled (GNOSTUDIO_EXEC_MODE=disabled)." };
+    return { mode: "disabled", available: false, requiresToken, detail: "Execution is disabled (GNOLABS_EXEC_MODE=disabled)." };
   }
   if (configured === "local" || configured === "auto") {
     const tc = localToolchainFromEnv();
@@ -65,7 +65,7 @@ async function computeStatus(): Promise<ExecStatusInfo> {
       if (res.ok && remote?.available && remote.mode === "local") {
         return {
           mode: "remote", available: true, version: remote.version, workerUrl: new URL(workerUrl).origin, requiresToken,
-          detail: `Remote GnoStudio worker at ${new URL(workerUrl).host}.`,
+          detail: `Remote GnoLabs worker at ${new URL(workerUrl).host}.`,
         };
       }
       return { mode: "remote", available: false, workerUrl, requiresToken, detail: `Worker responded without a usable toolchain (HTTP ${res.status}).` };
@@ -81,7 +81,7 @@ async function computeStatus(): Promise<ExecStatusInfo> {
 
 function workerHeaders(): Record<string, string> {
   const h: Record<string, string> = { "content-type": "application/json" };
-  if (process.env.GNOSTUDIO_WORKER_TOKEN) h["x-gnostudio-exec-token"] = process.env.GNOSTUDIO_WORKER_TOKEN;
+  if (process.env.GNOLABS_WORKER_TOKEN) h["x-gnolabs-exec-token"] = process.env.GNOLABS_WORKER_TOKEN;
   return h;
 }
 
@@ -98,7 +98,7 @@ export async function execute(action: ExecAction, files: ProjectFile[]): Promise
     return { ...r, toolchain: { mode: "local", version: status.version } };
   }
   // remote
-  const res = await fetch(new URL("/api/forge/exec", process.env.GNOSTUDIO_WORKER_URL!), {
+  const res = await fetch(new URL("/api/forge/exec", process.env.GNOLABS_WORKER_URL!), {
     method: "POST",
     headers: workerHeaders(),
     body: JSON.stringify({ action, files }),
@@ -118,7 +118,7 @@ export async function execute(action: ExecAction, files: ProjectFile[]): Promise
   if (!r || typeof r.status !== "string") {
     return {
       action, status: "error", exitCode: null, durationMs: 0, command: `gno ${action}`, stdout: "", stderr: JSON.stringify(body).slice(0, 4000),
-      diagnostics: [], toolchain: { mode: "remote" }, message: "The worker's response was not a GnoStudio execution result.",
+      diagnostics: [], toolchain: { mode: "remote" }, message: "The worker's response was not a GnoLabs execution result.",
     };
   }
   return { ...r, toolchain: { mode: "remote", version: r.toolchain?.version ?? status.version } };

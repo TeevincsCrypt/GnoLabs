@@ -1,6 +1,6 @@
 # Gno project guide
 
-A short guide to the packages GnoStudio builds, written against the Gno
+A short guide to the packages GnoLabs builds, written against the Gno
 release Onyx runs (v1.8.x). The six templates in `templates/` are working
 examples of everything below; each passes `gno lint` and `gno test`.
 
@@ -15,7 +15,7 @@ counter/
 ```
 
 ```toml
-module = "gno.land/r/gnostudio/counter"
+module = "gno.land/r/gnolabs/counter"
 gno = "0.9"
 ```
 
@@ -26,7 +26,7 @@ gno = "0.9"
   before a `/vN` suffix (`gno.land/r/me/app/v2` → `package app`). Onyx rejects
   a mismatch.
 - On-chain packages may only contain `.gno`, `.toml`, `.md` and `LICENSE`
-  files. GnoStudio ignores other files when building and deploying.
+  files. GnoLabs ignores other files when building and deploying.
 
 ## Crossing functions
 
@@ -48,7 +48,7 @@ func Increment(cur realm) int {
 - Identify the caller with `cur.Previous().Address()`. Do not use
   `unsafe.OriginCaller()` for authorization: in a crossing function it names
   whoever signed the transaction, not the realm or user that called you.
-  GnoStudio's analyzer flags this (rule GS001).
+  GnoLabs's analyzer flags this (rule GS001).
 - `cur` is a fixed binding: do not reassign it or take its address.
 - Read-only functions (`Render`, getters) do not cross and must not mutate
   state.
@@ -112,7 +112,7 @@ func TestPostReplyUpvote(cur realm, t *testing.T) {
   and cannot be recovered; assert it with
   `uassert.AbortsWithMessage(t, cur, "message", func() { Decrement(cross(cur)) })`.
 - Read-only functions are called directly and need no `cur`.
-- `gno test -v` prints gas per test; GnoStudio shows it in the Tests panel.
+- `gno test -v` prints gas per test; GnoLabs shows it in the Tests panel.
 
 ## Imports
 

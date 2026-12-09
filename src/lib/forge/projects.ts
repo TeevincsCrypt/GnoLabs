@@ -52,7 +52,7 @@ func TestSetGreeting(cur realm, t *testing.T) {
 }
 `,
     },
-    { path: "README.md", content: `# ${name}\n\nA new Gno realm created with GnoStudio.\n` },
+    { path: "README.md", content: `# ${name}\n\nA new Gno realm created with GnoLabs.\n` },
   ];
 }
 

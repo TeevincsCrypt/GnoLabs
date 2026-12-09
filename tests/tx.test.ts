@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { decodeTx, parseExecution } from "@/lib/gno/tx";
 import { normalizeTxHash, messageFromLog } from "@/lib/gno/rpc";
 
-// Captured from a local gnodev node (gnolang/gno v1.8.1-rc.1).
+// Captured from a local gnodev node (gnolang/gno v1.8.1-rc.1), before the
+// rename, so the recorded package path is still gno.land/r/gnostudio/counter.
 const INCREMENT_TX =
   "CmEKCi92bS5tX2NhbGwSUwooZzFqZzhtdHV0dTlraGhmd2M0bnhtdWhjcGZ0ZjBwYWpkaGZ2c3FmNSIcZ25vLmxhbmQvci9nbm9zdHVkaW8vY291bnRlcioJSW5jcmVtZW50EhMIgK3iBBIMMTAwMDAwMHVnbm90Gn4KOgoTL3RtLlB1YktleVNlY3AyNTZrMRIjCiED4WE22xceMt9ImTWUHwVuIviYY+NznQq3zUnsQoOcnbISQFC94xJoV0UWxfOEKbRAvUHkH3rUSOs5aod9mbCsk6T1KWAWqN20uTESHfhYI/Skp8z4svBxUaqawxAOFBVBsxk=";
 

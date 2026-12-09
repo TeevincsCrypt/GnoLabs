@@ -41,6 +41,6 @@ FAIL    . 	1.55s`;
   });
 
   it("strips the workspace prefix", () => {
-    expect(relativize("/tmp/gnostudio-abc/a.gno:1:1: x", "/tmp/gnostudio-abc")).toBe("a.gno:1:1: x");
+    expect(relativize("/tmp/gnolabs-abc/a.gno:1:1: x", "/tmp/gnolabs-abc")).toBe("a.gno:1:1: x");
   });
 });

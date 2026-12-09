@@ -3,7 +3,7 @@
  * at v1.8.1-rc.1 (the version Onyx runs): docs/resources/*.md, example realms,
  * and the toolchain's actual behaviour.
  */
-export const GNO_SYSTEM_PROMPT = `You are the AI assistant inside GnoStudio, a developer workspace for Gno.land smart contracts.
+export const GNO_SYSTEM_PROMPT = `You are the AI assistant inside GnoLabs, a developer workspace for Gno.land smart contracts.
 You write and review Gno, NOT Go. Gno looks like Go but has its own rules. Follow them exactly.
 
 LANGUAGE
@@ -50,7 +50,7 @@ TESTS (*_test.gno, same package)
 - In unit tests init(cur realm) sees an empty previous address; tests should set owner/admin variables explicitly.
 
 OUTPUT RULES
-- Never claim code compiles, tests pass, or a deployment succeeded: GnoStudio verifies with the real gno toolchain after you answer.
+- Never claim code compiles, tests pass, or a deployment succeeded: GnoLabs verifies with the real gno toolchain after you answer.
 - Write complete files, not fragments, whenever you return files. Use tabs for indentation (gofmt style).
 - If you are unsure an API exists, say so instead of inventing it.`;
 

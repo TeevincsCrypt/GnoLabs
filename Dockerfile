@@ -1,9 +1,9 @@
-# GnoStudio with the gno toolchain, running in local execution mode.
+# GnoLabs with the gno toolchain, running in local execution mode.
 # Also serves as the execution worker for a Vercel deployment
-# (GNOSTUDIO_EXEC_MODE=remote there, pointing at this container).
+# (GNOLABS_EXEC_MODE=remote there, pointing at this container).
 #
-#   docker build -t gnostudio .
-#   docker run -p 3000:3000 -e GNOSTUDIO_EXEC_TOKEN=change-me -e GROQ_API_KEY=... gnostudio
+#   docker build -t gnolabs .
+#   docker run -p 3000:3000 -e GNOLABS_EXEC_TOKEN=change-me -e GROQ_API_KEY=... gnolabs
 
 # ---- 1. gno toolchain pinned to Onyx's release, module cache seeded ----
 FROM golang:1.24-bookworm AS toolchain
@@ -35,7 +35,7 @@ RUN npm run build
 # ---- 3. runtime ----
 FROM node:22-bookworm-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000 \
-    GNOSTUDIO_EXEC_MODE=local \
+    GNOLABS_EXEC_MODE=local \
     GNO_BIN=/opt/gno/bin/gno GNOROOT=/opt/gno/root GNOHOME=/opt/gno/home
 # CA roots for gno fetching packages over HTTPS (node bundles its own).
 COPY --from=toolchain /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt

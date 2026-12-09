@@ -467,7 +467,7 @@ interface IndexedTx { hash: string; block_height: number; success: boolean; gas_
 
 function TxsTab({ network, path }: { network: GnoNetwork; path: string }) {
   const [txs, reload] = useLens<IndexedTx[]>(network.id, "txs", { path });
-  if (!network.indexerUrl) return <EmptyState title="No indexer" description={`${network.name} has no transaction indexer configured in GnoStudio.`} />;
+  if (!network.indexerUrl) return <EmptyState title="No indexer" description={`${network.name} has no transaction indexer configured in GnoLabs.`} />;
   if (txs.state === "loading" || txs.state === "idle") return <LoadingBlock label="Querying tx-indexer…" />;
   if (txs.state === "error") return <ErrorState className="m-4" title="Indexer query failed" message={txs.error} action={<Button size="sm" onClick={reload}>Retry</Button>} />;
   if (!txs.data.length) return <EmptyState title="No indexed transactions" description="The indexer has no calls or deployments for this path." />;

@@ -23,7 +23,7 @@ export function DocsView({ doc }: { doc: DocPage }) {
   const router = useRouter();
   // Product names in the docs follow the configured branding.
   const content = React.useMemo(
-    () => doc.content.replaceAll("GnoStudio", BRAND.product).replaceAll("GnoForge", BRAND.forge).replaceAll("GnoLens", BRAND.lens),
+    () => doc.content.replaceAll("GnoLabs", BRAND.product).replaceAll("GnoForge", BRAND.forge).replaceAll("GnoLens", BRAND.lens),
     [doc.content],
   );
   return (

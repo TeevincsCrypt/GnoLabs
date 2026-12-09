@@ -24,7 +24,10 @@ interface WalletCtx extends WalletState {
 }
 
 const Ctx = React.createContext<WalletCtx | null>(null);
-const SESSION_KEY = "gnostudio:wallet-connected";
+const SESSION_KEY = "gnolabs:wallet-connected";
+/** Set while the product was called GnoStudio; still honoured on read. */
+const LEGACY_SESSION_KEY = "gnostudio:wallet-connected";
+const wasConnected = () => Boolean(localStorage.getItem(SESSION_KEY) ?? localStorage.getItem(LEGACY_SESSION_KEY));
 
 export function useWallet(): WalletCtx {
   const c = React.useContext(Ctx);
@@ -64,10 +67,10 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       setState((s) => ({ ...s, installed: Boolean(a) }));
       if (a) {
         adena.onWalletChange(() => {
-          if (localStorage.getItem(SESSION_KEY)) void refresh();
+          if (wasConnected()) void refresh();
         });
         // Only re-read the account if the user connected in a previous visit.
-        if (localStorage.getItem(SESSION_KEY)) await refresh();
+        if (wasConnected()) await refresh();
       }
     });
     return () => {
@@ -89,11 +92,12 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, [refresh]);
 
   /**
-   * Adena's injected API has no disconnect method: GnoStudio forgets the
+   * Adena's injected API has no disconnect method: GnoLabs forgets the
    * account locally. Revoke the site in Adena's settings to remove access.
    */
   const disconnect = React.useCallback(() => {
     localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(LEGACY_SESSION_KEY);
     setState((s) => ({ installed: s.installed, connected: false, busy: false }));
   }, []);
 

@@ -2,7 +2,7 @@
 /**
  * Adena browser-extension integration through the injected `window.adena`
  * object. Method names and payload shapes follow the type definitions in
- * @adena-wallet/sdk 0.1.3 (AdenaWallet). GnoStudio never sees keys: Adena
+ * @adena-wallet/sdk 0.1.3 (AdenaWallet). GnoLabs never sees keys: Adena
  * shows every transaction to the user, who approves or rejects it there.
  */
 

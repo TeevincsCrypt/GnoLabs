@@ -1,2 +1,2 @@
-module = "gno.land/r/gnostudio/counter"
+module = "gno.land/r/gnolabs/counter"
 gno = "0.9"

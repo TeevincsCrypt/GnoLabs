@@ -1,2 +1,2 @@
-module = "gno.land/r/gnostudio/board"
+module = "gno.land/r/gnolabs/board"
 gno = "0.9"

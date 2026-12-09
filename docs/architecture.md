@@ -1,6 +1,6 @@
 # Architecture
 
-GnoStudio is one Next.js application. The browser holds the user's projects;
+GnoLabs is one Next.js application. The browser holds the user's projects;
 the server runs the gno toolchain, talks to Gno.land nodes and calls the AI
 provider. Nothing on the server stores user code.
 
@@ -10,7 +10,7 @@ Browser (React, Monaco, Adena)                Next.js server (route handlers)
 GnoForge IDE  ── files ─────────────────────▶ /api/forge/exec ──▶ exec adapter
   projects, snapshots, builds,                                     ├─ local: gno fmt|lint|test
   reports, deployments (IndexedDB)                                 │   in a private temp dir
-                                                                   └─ remote: another GnoStudio
+                                                                   └─ remote: another GnoLabs
                                                                        instance (worker)
 GnoLens / Debugger / Deployments ──────────▶ /api/lens, /api/lens/address,
                                               /api/debugger/tx ──▶ tm2 JSON-RPC (abci_query,
@@ -40,11 +40,11 @@ Deploy dialog ── Adena DoContract (user signs in the wallet) ──▶ chain
 
 ## Execution adapter
 
-`src/lib/exec/adapter.ts` picks a mode from `GNOSTUDIO_EXEC_MODE`:
+`src/lib/exec/adapter.ts` picks a mode from `GNOLABS_EXEC_MODE`:
 
 - **local**: runs the `gno` binary from `GNO_BIN`.
-- **remote**: forwards the request to `GNOSTUDIO_WORKER_URL`, another
-  GnoStudio deployment running in local mode (for example the Docker image).
+- **remote**: forwards the request to `GNOLABS_WORKER_URL`, another
+  GnoLabs deployment running in local mode (for example the Docker image).
   The serverless deployment on Vercel uses this mode because a function
   cannot ship the toolchain.
 - **disabled**: reports `toolchain_unavailable`. No results are ever
@@ -62,16 +62,16 @@ The local runner (`src/lib/exec/local.ts`):
    `gno fmt -w .`, `gno lint .` or `gno test -v .`. User input never reaches
    argv;
 4. gives the process a reduced environment (PATH, HOME, GNOROOT, GNOHOME and
-   proxy settings), a timeout (`GNOSTUDIO_EXEC_TIMEOUT_MS`, 60 s by default),
+   proxy settings), a timeout (`GNOLABS_EXEC_TIMEOUT_MS`, 60 s by default),
    an output cap (512 KiB) and a concurrency semaphore
-   (`GNOSTUDIO_EXEC_CONCURRENCY`, 2 by default);
+   (`GNOLABS_EXEC_CONCURRENCY`, 2 by default);
 5. parses diagnostics (`file:line:col: message (code=…)`), per-test results
    (gno writes them to stderr), gas per test and missing dependencies, then
    deletes the directory.
 
-The endpoint is rate limited per IP (`GNOSTUDIO_EXEC_RATE_PER_MIN`) and can
-require a shared token (`GNOSTUDIO_EXEC_TOKEN`, sent as the
-`x-gnostudio-exec-token` header and compared in constant time). Gno code run
+The endpoint is rate limited per IP (`GNOLABS_EXEC_RATE_PER_MIN`) and can
+require a shared token (`GNOLABS_EXEC_TOKEN`, sent as the
+`x-gnolabs-exec-token` header and compared in constant time). Gno code run
 by `gno test` executes inside the GnoVM, which has no file system, network or
 process access, but a public deployment should still set a token, run the
 worker in a container, and keep the limits.
@@ -83,7 +83,7 @@ failure.
 
 ### Why `gno lint` is the compile step
 
-`gno test` skips type-checking a package that has no test files, so GnoStudio
+`gno test` skips type-checking a package that has no test files, so GnoLabs
 uses `gno lint`, which type-checks every file, as its compile step and runs
 `gno test` only when the package compiles.
 
@@ -156,7 +156,7 @@ chain. The report (Markdown or JSON) contains only results that were produced.
 `src/lib/wallet/adena.ts` wraps the injected Adena API: `AddEstablish`,
 `GetAccount`, `GetNetwork`, `SwitchNetwork`, `AddNetwork` and `DoContract`
 with a `/vm.m_addpkg` message. The page never sees a key. Mainnet is
-read-only in GnoStudio. The gnokey tab produces the equivalent
+read-only in GnoLabs. The gnokey tab produces the equivalent
 `gnokey maketx addpkg` command for people who sign on the command line.
 
 ## Persistence

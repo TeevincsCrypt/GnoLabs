@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     rules: {
-      // GnoStudio resets dialog state and starts loads in effects keyed on
+      // GnoLabs resets dialog state and starts loads in effects keyed on
       // their inputs (open, path, network). Kept visible as warnings rather
       // than rewritten around the React Compiler's preferred patterns.
       "react-hooks/set-state-in-effect": "warn",

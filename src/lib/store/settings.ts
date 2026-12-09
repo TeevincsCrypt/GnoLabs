@@ -4,10 +4,10 @@ import type { NetworkId } from "../gno/networks";
 
 export interface Settings {
   network: NetworkId;
-  /** sent as x-gnostudio-exec-token when the server requires it */
+  /** sent as x-gnolabs-exec-token when the server requires it */
   execToken: string;
   editorFontSize: number;
-  editorTheme: "gnostudio-light" | "gnostudio-dark" | "vs-dark" | "hc-black";
+  editorTheme: "gnolabs-light" | "gnolabs-dark" | "vs-dark" | "hc-black";
   wordWrap: boolean;
   /** default gas-wanted for deployments */
   deployGasWanted: number;
@@ -18,13 +18,15 @@ export const DEFAULT_SETTINGS: Settings = {
   network: "onyx",
   execToken: "",
   editorFontSize: 13,
-  editorTheme: "gnostudio-light",
+  editorTheme: "gnolabs-light",
   wordWrap: false,
   deployGasWanted: 50_000_000,
   aiEnabled: true,
 };
 
-const KEY = "gnostudio:settings";
+const KEY = "gnolabs:settings";
+/** Settings saved while the product was called GnoStudio. */
+const LEGACY_KEY = "gnostudio:settings";
 const listeners = new Set<() => void>();
 let cache: Settings | null = null;
 
@@ -32,7 +34,11 @@ function read(): Settings {
   if (cache) return cache;
   if (typeof window === "undefined") return DEFAULT_SETTINGS;
   try {
-    cache = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY) ?? "{}") as Partial<Settings> & { editorTheme?: string };
+    if (typeof saved.editorTheme === "string" && saved.editorTheme.startsWith("gnostudio-")) {
+      saved.editorTheme = saved.editorTheme.replace("gnostudio-", "gnolabs-") as Settings["editorTheme"];
+    }
+    cache = { ...DEFAULT_SETTINGS, ...(saved as Partial<Settings>) };
   } catch {
     cache = DEFAULT_SETTINGS;
   }

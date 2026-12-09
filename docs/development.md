@@ -36,7 +36,7 @@ In particular:
 ## Adding a template
 
 1. Create `templates/<id>/` with `gnomod.toml` (module
-   `gno.land/r/gnostudio/<id>`), the code, tests and a README.
+   `gno.land/r/gnolabs/<id>`), the code, tests and a README.
 2. Add an entry to `templates/manifest.json`.
 3. `GNO_BIN=… GNOROOT=… npm run verify:templates` must pass.
 
@@ -61,7 +61,7 @@ documentation, and use it only locally. To produce a transaction for the
 Debugger:
 
 ```bash
-gnokey maketx call -pkgpath gno.land/r/gnostudio/counter -func Decrement \
+gnokey maketx call -pkgpath gno.land/r/gnolabs/counter -func Decrement \
   -gas-fee 1000000ugnot -gas-wanted 5000000 -simulate skip -broadcast \
   -chainid dev -remote http://127.0.0.1:26657 test1
 ```

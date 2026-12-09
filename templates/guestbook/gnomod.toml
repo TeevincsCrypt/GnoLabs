@@ -1,2 +1,2 @@
-module = "gno.land/r/gnostudio/guestbook"
+module = "gno.land/r/gnolabs/guestbook"
 gno = "0.9"

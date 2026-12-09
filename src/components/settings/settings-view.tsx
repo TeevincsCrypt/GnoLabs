@@ -72,7 +72,7 @@ export function SettingsView() {
               <Input type="number" min={10} max={22} value={s.editorFontSize} onChange={(e) => updateSettings({ editorFontSize: Math.min(22, Math.max(10, Number(e.target.value) || 13)) })} className="w-24" />
             </Row>
             <Row label="Theme">
-              <Select value={s.editorTheme} onValueChange={(v) => updateSettings({ editorTheme: v as typeof s.editorTheme })} options={[{ value: "gnostudio-light", label: `${BRAND.product} light` }, { value: "gnostudio-dark", label: `${BRAND.product} ink (dark)` }, { value: "vs-dark", label: "VS Dark" }, { value: "hc-black", label: "High contrast" }]} className="w-56" />
+              <Select value={s.editorTheme} onValueChange={(v) => updateSettings({ editorTheme: v as typeof s.editorTheme })} options={[{ value: "gnolabs-light", label: `${BRAND.product} light` }, { value: "gnolabs-dark", label: `${BRAND.product} ink (dark)` }, { value: "vs-dark", label: "VS Dark" }, { value: "hc-black", label: "High contrast" }]} className="w-56" />
             </Row>
             <Row label="Word wrap">
               <label className="flex items-center gap-2 text-xs"><input type="checkbox" className="accent-[var(--color-accent)]" checked={s.wordWrap} onChange={(e) => updateSettings({ wordWrap: e.target.checked })} />Wrap long lines</label>
@@ -93,7 +93,7 @@ export function SettingsView() {
                   {health.exec.version && <Field label="gno version" mono>{health.exec.version}</Field>}
                   <Field label="Detail">{health.exec.detail}</Field>
                 </div>
-                <Row label="Execution token" hint={health.exec.requiresToken ? "This server requires a token for gno runs (GNOSTUDIO_EXEC_TOKEN). Ask the operator." : "Not required by this server."}>
+                <Row label="Execution token" hint={health.exec.requiresToken ? "This server requires a token for gno runs (GNOLABS_EXEC_TOKEN). Ask the operator." : "Not required by this server."}>
                   <div className="flex gap-2">
                     <Input type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder={health.exec.requiresToken ? "Token" : "Not required"} className="w-72 font-mono" autoComplete="off" />
                     <Button onClick={() => { updateSettings({ execToken: token.trim() }); toast.success("Token saved in this browser"); }}>Save</Button>
@@ -139,7 +139,7 @@ export function SettingsView() {
         open={clearOpen}
         onOpenChange={setClearOpen}
         title="Clear all local data?"
-        description="Deletes every project, snapshot, build, report and deployment record stored by GnoStudio in this browser. On-chain packages are not affected."
+        description="Deletes every project, snapshot, build, report and deployment record stored by GnoLabs in this browser. On-chain packages are not affected."
         confirmLabel="Delete everything"
         danger
         onConfirm={async () => { await clearAll(); toast.success("Local data cleared"); }}

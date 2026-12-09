@@ -1,12 +1,35 @@
 "use client";
-import { createStore, get, set, del, keys } from "idb-keyval";
+import { createStore, get, set, del, keys, entries, setMany, type UseStore } from "idb-keyval";
 import type { BuildRecord, DeploymentRecord, DevReport, Project, ProjectSnapshot } from "../types";
 
 /**
  * Browser persistence (IndexedDB). Projects never leave the browser except
  * when the developer runs the toolchain, asks the AI, or deploys.
  */
-const store = typeof window !== "undefined" ? createStore("gnostudio", "kv") : undefined;
+const base = typeof window !== "undefined" ? createStore("gnolabs", "kv") : undefined;
+
+/**
+ * The product was called GnoStudio before, and its data lived in the
+ * "gnostudio" database. On first use, copy that data into "gnolabs" and then
+ * delete the old database. If copying fails, the old database is kept.
+ */
+const LEGACY_DB = "gnostudio";
+async function migrateLegacy(target: UseStore) {
+  try {
+    if ((await keys(target)).length > 0) return;
+    if (indexedDB.databases && !(await indexedDB.databases()).some((d) => d.name === LEGACY_DB)) return;
+    const legacy = createStore(LEGACY_DB, "kv");
+    const old = await entries(legacy);
+    if (old.length > 0) await setMany(old, target);
+    // idb-keyval keeps its connection open, which would block the delete.
+    await legacy("readonly", (s) => s.transaction.db.close());
+    indexedDB.deleteDatabase(LEGACY_DB);
+  } catch {
+    // Starting empty is safe; the old database stays where it was.
+  }
+}
+const migrated = base ? migrateLegacy(base) : Promise.resolve();
+const store: UseStore | undefined = base && ((mode, cb) => migrated.then(() => base(mode, cb)));
 
 type Listener = () => void;
 const listeners = new Map<string, Set<Listener>>();
@@ -22,7 +45,7 @@ function emit(topic: string) {
     bc?.postMessage(topic);
   } catch {}
 }
-const bc = typeof window !== "undefined" && "BroadcastChannel" in window ? new BroadcastChannel("gnostudio") : undefined;
+const bc = typeof window !== "undefined" && "BroadcastChannel" in window ? new BroadcastChannel("gnolabs") : undefined;
 bc?.addEventListener("message", (e) => listeners.get(String(e.data))?.forEach((f) => f()));
 
 export function uid(prefix = ""): string {
@@ -108,7 +131,7 @@ export async function clearLensHistory() {
   emit("lens:history");
 }
 
-/** Removes everything GnoStudio stored in this browser. */
+/** Removes everything GnoLabs stored in this browser. */
 export async function clearAll() {
   const ks = await keys(store);
   await Promise.all(ks.map((k) => del(k, store)));
