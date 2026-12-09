@@ -1,5 +1,6 @@
 "use client";
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Bug, Hammer, LayoutDashboard, Rocket, ScanSearch, Settings, ShieldCheck } from "lucide-react";
@@ -18,21 +19,9 @@ export const NAV = [
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
-/** Brand mark: a brown-black tile with an open "G" arc. Pass a text color for the tile. */
-export function Logo({ className, inverted }: { className?: string; inverted?: boolean }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="9" fill={inverted ? "#ffffff" : "currentColor"} />
-      <path
-        d="M22.2 11.2a8 8 0 1 0 1.3 6.3h-7"
-        fill="none"
-        stroke={inverted ? "#150b14" : "#ffffff"}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+/** Brand mark. The image comes from BRAND.logo (public/brand/logo.png unless overridden). */
+export function Logo({ className }: { className?: string }) {
+  return <Image src={BRAND.logo} alt="" width={96} height={96} unoptimized className={cn("object-contain", className)} />;
 }
 
 function NavLinks({ pathname }: { pathname: string | null }) {
@@ -78,7 +67,7 @@ export function Sidebar() {
   return (
     <aside className="flex h-full w-[56px] shrink-0 flex-col border-r border-border bg-surface lg:w-[216px]">
       <Link href="/" className="flex h-14 items-center gap-2.5 border-b border-border px-3.5">
-        <Logo className="size-7 shrink-0 text-ink" />
+        <Logo className="size-8 shrink-0" />
         <div className="hidden min-w-0 lg:block">
           <div className="text-[14px] font-bold leading-tight tracking-tight">{BRAND.product}</div>
           <div className="truncate text-[10px] leading-tight text-subtle">{BRAND.tagline}</div>

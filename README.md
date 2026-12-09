@@ -1,3 +1,5 @@
+<p><img src="public/brand/logo.png" alt="GnoStudio logo" width="72"></p>
+
 # GnoStudio
 
 **Build. Test. Inspect. Deploy.** A web workspace for Gno.land developers:
@@ -9,7 +11,8 @@ Live: https://gnostudio.vercel.app (Vercel, deployed from `main`).
 
 > GnoStudio is an independent developer tool. It is not an official Gno.land
 > or NewTendermint product. Product names are configurable
-> (`NEXT_PUBLIC_PRODUCT_NAME`, `NEXT_PUBLIC_FORGE_NAME`, `NEXT_PUBLIC_LENS_NAME`).
+> (`NEXT_PUBLIC_PRODUCT_NAME`, `NEXT_PUBLIC_FORGE_NAME`, `NEXT_PUBLIC_LENS_NAME`) and so is the
+> logo (`NEXT_PUBLIC_LOGO_URL`).
 
 ## What it does
 

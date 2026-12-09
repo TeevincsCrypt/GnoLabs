@@ -46,5 +46,8 @@ from the official network documentation.
 | `NEXT_PUBLIC_PRODUCT_NAME` | `GnoStudio` |
 | `NEXT_PUBLIC_FORGE_NAME` | `GnoForge` |
 | `NEXT_PUBLIC_LENS_NAME` | `GnoLens` |
+| `NEXT_PUBLIC_LOGO_URL` | `/brand/logo.png` (a path under `public/` or an absolute URL) |
 
 `NEXT_PUBLIC_` values are inlined at build time; rebuild after changing them.
+The browser tab icons are files, not variables: replace `src/app/icon.png`,
+`src/app/apple-icon.png` and `src/app/favicon.ico` to change them.

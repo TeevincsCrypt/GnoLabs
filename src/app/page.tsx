@@ -114,7 +114,7 @@ function NavBar() {
         className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 rounded-full border border-border bg-white/85 pl-3 pr-2 shadow-[0_8px_30px_rgba(21,11,20,0.06)] backdrop-blur"
       >
         <Link href="/" className="flex items-center gap-2">
-          <Logo className="size-8 text-ink" />
+          <Logo className="size-9" />
           <span className="text-[15px] font-bold tracking-tight">{BRAND.product}</span>
         </Link>
         <ul className="hidden items-center gap-7 text-[13.5px] font-medium text-muted md:flex">
@@ -513,7 +513,7 @@ export default function LandingPage() {
           />
           <div aria-hidden className="absolute -bottom-64 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(107,77,95,0.55),transparent_65%)]" />
           <div className="relative">
-            <Logo inverted className="mx-auto size-12" />
+            <Logo className="mx-auto size-16" />
             <h2 className="mx-auto mt-6 max-w-2xl text-balance text-3xl font-extrabold tracking-tight sm:text-5xl sm:leading-[1.05]">Your next realm starts here.</h2>
             <p className="mx-auto mt-4 max-w-lg text-[16px] text-white/65">Open the workspace, pick a template and run the loop. No account needed; projects stay in your browser.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -530,7 +530,7 @@ export default function LandingPage() {
 
       <footer className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
-          <Logo className="size-6 text-ink" />
+          <Logo className="size-7" />
           <span className="font-semibold text-fg">{BRAND.product}</span>
           <span className="text-subtle">· {BRAND.tagline}</span>
         </div>
