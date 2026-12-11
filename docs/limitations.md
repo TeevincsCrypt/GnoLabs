@@ -52,7 +52,7 @@ measures less than you might expect.
 - Parked (inert) packages cannot be read at all; GnoLens can only report
   their status.
 - Transaction history requires the network's tx-indexer. Local gnodev has
-  none.
+  none unless one is configured (`NEXT_PUBLIC_LOCAL_INDEXER_URL`).
 
 ## Debugger
 
@@ -66,8 +66,14 @@ measures less than you might expect.
 - Adena is the only browser wallet supported. Adena has no programmatic
   disconnect; *Disconnect* makes GnoLabs forget the connection, and you
   revoke the site in Adena's settings.
-- Deployment from the browser covers `addpkg`. Function calls are offered as
-  gnokey commands in GnoLens.
+- The browser signs `addpkg` (deploy) and `call`. Calls take arguments of
+  basic types only (numbers, `bool`, `string`, `address` and named types
+  based on them); composite parameters cannot be passed in a call message.
+  `MsgRun` is not offered.
+- Import reads at most 200 files and 1.5 MB, and only package files.
+- The Showcase finds deployments by memo, so packages deployed without
+  GnoLabs, or with the memo removed, are not listed. It shows the newest 40
+  packages and counts at most 100 transactions per package.
 - Mainnet is read-only in GnoLabs by design.
 - After a deployment, GnoLabs polls for the package to go live for 90 s;
   re-check later from Deployments if it is still parked.

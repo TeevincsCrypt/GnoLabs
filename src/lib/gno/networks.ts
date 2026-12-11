@@ -49,6 +49,7 @@ export const NETWORKS: Record<NetworkId, GnoNetwork> = {
     chainId: "dev",
     rpcUrl: process.env.NEXT_PUBLIC_LOCAL_RPC_URL || "http://127.0.0.1:26657",
     webUrl: "http://127.0.0.1:8888",
+    indexerUrl: process.env.NEXT_PUBLIC_LOCAL_INDEXER_URL || undefined,
     readOnly: false,
     description: "A local gnodev node. Only reachable when GnoLabs's server runs on the same machine.",
   },

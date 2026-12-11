@@ -55,6 +55,12 @@ export interface AddPackageMessage {
   };
 }
 
+/** MsgCall, as MsgCallMessage in @adena-wallet/sdk 0.1.3 (MsgCall in gno-js-client's vm proto). */
+export interface CallMessage {
+  type: "/vm.m_call";
+  value: { caller: string; send: string; max_deposit: string; pkg_path: string; func: string; args: string[] };
+}
+
 interface InjectedAdena {
   version?: string;
   AddEstablish(name: string, chainIds?: string | string[]): Promise<AdenaResponse<Record<string, never>>>;
@@ -63,7 +69,7 @@ interface InjectedAdena {
   SwitchNetwork(chainId: string): Promise<AdenaResponse<{ chainId: string }>>;
   AddNetwork(n: { chainId: string; chainName: string; rpcUrl: string }): Promise<AdenaResponse<unknown>>;
   DoContract(
-    params: { messages: AddPackageMessage[]; gasFee: number; gasWanted: number; memo?: string; networkInfo?: { chainId: string; rpcUrl: string } },
+    params: { messages: (AddPackageMessage | CallMessage)[]; gasFee: number; gasWanted: number; memo?: string; networkInfo?: { chainId: string; rpcUrl: string } },
     options?: { withNotification?: boolean; isVisibleResult?: boolean },
   ): Promise<AdenaResponse<BroadcastTxCommitResult>>;
   On(event: "changedAccount" | "changedNetwork", fn: (v: string) => void): void;
@@ -177,5 +183,36 @@ export async function addPackage(params: {
     { messages: [msg], gasWanted: params.gasWanted, gasFee: params.gasFee, memo: params.memo, networkInfo: params.network },
     { withNotification: true, isVisibleResult: true },
   );
+  return ok(r, "The transaction");
+}
+
+/**
+ * Asks Adena to sign and broadcast a MsgCall to a crossing function. As with
+ * addPackage, nothing is signed unless the user approves in Adena.
+ */
+export async function callFunction(params: {
+  caller: string;
+  pkgPath: string;
+  func: string;
+  args: string[];
+  /** coins sent with the call, e.g. "1000000ugnot"; empty for none */
+  send: string;
+  gasWanted: number;
+  gasFee: number;
+  network: { chainId: string; rpcUrl: string };
+  memo?: string;
+}): Promise<BroadcastTxCommitResult> {
+  const a = getAdena();
+  if (!a) throw new WalletError("Adena is not installed.");
+  const msg: CallMessage = {
+    type: "/vm.m_call",
+    value: { caller: params.caller, send: params.send, max_deposit: "", pkg_path: params.pkgPath, func: params.func, args: params.args },
+  };
+  const r = await a.DoContract(
+    { messages: [msg], gasWanted: params.gasWanted, gasFee: params.gasFee, memo: params.memo, networkInfo: params.network },
+    { withNotification: true, isVisibleResult: true },
+  );
+  // A failure that still carries a hash was included in a block: show it as a failed transaction.
+  if (r.status !== "success" && (r.data as Partial<BroadcastTxCommitResult> | undefined)?.hash) return r.data;
   return ok(r, "The transaction");
 }

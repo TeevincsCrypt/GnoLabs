@@ -33,6 +33,7 @@ only on the server and never reach the browser.
 |---|---|---|
 | `GNOLABS_ENABLE_LOCAL_NETWORK` | on in development | Offer the *Local gnodev* network in production builds. Only useful when the server runs next to gnodev. |
 | `NEXT_PUBLIC_LOCAL_RPC_URL` | `http://127.0.0.1:26657` | RPC URL of the local node. |
+| `NEXT_PUBLIC_LOCAL_INDEXER_URL` | unset | GraphQL URL of a tx-indexer following the local node (for example `http://127.0.0.1:8546/graphql/query`). Without it, transaction history and the Showcase are unavailable on the local network. |
 | `GNOLABS_RPC_TIMEOUT_MS` | `12000` | Timeout for each RPC request. |
 | `GNOLABS_LENS_RATE_PER_MIN` | `240` | GnoLens and Debugger requests per IP per minute. |
 

@@ -3,7 +3,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-  Activity, Braces, Calculator, Code2, Database, ExternalLink, FileCode2, FunctionSquare, History, Layers, ScanSearch, Search, Trash2,
+  Activity, Braces, Calculator, Play, Code2, Database, ExternalLink, FileCode2, FunctionSquare, History, Layers, ScanSearch, Search, Trash2,
 } from "lucide-react";
 import { getSettings } from "@/lib/store/settings";
 import { api, ApiError } from "@/lib/client/api";
@@ -22,6 +22,7 @@ import { LoadingBlock, Spinner } from "../ui/spinner";
 import { CopyButton, Field, Markdown, PageHeader } from "../ui/misc";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { CodeView } from "../ui/code-view";
+import { CallDialog } from "./call-dialog";
 
 const PATH_RE = /^gno\.land\/[rpe]\/[a-z0-9_][a-z0-9_.\-/]*$/i;
 
@@ -157,7 +158,7 @@ export function LensView() {
           </div>
         )}
 
-        {validPath ? <PackageInspector key={`${network.id}:${validPath}`} network={network} path={validPath} /> : (
+        {validPath ? <PackageInspector key={`${network.id}:${validPath}`} network={network} path={validPath} initialTab={params.get("tab") ?? undefined} /> : (
           <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
             <NetworkCard />
             <Card>
@@ -181,8 +182,11 @@ interface DocFunc { name: string; crossing: boolean; signature: string; doc: str
 interface PkgDoc { package_path: string; package_doc: string; imports: string[] | null; funcs: DocFunc[] | null; types: { name: string; signature: string; doc: string }[] | null }
 interface StateEntry { name: string; type: string; kind: "var" | "const"; exported: boolean; file: string; line: number; doc?: string; value?: string; size?: string; error?: string }
 
-function PackageInspector({ network, path }: { network: GnoNetwork; path: string }) {
+const TABS = ["render", "source", "functions", "state", "eval", "txs"];
+
+function PackageInspector({ network, path, initialTab }: { network: GnoNetwork; path: string; initialTab?: string }) {
   const isPure = path.startsWith("gno.land/p/");
+  const [txKey, setTxKey] = React.useState(0);
   const [meta] = useLens<Meta>(network.id, "meta", { path });
   const [files] = useLens<string[]>(network.id, "files", { path });
   const [storage] = useLens<{ storageBytes?: number; depositUgnot?: string; raw: string }>(network.id, "storage", { path });
@@ -225,7 +229,7 @@ function PackageInspector({ network, path }: { network: GnoNetwork; path: string
         </div>
       </Card>
 
-      <Tabs defaultValue={isPure ? "source" : "render"}>
+      <Tabs defaultValue={initialTab && TABS.includes(initialTab) && !(isPure && (initialTab === "render" || initialTab === "state")) ? initialTab : isPure ? "source" : "render"}>
         <Card>
           <TabsList>
             {!isPure && <TabsTrigger value="render"><Code2 />Render</TabsTrigger>}
@@ -237,10 +241,10 @@ function PackageInspector({ network, path }: { network: GnoNetwork; path: string
           </TabsList>
           {!isPure && <TabsContent value="render"><RenderTab network={network} path={path} /></TabsContent>}
           <TabsContent value="source"><SourceTab network={network} path={path} files={files} /></TabsContent>
-          <TabsContent value="functions"><FunctionsTab network={network} path={path} /></TabsContent>
+          <TabsContent value="functions"><FunctionsTab network={network} path={path} status={meta.state === "ok" ? meta.data.status : undefined} onCalled={() => setTxKey((k) => k + 1)} /></TabsContent>
           {!isPure && <TabsContent value="state"><StateTab network={network} path={path} /></TabsContent>}
           <TabsContent value="eval"><EvalTab network={network} path={path} /></TabsContent>
-          <TabsContent value="txs"><TxsTab network={network} path={path} /></TabsContent>
+          <TabsContent value="txs"><TxsTab key={txKey} network={network} path={path} /></TabsContent>
         </Card>
       </Tabs>
     </div>
@@ -332,8 +336,9 @@ function SourceTab({ network, path, files }: { network: GnoNetwork; path: string
   );
 }
 
-function FunctionsTab({ network, path }: { network: GnoNetwork; path: string }) {
+function FunctionsTab({ network, path, status, onCalled }: { network: GnoNetwork; path: string; status?: string; onCalled: () => void }) {
   const [doc] = useLens<PkgDoc>(network.id, "doc", { path });
+  const [calling, setCalling] = React.useState<DocFunc | null>(null);
   if (doc.state === "loading" || doc.state === "idle") return <LoadingBlock label="Reading vm/qdoc…" />;
   if (doc.state === "error") return <ErrorState className="m-4" title="Could not read package documentation" message={doc.error} />;
   const funcs = (doc.data.funcs ?? []).filter((f) => /^[A-Z]/.test(f.name));
@@ -352,6 +357,7 @@ function FunctionsTab({ network, path }: { network: GnoNetwork; path: string }) 
             <code className="font-mono text-[12.5px] text-fg">{f.signature}</code>
             {f.crossing ? <Badge tone="warning">crossing · transaction</Badge> : !f.type ? <Badge tone="info">read-only query</Badge> : <Badge tone="outline">method on {f.type}</Badge>}
             <span className="ml-auto font-mono text-[11px] text-subtle">{f.file}:{f.line}</span>
+            {f.crossing && !f.type && !network.readOnly && <Button size="sm" variant="secondary" onClick={() => setCalling(f)} aria-label={`Call ${f.name}`}><Play />Call</Button>}
           </div>
           {f.doc && <p className="mt-1 whitespace-pre-wrap text-xs text-muted">{f.doc.trim()}</p>}
           {f.crossing && !f.type && (
@@ -362,7 +368,8 @@ function FunctionsTab({ network, path }: { network: GnoNetwork; path: string }) 
           )}
         </div>
       ))}
-      <div className="px-4 py-2 text-[11px] text-subtle">Crossing functions take <code className="font-mono">cur realm</code> and change state through a transaction (MsgCall). Others can be evaluated read-only in the Evaluate tab.</div>
+      <div className="px-4 py-2 text-[11px] text-subtle">Crossing functions take <code className="font-mono">cur realm</code> and change state through a transaction (MsgCall){network.readOnly ? "" : ": Call signs one in Adena"}. Others can be evaluated read-only in the Evaluate tab.</div>
+      {calling && <CallDialog open onOpenChange={(o) => !o && setCalling(null)} network={network} path={path} func={calling} status={status} onCalled={onCalled} />}
     </div>
   );
 }

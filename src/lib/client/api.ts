@@ -42,6 +42,11 @@ export const api = {
     return r.result;
   },
 
+  showcase: async (network: string, fresh = false): Promise<import("@/lib/gno/showcase").Showcase> => {
+    const r = await request<{ data: import("@/lib/gno/showcase").Showcase }>(`/api/showcase?network=${encodeURIComponent(network)}${fresh ? "&fresh=1" : ""}`);
+    return r.data;
+  },
+
   lens: async <T>(network: string, op: string, params: Record<string, string> = {}): Promise<T> => {
     const q = new URLSearchParams({ network, op, ...params });
     const r = await request<{ data: T }>(`/api/lens?${q}`);

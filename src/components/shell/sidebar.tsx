@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Bug, Hammer, LayoutDashboard, Rocket, ScanSearch, Settings, ShieldCheck } from "lucide-react";
+import { BookOpen, Bug, Hammer, LayoutDashboard, Rocket, ScanSearch, Settings, ShieldCheck, Sparkles } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { Tip } from "../ui/tooltip";
@@ -15,6 +15,7 @@ export const NAV = [
   { href: "/debugger", label: "Debugger", icon: Bug },
   { href: "/security", label: "Security", icon: ShieldCheck },
   { href: "/deployments", label: "Deployments", icon: Rocket },
+  { href: "/showcase", label: "Showcase", icon: Sparkles },
   { href: "/docs", label: "Documentation", icon: BookOpen },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
@@ -28,7 +29,7 @@ function NavLinks({ pathname }: { pathname: string | null }) {
   const active = (href: string) => pathname !== null && (pathname === href || pathname.startsWith(`${href}/`));
   return (
     <>
-      {NAV.map((item, i) => {
+      {NAV.map((item) => {
           const Icon = item.icon;
           const link = (
             <Link
@@ -45,7 +46,7 @@ function NavLinks({ pathname }: { pathname: string | null }) {
             </Link>
           );
           return (
-            <div key={item.href} className={cn(i === 6 && "mt-auto")}>
+            <div key={item.href} className={cn(item.href === "/docs" && "mt-auto")}>
               <div className="lg:hidden">
                 <Tip content={item.label} side="right">
                   {link}

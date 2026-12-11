@@ -5,7 +5,7 @@ import { CheckCircle2, ExternalLink, Rocket, ShieldCheck, Terminal, Wallet, XCir
 import { api } from "@/lib/client/api";
 import { addPackage } from "@/lib/wallet/adena";
 import { addressNamespacePath, canDeployUnder, checkPkgPath } from "@/lib/gno/pkgpath";
-import { deploymentFiles, feeFor, gnokeyCommand, packageNameOf, totalBytes } from "@/lib/forge/deploy";
+import { DEPLOY_MEMO, deploymentFiles, feeFor, gnokeyCommand, packageNameOf, totalBytes } from "@/lib/forge/deploy";
 import { verifyDeployment, waitForLive, type PkgMeta, type Verification } from "@/lib/forge/verify";
 import { saveDeployment, uid } from "@/lib/store/db";
 import { useSettings } from "@/lib/store/settings";
@@ -159,7 +159,7 @@ export function DeployDialog({
       const res = await addPackage({
         creator: wallet.address, pkgName, pkgPath, files, gasWanted, gasFee: feeNum,
         network: { chainId: network.chainId, rpcUrl: network.rpcUrl },
-        memo: "Deployed with GnoLabs",
+        memo: DEPLOY_MEMO,
       });
       const check = res.check_tx?.ResponseBase;
       const deliver = res.deliver_tx?.ResponseBase;
@@ -321,6 +321,7 @@ function DeployResult({ record, live, network }: { record: DeploymentRecord; liv
       <div className="flex flex-wrap gap-2">
         {record.txHash && <Button asChild variant="secondary"><Link href={`/debugger?network=${network.id}&hash=${encodeURIComponent(record.txHash)}`}>Open in Debugger</Link></Button>}
         {ok && <Button asChild variant="secondary"><Link href={`/lens?network=${network.id}&path=${encodeURIComponent(record.pkgPath)}`}>Inspect in GnoLens</Link></Button>}
+        {ok && record.pkgPath.startsWith("gno.land/r/") && <Button asChild variant="secondary"><Link href={`/lens?network=${network.id}&path=${encodeURIComponent(record.pkgPath)}&tab=functions`}>Call a function</Link></Button>}
         {ok && network.webUrl && <Button asChild variant="ghost"><a href={`${network.webUrl}/${record.pkgPath.replace(/^gno\.land\//, "")}`} target="_blank" rel="noreferrer">gnoweb<ExternalLink /></a></Button>}
       </div>
     </div>

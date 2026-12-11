@@ -33,6 +33,7 @@ const NAV_LINKS = [
   { href: "#networks", label: "Networks" },
   { href: "#principles", label: "Principles" },
   { href: "#faq", label: "FAQ" },
+  { href: "/showcase", label: "Showcase" },
 ];
 
 const LOOP = ["Write", "Validate", "Compile", "Test", "Security", "AI fix", "Retest", "Deploy", "Verify"];

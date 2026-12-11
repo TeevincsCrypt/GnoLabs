@@ -17,7 +17,7 @@ export interface IndexedTx {
   response: { error: string; log: string };
 }
 
-const TX_FIELDS = `
+export const TX_FIELDS = `
   hash block_height success gas_used gas_wanted memo
   messages {
     typeUrl route
@@ -32,7 +32,7 @@ const TX_FIELDS = `
   response { error log }
 `;
 
-async function gql<T>(net: GnoNetwork, query: string, variables: Record<string, unknown>): Promise<T> {
+export async function gql<T>(net: GnoNetwork, query: string, variables: Record<string, unknown>): Promise<T> {
   if (!net.indexerUrl) throw new Error(`${net.name} has no tx-indexer configured`);
   const res = await fetch(net.indexerUrl, {
     method: "POST",

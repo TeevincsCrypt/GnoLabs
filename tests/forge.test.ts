@@ -80,6 +80,7 @@ describe("deployment helpers", () => {
     expect(cmd).toContain("-chainid onyx-1");
     expect(cmd).toContain("-remote https://rpc.onyx.testnets.gno.land:443");
     expect(cmd).toContain("-gas-fee 55000ugnot");
+    expect(cmd).toContain('-memo "Deployed with GnoLabs"');
     expect(cmd).not.toContain("-simulate");
   });
 });

@@ -26,6 +26,12 @@ export function feeFor(gasWanted: number, gp: { gas: string; price: string } | n
   return { fee, basis: `chain gas price ${gp.price} per ${gp.gas} gas + 10% margin` };
 }
 
+/**
+ * Memo on every deployment GnoLabs prepares (Adena and gnokey). The Showcase
+ * finds deployments by it, so it stays fixed when the product is renamed.
+ */
+export const DEPLOY_MEMO = "Deployed with GnoLabs";
+
 export function gnokeyCommand(opts: { net: GnoNetwork; pkgPath: string; gasWanted: number; fee: number; keyName?: string; simulateOnly?: boolean }): string {
   const lines = [
     "gnokey maketx addpkg \\",
@@ -33,6 +39,7 @@ export function gnokeyCommand(opts: { net: GnoNetwork; pkgPath: string; gasWante
     `  -pkgpath ${opts.pkgPath} \\`,
     `  -gas-fee ${opts.fee}ugnot \\`,
     `  -gas-wanted ${opts.gasWanted} \\`,
+    `  -memo "${DEPLOY_MEMO}" \\`,
     "  -broadcast \\",
     ...(opts.simulateOnly ? ["  -simulate only \\"] : []),
     `  -chainid ${opts.net.chainId} \\`,

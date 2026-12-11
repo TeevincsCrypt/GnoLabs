@@ -24,7 +24,10 @@ Live: https://gnolabs.vercel.app (Vercel, deployed from `main`).
 | **GnoLens** | Realm explorer for Onyx, mainnet and a local gnodev: package status (live / inert / absent), creator, storage, rendered page, source, functions with gnokey call commands, exported and unexported state, expression evaluation, transaction history. |
 | **Debugger** | Look up a transaction by hash: status, gas, fee, decoded messages, events, error type, panic message, Gno stack and the failing source line read from chain. An optional AI explanation is kept apart from the facts. |
 | **Security** | 13 static rules from the Gno security guide plus an optional AI review, labelled separately. A review aid, not an audit. |
+| **Your own code** | Import an existing package as a `.zip`, a folder or loose files. GnoLabs finds the package (by `gnomod.toml`, or by its `.gno` files), lists what it leaves out, keeps your code as it is, and proposes a path in your own address namespace. |
 | **Deployments** | Adena: connect, wrong-network detection and switching, explicit authorization, sign, then follow the package to `live`. gnokey commands for the CLI route. A record of deployments with re-check and import by hash. |
+| **Calls** | Call any crossing function of a live realm from GnoLens: typed, range-checked arguments, optional coins, a fee from the chain's gas price, explicit authorization, signed in Adena (`/vm.m_call`). Shows the hash, block, gas and the decoded return value, or the realm's panic. |
+| **Showcase** | Every package deployed through GnoLabs on a network, found on chain by its transaction memo, with its live status, creator, deploy transaction, and the number of successful calls and distinct callers from the indexer. Nothing on it is entered by hand. |
 
 Nothing is simulated: results come from the gno binary, the chain's RPC and
 indexer, or the AI provider, and when one of them is unavailable the UI says
@@ -53,6 +56,7 @@ Or with Docker: `docker build -t gnolabs . && docker run -p 3000:3000 gnolabs`.
 - [Known limitations](docs/limitations.md)
 - [Evaluation of gno-mcp](docs/gno-mcp.md)
 - [Demo script](docs/demo-script.md)
+- [Proof of use: deploy, call, record](docs/proof.md)
 
 The same documents are available in the app under **Documentation**.
 
@@ -71,4 +75,5 @@ The same documents are available in the app under **Documentation**.
 
 Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Radix primitives,
 Lucide, Monaco, Groq, Adena. Unit tests with Vitest (`npm test`); browser
-checks of the loop, AI fix and deploy flows with Playwright (`e2e/`).
+checks of the loop, AI fix, deploy and import → call → showcase flows with
+Playwright (`e2e/`).

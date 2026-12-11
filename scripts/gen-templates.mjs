@@ -53,6 +53,7 @@ const DOC_ORDER = [
   ["limitations", "docs/limitations.md", "Known limitations"],
   ["gno-mcp", "docs/gno-mcp.md", "Evaluation: gno-mcp"],
   ["demo-script", "docs/demo-script.md", "Demo script"],
+  ["proof", "docs/proof.md", "Proof of use"],
 ];
 const docs = DOC_ORDER.map(([slug, file, title]) => ({ slug, file, title, content: readFileSync(join(root, file), "utf8") }));
 writeFileSync(

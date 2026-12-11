@@ -12,6 +12,32 @@ deploys only to Onyx and a local gnodev; mainnet is read-only.
 | tx-indexer | `https://indexer.onyx.testnets.gno.land/graphql/query` |
 | Faucet | `https://faucet.gno.land` |
 
+## Bring your own project
+
+Templates are a starting point; any Gno package you already have can be
+deployed the same way. In GnoForge, click **New project → Import your
+project** and give it:
+
+- a **.zip** of the package (or of a repository that contains it),
+- a **folder** (the browser asks for permission to read it), or
+- the **files** themselves (`gnomod.toml`, `.gno` sources and tests,
+  `README.md`, `LICENSE`). Drag and drop works too.
+
+GnoLabs looks for packages by their `gnomod.toml` (or `gno.mod`), or else
+by directories that hold `.gno` files. If it finds several, pick one. It
+lists every file it leaves out (other file types, hidden and `node_modules`
+directories, files that are not UTF-8) and imports at most 200 files and
+1.5 MB. Nothing is uploaded: the project is stored in your browser.
+
+Your code is imported as it is. Only the `module` line of `gnomod.toml`
+follows the package path you choose (a `gnomod.toml` is added if the package
+has none). GnoLabs proposes `gno.land/r/<your g1 address>/<package name>`
+(or `/p/` for a pure package) once Adena is connected; the last path element
+must equal the `package` clause, and GnoLabs tells you if it does not
+instead of rewriting your code.
+
+Then run the loop as for any project: compile, test, security, deploy.
+
 ## Before you deploy
 
 1. **Lint against Onyx's release.** Onyx runs the `inert` code-submission
@@ -61,6 +87,7 @@ gnokey maketx addpkg \
   -pkgpath gno.land/r/<address>/counter \
   -gas-fee 55000ugnot \
   -gas-wanted 50000000 \
+  -memo "Deployed with GnoLabs" \
   -broadcast \
   -chainid onyx-1 \
   -remote https://rpc.onyx.testnets.gno.land:443 \
@@ -91,14 +118,49 @@ deployed file list with your project and renders the realm.
 
 ## Calling the realm
 
-GnoLens' Functions tab lists every exported function with its signature and
-a `gnokey maketx call` command:
+Once the package is `live`, the deploy result offers **Call a function**,
+which opens GnoLens' Functions tab. Every top-level crossing function
+(`func F(cur realm, …)`) has a **Call** button:
+
+1. Fill in the arguments. GnoLabs checks them against their Gno types:
+   integers are range-checked for their size, `bool` must be `true` or
+   `false`, an `address` that is not a `g1…` address gets a warning.
+   Slices, maps, pointers and other composite parameters cannot be passed in
+   a call message and are refused.
+2. Optionally attach coins (`1000000ugnot`), paid to the realm.
+3. Review the gas and the fee (from the chain's gas price, +10%), tick the
+   authorization box and click **Review & sign in Adena**. Adena shows the
+   `/vm.m_call` transaction; nothing is sent until you approve it there.
+4. GnoLabs shows the hash, block, gas used and the decoded return value, or
+   the realm's panic message if the call failed. Open it in the Debugger for
+   the full trace; the Transactions tab now lists it.
+
+The gnokey tab shows the same call for the command line:
 
 ```bash
-gnokey maketx call -pkgpath gno.land/r/<address>/counter -func Increment \
-  -gas-fee 1000000ugnot -gas-wanted 5000000 -broadcast \
-  -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <your-key-name>
+gnokey maketx call \
+  -pkgpath gno.land/r/<address>/counter \
+  -func Increment \
+  -gas-fee 11000ugnot -gas-wanted 10000000 \
+  -memo "Called with GnoLabs" \
+  -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
+  <your-key-name>
 ```
+
+A call that the realm refuses with a panic is usually rejected by the node
+before it reaches a block; GnoLabs then reports the node's message and says
+that nothing was recorded on chain.
+
+## Showcase
+
+**Showcase** lists every package deployed through GnoLabs on the selected
+network. Deployments that GnoLabs prepares, in Adena or as a gnokey command,
+carry the memo `Deployed with GnoLabs`; the page asks the network's
+tx-indexer for successful transactions with that memo, then reads each
+package's status from the chain and counts its successful calls and distinct
+callers from the indexer. Every row links to the deploy transaction, the
+package in GnoLens and gnoweb, so anyone can check it. Nothing on the page is
+entered by hand, so it shows only what actually happened on chain.
 
 `MsgRun` (gnokey `maketx run`) is restricted to an allowlist on Onyx; deploy
 logic as a realm and call it instead.

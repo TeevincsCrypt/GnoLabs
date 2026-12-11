@@ -25,18 +25,18 @@ Deploy dialog ── Adena DoContract (user signs in the wallet) ──▶ chain
 
 | Path | What lives there |
 |---|---|
-| `src/app/` | `page.tsx` is the public landing page at `/`. The `(workspace)` route group holds the app pages, which share the sidebar shell: Overview (`/overview`), GnoForge, GnoLens, Debugger, Security, Deployments, Docs, Settings. `api/` holds the route handlers. |
-| `src/components/` | UI. `forge/` is the IDE, `lens/`, `debugger/`, `security/`, `deployments/`, `overview/`, `settings/` are the other screens, `ui/` the design system, `shell/` the sidebar and top bar, `providers/` workspace and wallet state. |
+| `src/app/` | `page.tsx` is the public landing page at `/`. The `(workspace)` route group holds the app pages, which share the sidebar shell: Overview (`/overview`), GnoForge, GnoLens, Debugger, Security, Deployments, Showcase, Docs, Settings. `api/` holds the route handlers. |
+| `src/components/` | UI. `forge/` is the IDE, `lens/`, `debugger/`, `security/`, `deployments/`, `showcase/`, `overview/`, `settings/` are the other screens, `ui/` the design system, `shell/` the sidebar and top bar, `providers/` workspace and wallet state. |
 | `src/lib/exec/` | Execution adapter: path and size limits, the local runner, output parsers. |
-| `src/lib/gno/` | Network definitions, JSON-RPC client, tx decoding and execution parsing, indexer queries, GnoLens queries, package path rules, the validator. |
+| `src/lib/gno/` | Network definitions, JSON-RPC client, tx decoding and execution parsing, indexer queries, GnoLens queries, call argument checks, the Showcase query, package path rules, the validator. |
 | `src/lib/analyzer/` | Static security rules (13) over a lightweight Gno scanner. |
 | `src/lib/ai/` | Groq client, prompts, response validation. |
-| `src/lib/forge/` | Project model, the unified loop, report rendering, deployment helpers and verification. |
+| `src/lib/forge/` | Project model, project import (zip, folder, files), the unified loop, report rendering, deployment helpers and verification. |
 | `src/lib/store/` | IndexedDB persistence (idb-keyval) and browser settings. |
 | `src/lib/wallet/` | Adena injected-API wrapper. |
 | `templates/` | The six starter packages, each passing `gno lint` and `gno test`. Compiled into `src/lib/templates/generated.ts` at build time. |
 | `toolchain/` | Installer for the gno toolchain pinned to Onyx's release, and the module-cache seeder. |
-| `tests/` | Vitest unit tests for parsers, the analyzer and tx decoding. |
+| `tests/` | Vitest unit tests for parsers, the analyzer, tx decoding, import and call checks. |
 
 ## Execution adapter
 
@@ -104,8 +104,9 @@ errors arrive inside an HTTP 200 response and are surfaced with their error
 type.
 
 Transaction history comes from the network's tx-indexer GraphQL endpoint
-(`/graphql/query`). A local gnodev has no indexer, so history is unavailable
-there and the UI says so.
+(`/graphql/query`). A local gnodev has no indexer of its own; set
+`NEXT_PUBLIC_LOCAL_INDEXER_URL` to a tx-indexer that follows it, otherwise
+history is unavailable there and the UI says so.
 
 ### GnoLens state
 
@@ -155,9 +156,32 @@ chain. The report (Markdown or JSON) contains only results that were produced.
 
 `src/lib/wallet/adena.ts` wraps the injected Adena API: `AddEstablish`,
 `GetAccount`, `GetNetwork`, `SwitchNetwork`, `AddNetwork` and `DoContract`
-with a `/vm.m_addpkg` message. The page never sees a key. Mainnet is
-read-only in GnoLabs. The gnokey tab produces the equivalent
-`gnokey maketx addpkg` command for people who sign on the command line.
+with a `/vm.m_addpkg` (deploy) or `/vm.m_call` (call) message. The page
+never sees a key. Mainnet is read-only in GnoLabs. The gnokey tabs produce
+the equivalent `gnokey maketx addpkg` and `maketx call` commands for people
+who sign on the command line.
+
+Deployments carry the memo `Deployed with GnoLabs` and calls `Called with
+GnoLabs`, in Adena and in the gnokey commands. The memo is fixed (it does
+not follow `NEXT_PUBLIC_PRODUCT_NAME`) because the Showcase searches for it.
+
+## Import
+
+`src/lib/forge/import.ts` reads a zip (fflate, in the browser), a folder
+(`webkitdirectory`) or loose files, and finds package directories: those
+with a `gnomod.toml` or `gno.mod`, else those holding `.gno` files. Nested
+packages are not merged into their parent. Only package files are kept;
+everything else is listed as left out. `importedProject` keeps the code
+byte for byte and only sets the module line.
+
+## Showcase
+
+`src/lib/gno/showcase.ts` (server only, `/api/showcase`) asks the network's
+tx-indexer for successful transactions whose memo is a GnoLabs deploy memo
+(newest 500), takes up to 40 packages from their `/vm.m_addpkg` messages,
+then for each one reads `vm/qpkgmeta_json` and the package's transactions
+(up to 100) to count successful calls, distinct callers and the last block.
+Results are cached for a minute; Refresh bypasses the cache.
 
 ## Persistence
 

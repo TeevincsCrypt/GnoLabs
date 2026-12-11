@@ -4,6 +4,7 @@ import { checkPkgPath } from "../gno/pkgpath";
 import type { BuildRecord, ExecResult, Project, ProjectFile } from "../types";
 
 export const BLANK_TEMPLATE_ID = "blank";
+export const IMPORTED_TEMPLATE_ID = "imported";
 
 /** A minimal valid realm. Verified to pass `gno lint` and `gno test`. */
 function blankFiles(pkgPath: string, name: string): ProjectFile[] {
@@ -83,6 +84,29 @@ export function newProject(opts: { name: string; templateId: string; pkgPath: st
     id: opts.id,
     name: opts.name.trim() || pkgName,
     templateId: opts.templateId,
+    pkgPath: opts.pkgPath,
+    files,
+    folders: [],
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
+/**
+ * A project from imported files. The code is kept as it was; only
+ * gnomod.toml's module line is set to the chosen path (or a gnomod.toml is
+ * added when the import had none).
+ */
+export function importedProject(opts: { id: string; name: string; pkgPath: string; files: ProjectFile[] }): Project {
+  const now = Date.now();
+  const hasMod = opts.files.some((f) => f.path === "gnomod.toml");
+  const files = hasMod
+    ? opts.files.map((f) => (f.path === "gnomod.toml" ? { ...f, content: setModulePath(f.content, opts.pkgPath) } : f))
+    : [{ path: "gnomod.toml", content: `module = "${opts.pkgPath}"\ngno = "0.9"\n` }, ...opts.files];
+  return {
+    id: opts.id,
+    name: opts.name.trim() || (checkPkgPath(opts.pkgPath).name ?? "imported"),
+    templateId: IMPORTED_TEMPLATE_ID,
     pkgPath: opts.pkgPath,
     files,
     folders: [],
