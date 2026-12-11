@@ -32,10 +32,27 @@ export async function execStatus(force = false): Promise<ExecStatusInfo> {
   return info;
 }
 
+/**
+ * Reads GNOLABS_WORKER_URL. Surrounding spaces or quotes are dropped, and an
+ * address without a scheme ("worker.example.com") gets https://.
+ */
+export function parseWorkerUrl(raw: string | undefined): { url?: URL; error?: string } {
+  const v = (raw ?? "").trim().replace(/^["']|["']$/g, "").trim();
+  if (!v) return {};
+  const withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(v) ? v : `https://${v}`;
+  try {
+    const url = new URL(withScheme);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return { error: "GNOLABS_WORKER_URL must be an http(s) address." };
+    return { url };
+  } catch {
+    return { error: "GNOLABS_WORKER_URL is not a valid address. Use the worker's full address, e.g. https://worker.example.com." };
+  }
+}
+
 async function computeStatus(): Promise<ExecStatusInfo> {
   const configured = (process.env.GNOLABS_EXEC_MODE || "auto").toLowerCase();
   const requiresToken = Boolean(process.env.GNOLABS_EXEC_TOKEN);
-  const workerUrl = process.env.GNOLABS_WORKER_URL;
+  const worker = parseWorkerUrl(process.env.GNOLABS_WORKER_URL);
 
   if (configured === "disabled") {
     return { mode: "disabled", available: false, requiresToken, detail: "Execution is disabled (GNOLABS_EXEC_MODE=disabled)." };
@@ -53,9 +70,13 @@ async function computeStatus(): Promise<ExecStatusInfo> {
       return { mode: "local", available: false, requiresToken, detail: v.error ?? "gno toolchain unavailable" };
     }
   }
-  if ((configured === "remote" || configured === "auto") && workerUrl) {
+  if ((configured === "remote" || configured === "auto") && worker.error) {
+    return { mode: "remote", available: false, requiresToken, detail: worker.error };
+  }
+  if ((configured === "remote" || configured === "auto") && worker.url) {
+    const workerUrl = worker.url.origin;
     try {
-      const res = await fetch(new URL("/api/forge/status", workerUrl), {
+      const res = await fetch(new URL("/api/forge/status", worker.url), {
         headers: workerHeaders(),
         signal: AbortSignal.timeout(8000),
         cache: "no-store",
@@ -64,8 +85,8 @@ async function computeStatus(): Promise<ExecStatusInfo> {
       const remote = body.exec;
       if (res.ok && remote?.available && remote.mode === "local") {
         return {
-          mode: "remote", available: true, version: remote.version, workerUrl: new URL(workerUrl).origin, requiresToken,
-          detail: `Remote GnoLabs worker at ${new URL(workerUrl).host}.`,
+          mode: "remote", available: true, version: remote.version, workerUrl, requiresToken,
+          detail: `Remote GnoLabs worker at ${worker.url.host}.`,
         };
       }
       return { mode: "remote", available: false, workerUrl, requiresToken, detail: `Worker responded without a usable toolchain (HTTP ${res.status}).` };
@@ -98,7 +119,7 @@ export async function execute(action: ExecAction, files: ProjectFile[]): Promise
     return { ...r, toolchain: { mode: "local", version: status.version } };
   }
   // remote
-  const res = await fetch(new URL("/api/forge/exec", process.env.GNOLABS_WORKER_URL!), {
+  const res = await fetch(new URL("/api/forge/exec", parseWorkerUrl(process.env.GNOLABS_WORKER_URL).url!), {
     method: "POST",
     headers: workerHeaders(),
     body: JSON.stringify({ action, files }),
