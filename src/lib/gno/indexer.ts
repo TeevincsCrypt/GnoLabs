@@ -47,20 +47,52 @@ export async function gql<T>(net: GnoNetwork, query: string, variables: Record<s
   return body.data as T;
 }
 
+// The indexer lets a message of a type it does not decode (Onyx's
+// auth create_session, which most wallet transactions now carry) pass any
+// type-specific message filter. Every message filter therefore also pins the
+// typeUrl, and the results are checked again here.
+
+type Msg = IndexedTx["messages"][number];
+const val = (m: Msg) => (m.value ?? {}) as Record<string, unknown>;
+
+/** Whether a message calls or deploys `pkgPath`. */
+export function touchesPackage(m: Msg, pkgPath: string): boolean {
+  const v = val(m);
+  if (v.__typename === "MsgCall") return v.pkg_path === pkgPath;
+  if (v.__typename === "MsgAddPackage") return (v.package as { path?: string } | undefined)?.path === pkgPath;
+  return false;
+}
+
+/** Whether a message was sent by `address`. */
+export function sentBy(m: Msg, address: string): boolean {
+  const v = val(m);
+  switch (v.__typename) {
+    case "MsgCall":
+    case "MsgRun":
+      return v.caller === address;
+    case "MsgAddPackage":
+      return v.creator === address;
+    case "BankMsgSend":
+      return v.from_address === address;
+    default:
+      return false;
+  }
+}
+
 /** Recent transactions that call or deploy a package path. */
 export async function realmTransactions(net: GnoNetwork, pkgPath: string, limit = 20): Promise<IndexedTx[]> {
   const query = `query RealmTxs($path: String!, $limit: Int) {
     getTransactions(
       where: { _or: [
-        { messages: { value: { MsgCall: { pkg_path: { eq: $path } } } } }
-        { messages: { value: { MsgAddPackage: { package: { path: { eq: $path } } } } } }
+        { messages: { typeUrl: { eq: "exec" }, value: { MsgCall: { pkg_path: { eq: $path } } } } }
+        { messages: { typeUrl: { eq: "add_package" }, value: { MsgAddPackage: { package: { path: { eq: $path } } } } } }
       ] }
       order: { heightAndIndex: DESC }
       limit: $limit
     ) { ${TX_FIELDS} }
   }`;
   const d = await gql<{ getTransactions: IndexedTx[] | null }>(net, query, { path: pkgPath, limit });
-  return d.getTransactions ?? [];
+  return (d.getTransactions ?? []).filter((tx) => (tx.messages ?? []).some((m) => touchesPackage(m, pkgPath)));
 }
 
 /** Recent transactions signed by / sent from an address. */
@@ -68,15 +100,15 @@ export async function addressTransactions(net: GnoNetwork, address: string, limi
   const query = `query AddrTxs($addr: String!, $limit: Int) {
     getTransactions(
       where: { _or: [
-        { messages: { value: { MsgCall: { caller: { eq: $addr } } } } }
-        { messages: { value: { MsgAddPackage: { creator: { eq: $addr } } } } }
-        { messages: { value: { MsgRun: { caller: { eq: $addr } } } } }
-        { messages: { value: { BankMsgSend: { from_address: { eq: $addr } } } } }
+        { messages: { typeUrl: { eq: "exec" }, value: { MsgCall: { caller: { eq: $addr } } } } }
+        { messages: { typeUrl: { eq: "add_package" }, value: { MsgAddPackage: { creator: { eq: $addr } } } } }
+        { messages: { typeUrl: { eq: "run" }, value: { MsgRun: { caller: { eq: $addr } } } } }
+        { messages: { typeUrl: { eq: "send" }, value: { BankMsgSend: { from_address: { eq: $addr } } } } }
       ] }
       order: { heightAndIndex: DESC }
       limit: $limit
     ) { ${TX_FIELDS} }
   }`;
   const d = await gql<{ getTransactions: IndexedTx[] | null }>(net, query, { addr: address, limit });
-  return d.getTransactions ?? [];
+  return (d.getTransactions ?? []).filter((tx) => (tx.messages ?? []).some((m) => sentBy(m, address)));
 }
