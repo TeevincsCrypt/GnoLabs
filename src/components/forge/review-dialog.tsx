@@ -15,7 +15,7 @@ export interface Proposal {
   notes: string[];
   files: ProjectFile[];
   rejected?: { path: string; reason: string }[];
-  source: string; // e.g. "AI · llama-3.3-70b-versatile" or "gno fmt"
+  source: string; // e.g. "AI · openai/gpt-oss-120b" or "gno fmt"
 }
 
 /**

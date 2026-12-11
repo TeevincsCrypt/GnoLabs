@@ -8,7 +8,7 @@ only on the server and never reach the browser.
 | Variable | Default | Purpose |
 |---|---|---|
 | `GROQ_API_KEY` | unset | Enables the AI assistant. Without it AI buttons explain that AI is not configured. |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Chat model. Settings lists the models your key can use. |
+| `GROQ_MODEL` | unset | Chat model. When unset, the first of `openai/gpt-oss-120b`, `llama-3.3-70b-versatile`, `openai/gpt-oss-20b` that your key can use is chosen (Groq retires models over time). Settings lists the models your key can use. |
 | `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | OpenAI-compatible base URL. |
 | `GNOLABS_AI_RATE_PER_MIN` | `20` | AI requests per IP per minute. |
 

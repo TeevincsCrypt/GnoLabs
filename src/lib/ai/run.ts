@@ -60,7 +60,7 @@ export async function runAi(req: AiRequest): Promise<AiResponse> {
       { role: "system", content: GNO_SYSTEM_PROMPT },
       { role: "user", content: buildUserMessage(req) },
     ],
-    { json, maxTokens: req.task === "explain" || req.task === "chat" ? 2048 : 8192 },
+    { json, maxTokens: req.task === "explain" || req.task === "chat" ? 4096 : 8192 },
   );
 
   if (!json) {
