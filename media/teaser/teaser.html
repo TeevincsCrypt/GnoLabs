@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>GnoLabs teaser</title>
+<style>
+  @font-face { font-family: "Geist"; src: url("Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Geist Mono"; src: url("GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
+  :root {
+    --ink: #150b14; --muted: #6e6168; --subtle: #a39aa0; --border: #ece7ea;
+    --accent: #8a5a44; --ok: #2f7a4f; --ok-bg: #e7f3ec; --bad: #b4433a; --bad-bg: #fbeceb;
+    --warn: #a35f00; --warn-bg: #fdf3e2; --cream: #f7f4f1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); }
+  body { font-family: "Geist", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+  .dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #cfc5c9; }
+  .layer { position: absolute; inset: 0; will-change: opacity, filter, transform; }
+
+  .caption { position: absolute; top: 150px; left: 0; right: 0; text-align: center; font-size: 66px; font-weight: 600; letter-spacing: -0.03em; color: #2a2028; }
+  .caption span { display: inline-block; margin: 0 0.13em; }
+  .caption em { font-style: normal; color: var(--accent); }
+
+  .card { position: absolute; left: 50%; top: 330px; width: 1020px; margin-left: -510px; background: #fff; border: 1px solid var(--border); border-radius: 26px; box-shadow: 0 30px 80px rgba(21,11,20,0.08), 0 4px 14px rgba(21,11,20,0.04); overflow: hidden; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; padding: 22px 30px; border-bottom: 1px solid var(--border); font-size: 22px; color: var(--muted); }
+  .card-head b { color: var(--ink); font-weight: 600; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 16px; font-size: 20px; font-weight: 600; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.ghost { border: 1px solid var(--border); color: var(--muted); }
+  .chiprow { position: absolute; left: 0; white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; margin: 0 9px; padding: 9px 20px; border-radius: 999px; background: rgba(255,255,255,0.75); border: 1px solid var(--border); font-size: 23px; color: #4a3f46; }
+  .chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 14px; padding: 16px 28px; font-size: 23px; font-weight: 600; }
+  .btn.dark { background: var(--ink); color: #fff; }
+  .btn.light { border: 1px solid var(--border); color: var(--muted); background: #fff; }
+  .row { display: flex; align-items: center; }
+  .check { width: 30px; height: 30px; border-radius: 8px; border: 2px solid #cfc5c9; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .check.on { background: var(--ink); border-color: var(--ink); }
+  .check.on::after { content: ""; width: 12px; height: 7px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: translateY(-2px) rotate(-45deg); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="dots"></div>
+
+  <!-- 1. every realm idea -->
+  <div class="layer" id="s1">
+    <div id="chips"></div>
+    <div id="s1logo" style="position:absolute;left:50%;top:560px;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;background:radial-gradient(circle,#f7f4f1 34%,rgba(247,244,241,0.85) 46%,rgba(247,244,241,0) 70%);display:flex;align-items:center;justify-content:center;">
+      <img src="logo.png" style="width:150px;height:150px" />
+    </div>
+  </div>
+
+  <!-- 2. import -->
+  <div class="layer" id="s2">
+    <div class="card" style="top:320px">
+      <div class="card-head"><span><b>New project</b> · Import your project</span><span class="pill ghost">nothing is uploaded</span></div>
+      <div style="padding:30px">
+        <div id="s2drop" style="position:relative;height:190px;border:2px dashed #ddd3d8;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:24px">
+          <div style="font-weight:600;color:var(--ink);font-size:27px">Bring your own Gno package</div>
+          <div>a .zip, a folder or the files themselves</div>
+        </div>
+        <div id="s2file" style="position:absolute;left:0;top:0;width:250px;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--border);box-shadow:0 18px 40px rgba(21,11,20,.12);display:flex;align-items:center;gap:14px;font-size:22px;font-weight:600">
+          <div style="width:44px;height:54px;border-radius:8px;background:#f1ebe7;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">ZIP</div>my-realm.zip
+        </div>
+        <div id="s2sum" style="margin-top:26px;border:1px solid var(--border);border-radius:18px;padding:22px 26px">
+          <div class="row" style="gap:14px;font-size:24px"><b style="font-weight:600">package poll</b><span class="pill ghost">4 files</span><span id="s2ok" class="pill ok" style="margin-left:auto">✓ package found</span></div>
+          <div id="s2chips" class="row mono" style="gap:12px;margin-top:16px;font-size:19px"></div>
+          <div id="s2path" class="mono" style="margin-top:18px;font-size:21px;color:var(--muted)">gno.land/r/<span style="color:var(--ink)">g1…</span>/poll <span style="font-family:Geist;color:var(--ok);margin-left:10px">· your own namespace</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. toolchain -->
+  <div class="layer" id="s3">
+    <div class="card" style="top:340px;background:#fcfbfa">
+      <div class="card-head"><span class="row" style="gap:12px"><i id="s3dot" style="width:14px;height:14px;border-radius:50%;background:#3fae6b;display:inline-block"></i><b>gno toolchain</b> · running</span><span class="mono" style="font-size:19px">escrow</span></div>
+      <div id="s3lines" class="mono" style="padding:30px 36px;font-size:26px;line-height:1.75;min-height:390px;color:#3a3038"></div>
+    </div>
+    <div id="s3badge" class="pill bad" style="position:absolute;left:50%;top:800px;transform:translateX(-50%);font-size:24px;padding:10px 22px">3 / 4 passing</div>
+  </div>
+
+  <!-- 4. AI fix -->
+  <div class="layer" id="s4">
+    <div class="card" style="top:330px">
+      <div class="card-head"><span><b>escrow.gno</b> · AI fix</span><span class="pill ghost">proposal · review before applying</span></div>
+      <div id="s4code" class="mono" style="padding:24px 0;font-size:24px;line-height:1.85"></div>
+      <div class="row" style="justify-content:flex-end;gap:14px;padding:0 30px 26px">
+        <span id="s4snap" style="font-size:20px;color:var(--subtle);margin-right:auto">snapshot saved first</span>
+        <span class="btn light">Reject</span><span id="s4apply" class="btn dark">Apply</span>
+      </div>
+    </div>
+    <div id="s4badge" class="pill ok" style="position:absolute;left:50%;top:935px;transform:translateX(-50%);font-size:24px;padding:10px 22px">✓ 4 / 4 passing · retested</div>
+  </div>
+
+  <!-- 5. security -->
+  <div class="layer" id="s5">
+    <div class="card" style="top:340px">
+      <div class="card-head"><span><b>Security review</b> · 13 rules</span><span class="pill ghost">board</span></div>
+      <div id="s5rows" style="padding:14px 30px 8px"></div>
+      <div id="s5foot" style="padding:4px 30px 26px;font-size:20px;color:var(--subtle)">A review aid, not an audit.</div>
+    </div>
+  </div>
+
+  <!-- 6. deploy to mainnet -->
+  <div class="layer" id="s6">
+    <div class="card" id="s6card" style="top:320px;width:1180px;margin-left:-590px">
+      <div class="card-head"><span><b>Deploy to Mainnet</b></span><span class="pill ghost mono" style="font-size:19px">gnoland-1</span></div>
+      <div style="display:flex;gap:28px;padding:28px 30px">
+        <div style="flex:1.1">
+          <div style="font-size:19px;color:var(--muted)">Package path</div>
+          <div class="mono" style="margin-top:8px;padding:14px 18px;border:1px solid var(--border);border-radius:12px;font-size:21px">gno.land/r/g1…/escrow</div>
+          <div class="row" style="gap:12px;margin-top:20px">
+            <span class="pill ok">✓ compiled</span><span class="pill ok">✓ 4 tests passed</span>
+          </div>
+          <div id="s6status" class="row" style="gap:14px;margin-top:26px;font-size:22px;color:var(--muted)">On-chain status <span id="s6pill" class="pill warn mono">inert</span></div>
+        </div>
+        <div style="flex:1">
+          <div class="row" style="gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--border);border-radius:14px;font-size:19px;line-height:1.45;color:#4a3f46"><span id="s6c1" class="check"></span>I authorize this deployment. Adena shows it for my final approval.</div>
+          <div class="row" style="gap:14px;align-items:flex-start;margin-top:12px;padding:16px;border:1px solid #f0dcc0;background:var(--warn-bg);border-radius:14px;font-size:19px;line-height:1.45;color:#4a3f46"><span id="s6c2" class="check"></span>Mainnet: real GNOT, public and permanent.</div>
+          <div id="s6btn" class="btn dark" style="width:100%;margin-top:16px">Review &amp; sign in Adena</div>
+        </div>
+      </div>
+    </div>
+    <div id="s6adena" style="position:absolute;left:1440px;top:330px;width:380px;background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:0 30px 80px rgba(21,11,20,.14);padding:26px">
+      <div style="font-size:19px;color:var(--muted)">Adena</div>
+      <div style="font-size:26px;font-weight:600;margin-top:6px">Approve transaction</div>
+      <div class="mono" style="margin-top:14px;font-size:18px;color:var(--muted);line-height:1.6">/vm.m_addpkg<br/>gnoland-1</div>
+      <div id="s6approve" class="btn dark" style="width:100%;margin-top:20px">Approve</div>
+      <div style="margin-top:12px;text-align:center;font-size:16px;color:var(--subtle)">your key never leaves the wallet</div>
+    </div>
+  </div>
+
+  <!-- 7. showcase -->
+  <div class="layer" id="s7">
+    <div class="card" style="top:340px">
+      <div class="card-head"><span><b>Showcase</b> · mainnet</span><span style="font-size:19px">read from the chain, nothing entered by hand</span></div>
+      <div style="padding:10px 30px 24px">
+        <div class="row" style="padding:12px 0;font-size:17px;letter-spacing:.08em;color:var(--subtle);text-transform:uppercase"><span style="flex:1">Package</span><span style="width:170px">Status</span><span style="width:240px">Calls</span></div>
+        <div id="s7rows"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. big blurred words -->
+  <div class="layer" id="s8">
+    <div id="s8words" style="position:absolute;top:400px;left:0;right:0;text-align:center;font-size:190px;font-weight:800;letter-spacing:-0.05em;color:#2a2028"></div>
+  </div>
+
+  <!-- 9. end card -->
+  <div class="layer" id="s9">
+    <div style="position:absolute;top:230px;left:0;right:0;display:flex;flex-direction:column;align-items:center">
+      <img id="s9logo" src="logo.png" style="width:150px;height:150px" />
+      <div id="s9name" style="margin-top:22px;font-size:150px;font-weight:800;letter-spacing:-0.055em;line-height:1">GnoLabs</div>
+      <div id="s9tag" style="margin-top:22px;font-size:36px;color:var(--muted);letter-spacing:-0.01em">Build. Test. Inspect. Deploy. On Gno.land.</div>
+      <div id="s9pill" style="margin-top:40px;background:var(--ink);color:#fff;border-radius:999px;padding:18px 36px;font-size:28px;font-weight:600">launching soon · gnolabs.vercel.app</div>
+      <div id="s9fine" style="margin-top:26px;font-size:19px;color:var(--subtle)">Independent developer tool. Not an official Gno.land product.</div>
+    </div>
+  </div>
+
+  <div class="caption" id="cap"></div>
+</div>
+
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+// Deterministic pseudo-random numbers.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const $ = (id) => document.getElementById(id);
+
+// ---------- background ----------
+const BLOBS = [
+  { x: 300, y: 250, r: 620, c: "rgba(214,201,194,0.55)", ax: 90, ay: 60, f: 0.11 },
+  { x: 1600, y: 300, r: 560, c: "rgba(222,212,224,0.6)", ax: 70, ay: 80, f: 0.09 },
+  { x: 1100, y: 900, r: 700, c: "rgba(232,222,208,0.6)", ax: 110, ay: 50, f: 0.07 },
+  { x: 200, y: 950, r: 480, c: "rgba(206,214,206,0.45)", ax: 60, ay: 70, f: 0.13 },
+];
+const bg = $("bg");
+const blobEls = BLOBS.map((b) => {
+  const d = document.createElement("div");
+  d.className = "blob";
+  Object.assign(d.style, { width: b.r + "px", height: b.r + "px", background: b.c });
+  bg.appendChild(d);
+  return d;
+});
+const DOTS = Array.from({ length: 46 }, () => ({ x: rnd() * 1920, y: rnd() * 1080, s: 0.4 + rnd() * 0.9, v: 6 + rnd() * 14, p: rnd() * 6.28, o: 0.35 + rnd() * 0.5 }));
+const dotEls = DOTS.map((p) => {
+  const d = document.createElement("div");
+  d.className = "dot";
+  $("dots").appendChild(d);
+  return d;
+});
+
+// ---------- captions ----------
+const CAPS = [
+  { a: 0.3, b: 5.0, html: "every <em>realm</em> idea" },
+  { a: 5.2, b: 9.8, html: "start from a template or <em>your own code</em>" },
+  { a: 10.0, b: 14.8, html: "compiled by the <em>real gno toolchain</em>" },
+  { a: 15.0, b: 20.0, html: "<em>AI proposes,</em> you decide" },
+  { a: 20.2, b: 23.6, html: "reviewed for <em>security</em>" },
+  { a: 23.8, b: 28.6, html: "shipped to <em>mainnet</em> from your wallet" },
+  { a: 28.8, b: 31.8, html: "and <em>proven</em> on chain" },
+];
+const cap = $("cap");
+const capEls = CAPS.map((c) => {
+  const div = document.createElement("div");
+  div.style.position = "absolute";
+  div.style.left = "0";
+  div.style.right = "0";
+  // Split into words, keeping <em> groups.
+  const tmp = document.createElement("div");
+  tmp.innerHTML = c.html;
+  const words = [];
+  tmp.childNodes.forEach((n) => {
+    const accent = n.nodeType === 1;
+    n.textContent.split(/\s+/).filter(Boolean).forEach((w) => words.push({ w, accent }));
+  });
+  words.forEach(({ w, accent }) => {
+    const s = document.createElement("span");
+    s.innerHTML = accent ? `<em>${w}</em>` : w;
+    div.appendChild(s);
+  });
+  cap.appendChild(div);
+  return { div, spans: [...div.children], c };
+});
+
+// ---------- scene 1 chips ----------
+const IDEAS = ["counter", "guestbook", "escrow", "token registry", "community board", "poll", "DAO treasury", "name registry", "tip jar", "raffle", "marketplace", "quest log", "bounty board", "crowdfund", "leaderboard", "voting", "NFT drop", "subscriptions", "faucet", "chess", "event tickets", "wishlist", "payroll", "price oracle"];
+const DOTC = ["#c9a27e", "#8fae9b", "#b59ac0", "#d0a3a0", "#9fb3c8", "#c8b47e", "#a8a8a8"];
+const chipsEl = $("chips");
+const chipRows = [];
+for (let r = 0; r < 8; r++) {
+  const row = document.createElement("div");
+  row.className = "chiprow";
+  row.style.top = 300 + r * 70 + "px";
+  let html = "";
+  for (let k = 0; k < 18; k++) {
+    const name = IDEAS[(r * 5 + k * 3) % IDEAS.length];
+    html += `<span class="chip"><i style="background:${DOTC[(r + k) % DOTC.length]}"></i>${name}</span>`;
+  }
+  row.innerHTML = html;
+  chipsEl.appendChild(row);
+  chipRows.push({ row, dir: r % 2 ? 1 : -1, speed: 40 + (r % 3) * 14, off: -200 - r * 90 });
+}
+chipsEl.style.webkitMaskImage = chipsEl.style.maskImage = "radial-gradient(ellipse 62% 70% at 50% 55%, #000 45%, transparent 100%)";
+chipsEl.style.position = "absolute";
+chipsEl.style.inset = "0";
+
+// ---------- scene 2 ----------
+["gnomod.toml", "poll.gno", "poll_test.gno", "README.md"].forEach((f) => {
+  const s = document.createElement("span");
+  s.className = "pill ghost";
+  s.style.fontSize = "19px";
+  s.textContent = f;
+  $("s2chips").appendChild(s);
+});
+
+// ---------- scene 3 ----------
+const TERM = [
+  { at: 0.4, type: 0.6, html: '<span style="color:#a39aa0">$</span> gno lint .' },
+  { at: 1.2, html: '<span style="color:var(--ok)">✓ compiled</span>' },
+  { at: 1.6, type: 0.6, html: '<span style="color:#a39aa0">$</span> gno test -v .' },
+  { at: 2.5, html: '<span style="color:var(--ok)">✓</span> TestOpenAndRelease' },
+  { at: 2.75, html: '<span style="color:var(--ok)">✓</span> TestSellerRefund' },
+  { at: 3.0, html: '<span style="color:var(--ok)">✓</span> TestOpenRequiresCoins' },
+  { at: 3.3, html: '<span style="color:var(--bad)">✗ TestOnlyBuyerReleases</span> <span style="color:#a39aa0">· a stranger released the funds</span>' },
+];
+const termEls = TERM.map((l) => {
+  const d = document.createElement("div");
+  d.innerHTML = l.html;
+  d.style.whiteSpace = "nowrap";
+  d.style.overflow = "hidden";
+  $("s3lines").appendChild(d);
+  return d;
+});
+
+// ---------- scene 4 ----------
+const CODE = [
+  { k: " ", s: "func Release(cur realm, id int) {" },
+  { k: " ", s: "    d := mustGet(id)" },
+  { k: "-", s: "    // anyone can release" },
+  { k: "+", s: "    if caller != d.buyer {" },
+  { k: "+", s: '        panic("only the buyer can release")' },
+  { k: "+", s: "    }" },
+  { k: " ", s: "    d.release()" },
+  { k: " ", s: "}" },
+];
+const codeEls = CODE.map((l) => {
+  const d = document.createElement("div");
+  d.style.padding = "0 30px";
+  d.style.whiteSpace = "pre";
+  d.textContent = `${l.k}  ${l.s}`;
+  if (l.k === "-") d.dataset.kind = "del";
+  if (l.k === "+") d.dataset.kind = "add";
+  $("s4code").appendChild(d);
+  return d;
+});
+
+// ---------- scene 5 ----------
+const FINDINGS = [
+  { sev: "medium", cls: "warn", t: "user input stored without a size limit", f: "board.gno:42" },
+  { sev: "low", cls: "ghost", t: "Render iterates an entire collection", f: "board.gno:88" },
+  { sev: "fixed", cls: "ok", t: "caller identity without an IsCurrent() guard", f: "board.gno:17" },
+];
+const findEls = FINDINGS.map((r) => {
+  const d = document.createElement("div");
+  d.className = "row";
+  d.style.cssText = "gap:18px;padding:18px 0;border-bottom:1px solid var(--border);font-size:24px";
+  d.innerHTML = `<span class="pill ${r.cls}" style="width:120px;justify-content:center">${r.sev}</span><span style="flex:1">${r.t}</span><span class="mono" style="font-size:19px;color:var(--subtle)">${r.f}</span>`;
+  $("s5rows").appendChild(d);
+  return d;
+});
+
+// ---------- scene 7 ----------
+const SHOW = [["…/escrow", 5], ["…/guestbook", 8], ["…/poll", 3], ["…/board", 6]];
+const showEls = SHOW.map(([p, n]) => {
+  const d = document.createElement("div");
+  d.className = "row";
+  d.style.cssText = "padding:16px 0;border-top:1px solid var(--border);font-size:24px";
+  let bars = "";
+  for (let i = 0; i < n; i++) bars += `<i style="display:inline-block;width:14px;height:26px;border-radius:4px;margin-right:6px;background:#d9cdc6"></i>`;
+  d.innerHTML = `<span class="mono" style="flex:1">gno.land/r/g1${p}</span><span style="width:170px"><span class="pill ok">live</span></span><span style="width:240px" class="bars">${bars}</span>`;
+  $("s7rows").appendChild(d);
+  return d;
+});
+
+// ---------- scene 8 ----------
+const BIG = ["build.", "test.", "ship."];
+const bigEls = BIG.map((w) => {
+  const s = document.createElement("span");
+  s.textContent = w;
+  s.style.display = "inline-block";
+  s.style.margin = "0 0.12em";
+  $("s8words").appendChild(s);
+  return s;
+});
+
+// Scene windows: [start, end] with soft edges.
+function sceneAlpha(t, a, b, fin = 0.6, fout = 0.5) {
+  return Math.min(eo(prog(t, a, a + fin)), 1 - eio(prog(t, b - fout, b)));
+}
+function applyLayer(el, alpha, extra = "") {
+  el.style.opacity = alpha;
+  el.style.filter = alpha < 0.999 ? `blur(${(1 - alpha) * 18}px)` : "none";
+  el.style.transform = `translateY(${(1 - alpha) * 26}px) scale(${0.97 + 0.03 * alpha}) ${extra}`;
+  el.style.visibility = alpha <= 0.001 ? "hidden" : "visible";
+}
+function fadeIn(el, t, at, dur = 0.45, dy = 14) {
+  const p = eo(prog(t, at, at + dur));
+  el.style.opacity = p;
+  el.style.transform = `translateY(${(1 - p) * dy}px)`;
+  el.style.filter = p < 0.999 ? `blur(${(1 - p) * 8}px)` : "none";
+  return p;
+}
+
+function render(t) {
+  // background drift
+  BLOBS.forEach((b, i) => {
+    blobEls[i].style.transform = `translate(${b.x - b.r / 2 + Math.sin(t * b.f * 6.28) * b.ax}px, ${b.y - b.r / 2 + Math.cos(t * b.f * 6.28) * b.ay}px)`;
+  });
+  DOTS.forEach((p, i) => {
+    const y = (((p.y - t * p.v) % 1080) + 1080) % 1080;
+    const x = p.x + Math.sin(t * 0.5 + p.p) * 18;
+    dotEls[i].style.transform = `translate(${x}px, ${y}px) scale(${p.s})`;
+    dotEls[i].style.opacity = p.o;
+  });
+
+  // captions: words arrive one by one with blur, leave together
+  capEls.forEach(({ div, spans, c }) => {
+    const out = 1 - eio(prog(t, c.b - 0.45, c.b));
+    div.style.visibility = t < c.a - 0.05 || t > c.b + 0.05 ? "hidden" : "visible";
+    spans.forEach((s, i) => {
+      const p = eo(prog(t, c.a + i * 0.09, c.a + i * 0.09 + 0.5)) * out;
+      s.style.opacity = p;
+      s.style.filter = p < 0.999 ? `blur(${(1 - p) * 12}px)` : "none";
+      s.style.transform = `translateY(${(1 - p) * 18}px)`;
+    });
+  });
+
+  // 1. chips + logo
+  const a1 = Math.min(eo(prog(t, 0, 0.8)), 1 - eio(prog(t, 4.5, 5.2)));
+  applyLayer($("s1"), a1);
+  chipRows.forEach((r) => {
+    r.row.style.transform = `translateX(${r.off + r.dir * r.speed * t}px)`;
+  });
+  const lp = eo(prog(t, 0.4, 1.4));
+  $("s1logo").style.transform = `scale(${0.6 + 0.4 * lp}) rotate(${(1 - lp) * -90 + Math.sin(t * 1.4) * 4}deg)`;
+  $("s1logo").style.opacity = lp;
+
+  // 2. import
+  const a2 = sceneAlpha(t, 5.0, 10.0);
+  applyLayer($("s2"), a2);
+  const l2 = t - 5.0;
+  const fp = eio(prog(l2, 0.7, 1.6));
+  const f = $("s2file");
+  f.style.transform = `translate(${1250 - 820 * fp}px, ${-40 + 140 * fp}px) rotate(${(1 - fp) * 8}deg) scale(${1 - 0.15 * prog(l2, 1.5, 1.9)})`;
+  f.style.opacity = l2 < 1.55 ? Math.min(1, prog(l2, 0.5, 0.8)) : 1 - prog(l2, 1.55, 1.85);
+  $("s2drop").style.borderColor = l2 > 1.5 && l2 < 2.1 ? "#8a5a44" : "#ddd3d8";
+  $("s2drop").style.background = l2 > 1.5 && l2 < 2.1 ? "#faf6f3" : "transparent";
+  fadeIn($("s2sum"), l2, 1.9);
+  fadeIn($("s2ok"), l2, 2.3, 0.35, 6);
+  [...$("s2chips").children].forEach((c, i) => fadeIn(c, l2, 2.4 + i * 0.12, 0.35, 8));
+  fadeIn($("s2path"), l2, 3.0);
+
+  // 3. toolchain
+  const a3 = sceneAlpha(t, 9.8, 15.0);
+  applyLayer($("s3"), a3);
+  const l3 = t - 9.8;
+  TERM.forEach((ln, i) => {
+    const el = termEls[i];
+    if (ln.type) {
+      el.style.opacity = l3 >= ln.at ? 1 : 0;
+      el.style.maxWidth = `${prog(l3, ln.at, ln.at + ln.type) * 100}%`;
+    } else {
+      fadeIn(el, l3, ln.at, 0.3, 8);
+    }
+  });
+  $("s3dot").style.opacity = 0.55 + 0.45 * Math.abs(Math.sin(t * 3));
+  fadeIn($("s3badge"), l3, 4.0, 0.4, 10);
+
+  // 4. AI fix
+  const a4 = sceneAlpha(t, 14.8, 20.2);
+  applyLayer($("s4"), a4);
+  const l4 = t - 14.8;
+  codeEls.forEach((el, i) => {
+    const kind = el.dataset.kind;
+    if (kind === "add") {
+      const p = fadeIn(el, l4, 0.9 + (i - 3) * 0.25, 0.4, 0);
+      el.style.background = `rgba(47,122,79,${0.1 * p})`;
+      el.style.color = "#245e3c";
+    } else if (kind === "del") {
+      const p = prog(l4, 0.6, 1.0);
+      el.style.background = `rgba(180,67,58,${0.1 * p})`;
+      el.style.color = p > 0.5 ? "#9b3a32" : "#3a3038";
+      el.style.textDecoration = p > 0.5 ? "line-through" : "none";
+      el.style.opacity = 1;
+    } else {
+      el.style.opacity = 1;
+      el.style.color = "#3a3038";
+    }
+  });
+  const press = prog(l4, 2.6, 2.75) - prog(l4, 2.75, 2.95);
+  $("s4apply").style.transform = `scale(${1 - 0.07 * press})`;
+  $("s4apply").style.boxShadow = l4 > 2.4 ? `0 0 0 ${6 * prog(l4, 2.4, 2.6) * (1 - prog(l4, 3.0, 3.3))}px rgba(138,90,68,0.25)` : "none";
+  fadeIn($("s4snap"), l4, 2.9, 0.35, 0);
+  fadeIn($("s4badge"), l4, 3.3, 0.4, 10);
+
+  // 5. security
+  const a5 = sceneAlpha(t, 20.0, 23.8);
+  applyLayer($("s5"), a5);
+  const l5 = t - 20.0;
+  findEls.forEach((el, i) => fadeIn(el, l5, 0.6 + i * 0.35, 0.4, 10));
+  fadeIn($("s5foot"), l5, 1.9, 0.4, 0);
+
+  // 6. deploy
+  const a6 = sceneAlpha(t, 23.6, 28.8);
+  applyLayer($("s6"), a6);
+  const l6 = t - 23.6;
+  $("s6c1").className = "check" + (l6 > 0.9 ? " on" : "");
+  $("s6c2").className = "check" + (l6 > 1.3 ? " on" : "");
+  const bp = prog(l6, 1.7, 1.85) - prog(l6, 1.85, 2.05);
+  $("s6btn").style.transform = `scale(${1 - 0.05 * bp})`;
+  $("s6btn").style.opacity = l6 > 1.3 ? 1 : 0.45;
+  const ap = eo(prog(l6, 1.95, 2.45)) * (1 - eio(prog(l6, 3.0, 3.4)));
+  const ad = $("s6adena");
+  ad.style.opacity = ap;
+  ad.style.transform = `translateX(${(1 - ap) * 60}px)`;
+  $("s6card").style.transform = `translateX(${-200 * ap}px)`;
+  ad.style.filter = ap < 0.999 ? `blur(${(1 - ap) * 10}px)` : "none";
+  const pp = prog(l6, 2.75, 2.9) - prog(l6, 2.9, 3.05);
+  $("s6approve").style.transform = `scale(${1 - 0.06 * pp})`;
+  fadeIn($("s6status"), l6, 3.2, 0.4, 8);
+  const live = l6 > 4.0;
+  $("s6pill").className = "pill mono " + (live ? "ok" : "warn");
+  $("s6pill").textContent = live ? "live" : "inert";
+  $("s6pill").style.transform = `scale(${1 + 0.12 * (prog(l6, 4.0, 4.15) - prog(l6, 4.15, 4.35))})`;
+
+  // 7. showcase
+  const a7 = sceneAlpha(t, 28.6, 32.0);
+  applyLayer($("s7"), a7);
+  const l7 = t - 28.6;
+  showEls.forEach((el, i) => {
+    fadeIn(el, l7, 0.5 + i * 0.25, 0.4, 10);
+    [...el.querySelectorAll(".bars i")].forEach((b, k) => {
+      const p = eo(prog(l7, 1.0 + i * 0.25 + k * 0.08, 1.3 + i * 0.25 + k * 0.08));
+      b.style.transform = `scaleY(${p})`;
+      b.style.background = p > 0.95 ? "#8a5a44" : "#d9cdc6";
+    });
+  });
+
+  // 8. big words, blurred in and out
+  const a8 = sceneAlpha(t, 31.8, 34.2, 0.3, 0.6);
+  $("s8").style.visibility = a8 <= 0.001 ? "hidden" : "visible";
+  bigEls.forEach((s, i) => {
+    const p = eo(prog(t, 31.9 + i * 0.35, 32.5 + i * 0.35)) * (1 - eio(prog(t, 33.6, 34.2)));
+    s.style.opacity = p;
+    s.style.filter = `blur(${(1 - p) * 30}px)`;
+    s.style.transform = `scale(${1.25 - 0.25 * p})`;
+    s.style.color = i === 2 ? "#8a5a44" : "#2a2028";
+  });
+
+  // 9. end card
+  const a9 = eo(prog(t, 34.0, 34.8));
+  $("s9").style.visibility = a9 <= 0.001 ? "hidden" : "visible";
+  fadeIn($("s9logo"), t, 34.0, 0.6, 20);
+  $("s9logo").style.transform += ` rotate(${(1 - eo(prog(t, 34.0, 34.9))) * -120}deg)`;
+  fadeIn($("s9name"), t, 34.3, 0.6, 24);
+  fadeIn($("s9tag"), t, 34.7, 0.5, 14);
+  fadeIn($("s9pill"), t, 35.1, 0.5, 14);
+  fadeIn($("s9fine"), t, 35.5, 0.5, 8);
+}
+
+window.render = render;
+window.DURATION = 38;
+render(0);
+</script>
+</body>
+</html>
