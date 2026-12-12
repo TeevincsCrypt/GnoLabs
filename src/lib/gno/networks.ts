@@ -17,6 +17,8 @@ export interface GnoNetwork {
   faucetUrl?: string;
   /** GnoLabs never prepares write transactions on read-only networks */
   readOnly: boolean;
+  /** Transactions spend real tokens: deploy and call ask for a second confirmation. */
+  realFunds?: boolean;
   description: string;
 }
 
@@ -40,8 +42,10 @@ export const NETWORKS: Record<NetworkId, GnoNetwork> = {
     rpcUrl: "https://rpc.gno.land:443",
     indexerUrl: "https://indexer.gno.land/graphql/query",
     webUrl: "https://gno.land",
-    readOnly: true,
-    description: "Gno.land mainnet. Read-only in GnoLabs: inspection only, no deployments.",
+    readOnly: false,
+    realFunds: true,
+    description:
+      "Gno.land mainnet. Deployments and calls spend real GNOT and are permanent; there is no faucet. New packages are parked as inert until the approvals oracle enables them.",
   },
   local: {
     id: "local",

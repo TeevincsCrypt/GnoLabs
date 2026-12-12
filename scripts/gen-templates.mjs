@@ -49,7 +49,7 @@ const DOC_ORDER = [
   ["architecture", "docs/architecture.md", "Architecture"],
   ["development", "docs/development.md", "Development"],
   ["gno-guide", "docs/gno-guide.md", "Gno project guide"],
-  ["deploy-onyx", "docs/deploy-onyx.md", "Deploying to Onyx"],
+  ["deploy-onyx", "docs/deploy-onyx.md", "Deploying to mainnet and Onyx"],
   ["limitations", "docs/limitations.md", "Known limitations"],
   ["gno-mcp", "docs/gno-mcp.md", "Evaluation: gno-mcp"],
   ["demo-script", "docs/demo-script.md", "Demo script"],

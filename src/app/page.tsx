@@ -24,7 +24,7 @@ import { NETWORKS } from "@/lib/gno/networks";
 export const metadata: Metadata = {
   title: `${BRAND.product} · Build, test, inspect and deploy Gno realms`,
   description:
-    "A browser workspace for Gno.land developers: a real gno toolchain, on-chain inspection, a transaction debugger, a security review aid and wallet-signed deployments to Onyx.",
+    "A browser workspace for Gno.land developers: a real gno toolchain, on-chain inspection, a transaction debugger, a security review aid and wallet-signed deployments to Gno.land mainnet and Onyx.",
 };
 
 const NAV_LINKS = [
@@ -244,11 +244,11 @@ const FAQ = [
   },
   {
     q: "Where can I deploy?",
-    a: `To ${NETWORKS.onyx.name} (${NETWORKS.onyx.chainId}) and to a local gnodev node. Mainnet is read-only: you can inspect realms and transactions there but ${BRAND.product} will not prepare transactions for it.`,
+    a: `To Gno.land ${NETWORKS.mainnet.name} (${NETWORKS.mainnet.chainId}), to ${NETWORKS.onyx.name} (${NETWORKS.onyx.chainId}) and to a local gnodev node. Mainnet spends real GNOT and has no faucet, so ${BRAND.product} asks for an extra confirmation there; test on Onyx first, where the same code runs.`,
   },
   {
-    q: "Why does my Onyx package say it is inert?",
-    a: "Onyx parks newly added code until the approvals process enables it. The deployment is real and recorded on chain; it simply cannot be called yet. The deploy dialog and GnoLens show this status.",
+    q: "Why does my package say it is inert?",
+    a: "Mainnet and Onyx park newly added code until the approvals process enables it, usually within seconds. The deployment is real and recorded on chain; it simply cannot be called yet. The deploy dialog and GnoLens show this status.",
   },
   {
     q: "Do I need an AI key?",
@@ -272,8 +272,8 @@ export default function LandingPage() {
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 pt-20 text-center sm:pt-24">
           <div className="mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-white py-1 pl-1 pr-3 text-[12.5px] font-medium text-muted shadow-sm">
-            <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-white">{NETWORKS.onyx.chainId}</span>
-            Built for the Gno.land Onyx testnet
+            <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-white">{NETWORKS.mainnet.chainId}</span>
+            Deploys to Gno.land mainnet and Onyx
           </div>
           <h1 className="text-balance text-[44px] font-extrabold leading-[1.02] tracking-[-0.035em] text-fg sm:text-[68px] lg:text-[84px]">
             Build, Test And Ship
@@ -432,21 +432,21 @@ export default function LandingPage() {
       <section id="networks" className="scroll-mt-24 py-24">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading eyebrow="Networks" title="Real endpoints, clearly labelled.">
-            Each network uses its published endpoints. Read-only networks never get write transactions.
+            Each network uses its published endpoints. Mainnet asks for an extra confirmation before anything is signed.
           </SectionHeading>
           <div className="mt-14 grid gap-4 md:grid-cols-3">
-            {(["onyx", "mainnet", "local"] as const).map((id) => {
+            {(["mainnet", "onyx", "local"] as const).map((id) => {
               const n = NETWORKS[id];
               return (
-                <div key={id} className={`flex flex-col rounded-3xl border p-6 ${id === "onyx" ? "border-ink bg-ink text-white" : "border-border bg-white"}`}>
+                <div key={id} className={`flex flex-col rounded-3xl border p-6 ${id === "mainnet" ? "border-ink bg-ink text-white" : "border-border bg-white"}`}>
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-[17px] font-bold">{n.name}</h3>
-                    <span className={`rounded-full px-2.5 py-0.5 font-mono text-[11.5px] ${id === "onyx" ? "bg-white/10 text-white/80" : "bg-hover text-muted"}`}>{n.chainId}</span>
+                    <span className={`rounded-full px-2.5 py-0.5 font-mono text-[11.5px] ${id === "mainnet" ? "bg-white/10 text-white/80" : "bg-hover text-muted"}`}>{n.chainId}</span>
                   </div>
-                  <p className={`mt-3 flex-1 text-[14px] leading-relaxed ${id === "onyx" ? "text-white/65" : "text-muted"}`}>{n.description}</p>
-                  <div className={`mt-5 flex flex-wrap gap-1.5 text-[12px] font-medium ${id === "onyx" ? "text-white/80" : "text-fg"}`}>
+                  <p className={`mt-3 flex-1 text-[14px] leading-relaxed ${id === "mainnet" ? "text-white/65" : "text-muted"}`}>{n.description}</p>
+                  <div className={`mt-5 flex flex-wrap gap-1.5 text-[12px] font-medium ${id === "mainnet" ? "text-white/80" : "text-fg"}`}>
                     {(n.readOnly ? ["Inspect", "Debug"] : ["Deploy", "Inspect", "Debug"]).map((c) => (
-                      <span key={c} className={`rounded-full border px-2.5 py-1 ${id === "onyx" ? "border-white/15" : "border-border"}`}>
+                      <span key={c} className={`rounded-full border px-2.5 py-1 ${id === "mainnet" ? "border-white/15" : "border-border"}`}>
                         {c}
                       </span>
                     ))}
@@ -461,7 +461,7 @@ export default function LandingPage() {
       {/* Principles */}
       <section id="principles" className="relative scroll-mt-24 overflow-hidden border-t border-border bg-surface py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <SectionHeading eyebrow="Principles" title="A developer tool you can trust with a testnet wallet." />
+          <SectionHeading eyebrow="Principles" title="A developer tool you can trust with your wallet." />
           <div className="mt-14 grid gap-4 sm:grid-cols-2">
             {PRINCIPLES.map((p) => {
               const Icon = p.icon;

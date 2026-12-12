@@ -14,6 +14,7 @@ import { Button } from "../ui/button";
 import { Input, Label } from "../ui/input";
 import { ErrorState, Notice } from "../ui/states";
 import { Spinner } from "../ui/spinner";
+import { RealFundsConfirm } from "../forge/deploy-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { CopyButton, Field } from "../ui/misc";
 
@@ -46,6 +47,7 @@ export function CallDialog({ open, onOpenChange, network, path, func, status, on
   const [feeBasis, setFeeBasis] = React.useState("");
   const [balance, setBalance] = React.useState<number | undefined>();
   const [authorized, setAuthorized] = React.useState(false);
+  const [realFundsOk, setRealFundsOk] = React.useState(false);
   const [signing, setSigning] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [outcome, setOutcome] = React.useState<CallOutcome | null>(null);
@@ -56,6 +58,7 @@ export function CallDialog({ open, onOpenChange, network, path, func, status, on
     setSend("");
     setGasWanted(DEFAULT_CALL_GAS);
     setAuthorized(false);
+    setRealFundsOk(false);
     setError(null);
     setOutcome(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -92,7 +95,7 @@ export function CallDialog({ open, onOpenChange, network, path, func, status, on
   const wrongNetwork = wallet.connected && wallet.chainId !== network.chainId;
 
   const blockers: string[] = [];
-  if (network.readOnly) blockers.push(`${network.name} is read-only in GnoLabs. Use Onyx or a local node, or the gnokey command.`);
+  if (network.readOnly) blockers.push(`${network.name} is read-only in GnoLabs. Use the gnokey command.`);
   if (status && status !== "live") blockers.push(`The package is ${status}; only live packages can be called.`);
   if (!wallet.installed) blockers.push("Install Adena to sign the call.");
   else if (!wallet.connected) blockers.push("Connect Adena.");
@@ -101,7 +104,7 @@ export function CallDialog({ open, onOpenChange, network, path, func, status, on
   if (sendError) blockers.push(sendError);
   if (!Number.isFinite(feeNum) || feeNum <= 0) blockers.push("Set a gas fee.");
   if (!Number.isFinite(gasWanted) || gasWanted < 100_000) blockers.push("Set gas wanted (at least 100,000).");
-  if (balance !== undefined && Number.isFinite(feeNum) && balance < feeNum + sendNum) blockers.push(`Balance (${formatUgnot(balance)}) does not cover the fee${sendNum ? " and the coins sent" : ""}. Use the faucet first.`);
+  if (balance !== undefined && Number.isFinite(feeNum) && balance < feeNum + sendNum) blockers.push(`Balance (${formatUgnot(balance)}) does not cover the fee${sendNum ? " and the coins sent" : ""}. ${network.faucetUrl ? "Use the faucet first." : "Fund the account first."}`);
 
   const submit = async () => {
     if (!wallet.address) return;
@@ -144,7 +147,7 @@ export function CallDialog({ open, onOpenChange, network, path, func, status, on
           </TabsList>
           <TabsContent value="adena">
             {outcome ? (
-              <CallResult outcome={outcome} network={network} path={path} func={func.name} onAgain={() => { setOutcome(null); setAuthorized(false); }} />
+              <CallResult outcome={outcome} network={network} path={path} func={func.name} onAgain={() => { setOutcome(null); setAuthorized(false); setRealFundsOk(false); }} />
             ) : (
               <div className="grid gap-5 md:grid-cols-2">
                 <div className="space-y-3">
@@ -198,13 +201,16 @@ export function CallDialog({ open, onOpenChange, network, path, func, status, on
                   {blockers.length > 0 ? (
                     <Notice tone="warning"><ul className="list-disc space-y-0.5 pl-4">{blockers.map((b) => <li key={b}>{b}</li>)}</ul></Notice>
                   ) : (
-                    <label className="flex cursor-pointer items-start gap-2 rounded-md border border-border bg-surface p-3 text-xs">
-                      <input type="checkbox" className="mt-0.5 accent-[var(--color-accent)]" checked={authorized} onChange={(e) => setAuthorized(e.target.checked)} />
-                      <span className="min-w-0 break-words [overflow-wrap:anywhere]">I authorize calling <span className="font-mono">{func.name}</span> on <span className="font-mono">{path}</span>{send.trim() ? <> and sending <span className="font-mono">{send.trim()}</span></> : null}. Adena will show the transaction for my final approval, and the fee is paid from my account.</span>
-                    </label>
+                    <div className="space-y-2">
+                      <label className="flex cursor-pointer items-start gap-2 rounded-md border border-border bg-surface p-3 text-xs">
+                        <input type="checkbox" className="mt-0.5 accent-[var(--color-accent)]" checked={authorized} onChange={(e) => setAuthorized(e.target.checked)} />
+                        <span className="min-w-0 break-words [overflow-wrap:anywhere]">I authorize calling <span className="font-mono">{func.name}</span> on <span className="font-mono">{path}</span>{send.trim() ? <> and sending <span className="font-mono">{send.trim()}</span></> : null}. Adena will show the transaction for my final approval, and the fee is paid from my account.</span>
+                      </label>
+                      {network.realFunds && <RealFundsConfirm network={network} checked={realFundsOk} onChange={setRealFundsOk} action="call" />}
+                    </div>
                   )}
                   {error && <ErrorState title="The call was not completed" message={<>{error}<span className="mt-1 block text-[11px] text-muted">Declined in Adena, or refused by the node before it reached a block; nothing was recorded on chain.</span></>} />}
-                  <Button variant="primary" size="lg" className="w-full" disabled={blockers.length > 0 || !authorized || signing} onClick={submit}>
+                  <Button variant="primary" size="lg" className="w-full" disabled={blockers.length > 0 || !authorized || (network.realFunds && !realFundsOk) || signing} onClick={submit}>
                     {signing ? <><Spinner className="text-white" />Waiting for Adena approval…</> : <><Play />Review &amp; sign in Adena</>}
                   </Button>
                 </div>

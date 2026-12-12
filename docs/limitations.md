@@ -74,7 +74,9 @@ measures less than you might expect.
 - The Showcase finds deployments by memo, so packages deployed without
   GnoLabs, or with the memo removed, are not listed. It shows the newest 40
   packages and counts at most 100 transactions per package.
-- Mainnet is read-only in GnoLabs by design.
+- Mainnet transactions spend real GNOT. GnoLabs asks for an extra
+  confirmation there but cannot undo anything: deployed packages are
+  permanent.
 - After a deployment, GnoLabs polls for the package to go live for 90 s;
   re-check later from Deployments if it is still parked.
 

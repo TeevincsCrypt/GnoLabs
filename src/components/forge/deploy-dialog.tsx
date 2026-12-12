@@ -47,6 +47,7 @@ export function DeployDialog({
   const [checks, setChecks] = React.useState<{ lint?: ExecResult; test?: ExecResult; running: boolean }>({ running: false });
   const [balance, setBalance] = React.useState<number | undefined>();
   const [authorized, setAuthorized] = React.useState(false);
+  const [realFundsOk, setRealFundsOk] = React.useState(false);
   const [phase, setPhase] = React.useState<Phase>("configure");
   const [record, setRecord] = React.useState<DeploymentRecord | null>(null);
   const [error, setError] = React.useState<string | null>(null);
@@ -59,6 +60,7 @@ export function DeployDialog({
     setRecord(null);
     setError(null);
     setAuthorized(false);
+    setRealFundsOk(false);
     setLive(undefined);
     setChecks({ running: false });
     setGasWanted(settings.deployGasWanted);
@@ -134,7 +136,7 @@ export function DeployDialog({
   const nameMatches = pathCheck.name === pkgName;
 
   const blockers: string[] = [];
-  if (network.readOnly) blockers.push(`${network.name} is read-only in GnoLabs. Switch to Onyx Testnet or a local node.`);
+  if (network.readOnly) blockers.push(`${network.name} is read-only in GnoLabs.`);
   if (!wallet.installed) blockers.push("Install the Adena wallet extension, or use the gnokey workflow.");
   else if (!wallet.connected) blockers.push("Connect Adena.");
   if (wrongNetwork) blockers.push(`Adena is on ${wallet.chainId}; switch it to ${network.chainId}.`);
@@ -145,7 +147,7 @@ export function DeployDialog({
   else if (!checksPassed) blockers.push(checks.running ? "Pre-deploy checks are running." : "The package must compile and its tests must pass.");
   if (!Number.isFinite(feeNum) || feeNum <= 0) blockers.push("Set a gas fee.");
   if (!Number.isFinite(gasWanted) || gasWanted < 100_000) blockers.push("Set gas wanted (at least 100,000).");
-  if (balance !== undefined && Number.isFinite(feeNum) && balance < feeNum) blockers.push(`Balance (${formatUgnot(balance)}) is lower than the fee. Use the faucet first.`);
+  if (balance !== undefined && Number.isFinite(feeNum) && balance < feeNum) blockers.push(`Balance (${formatUgnot(balance)}) is lower than the fee. ${network.faucetUrl ? "Use the faucet first." : "Fund the account first."}`);
 
   const submit = async () => {
     if (!wallet.address) return;
@@ -277,13 +279,16 @@ export function DeployDialog({
                   {blockers.length > 0 ? (
                     <Notice tone="warning"><ul className="list-disc space-y-0.5 pl-4">{blockers.map((b) => <li key={b}>{b}</li>)}</ul></Notice>
                   ) : (
-                    <label className="flex cursor-pointer items-start gap-2 rounded-md border border-border bg-surface p-3 text-xs">
-                      <input type="checkbox" className="mt-0.5 accent-[var(--color-accent)]" checked={authorized} onChange={(e) => setAuthorized(e.target.checked)} />
-                      <span>I authorize deploying <span className="font-mono">{pkgPath}</span> to {network.name}. Adena will show the transaction for my final approval, and the fee and storage deposit are paid from my account.</span>
-                    </label>
+                    <div className="space-y-2">
+                      <label className="flex cursor-pointer items-start gap-2 rounded-md border border-border bg-surface p-3 text-xs">
+                        <input type="checkbox" className="mt-0.5 accent-[var(--color-accent)]" checked={authorized} onChange={(e) => setAuthorized(e.target.checked)} />
+                        <span className="min-w-0 [overflow-wrap:anywhere]">I authorize deploying <span className="font-mono">{pkgPath}</span> to {network.name}. Adena will show the transaction for my final approval, and the fee and storage deposit are paid from my account.</span>
+                      </label>
+                      {network.realFunds && <RealFundsConfirm network={network} checked={realFundsOk} onChange={setRealFundsOk} action="deployment" />}
+                    </div>
                   )}
                   {error && <ErrorState title="Not deployed" message={error} />}
-                  <Button variant="primary" size="lg" className="w-full" disabled={blockers.length > 0 || !authorized || phase === "signing"} onClick={submit}>
+                  <Button variant="primary" size="lg" className="w-full" disabled={blockers.length > 0 || !authorized || (network.realFunds && !realFundsOk) || phase === "signing"} onClick={submit}>
                     {phase === "signing" ? <><Spinner className="text-white" />Waiting for Adena approval…</> : <><Rocket />Review &amp; sign in Adena</>}
                   </Button>
                 </div>
@@ -297,6 +302,19 @@ export function DeployDialog({
         </Tabs>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** The second confirmation asked on networks where transactions spend real tokens. */
+export function RealFundsConfirm({ network, checked, onChange, action }: { network: { name: string; chainId: string }; checked: boolean; onChange: (v: boolean) => void; action: "deployment" | "call" }) {
+  return (
+    <label className="flex cursor-pointer items-start gap-2 rounded-md border border-warning/40 bg-warning-muted p-3 text-xs">
+      <input type="checkbox" className="mt-0.5 accent-[var(--color-accent)]" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span>
+        I understand this {action} is on <strong>{network.name}</strong> (<span className="font-mono">{network.chainId}</span>): it spends real GNOT, it is public and permanent
+        {action === "deployment" ? ", and the package can never be changed or removed" : ""}. I have tested it on a testnet or a local node.
+      </span>
+    </label>
   );
 }
 
@@ -317,7 +335,7 @@ function DeployResult({ record, live, network }: { record: DeploymentRecord; liv
         {record.error && <Field label="Error"><span className="text-danger">{record.error}</span></Field>}
         {ok && <Field label="On-chain status">{live ? <span className="font-mono">{live.status}</span> : <span className="inline-flex items-center gap-1.5 text-muted"><Spinner className="size-3" />Checking vm/qpkgmeta…</span>}</Field>}
       </div>
-      {live?.status === "inert" && <Notice tone="warning">The package is inert (parked). Onyx does not type-check at submission: its approver checks the package and enables it, usually within seconds. A package still parked after a minute either waits on a parked import (re-checked for about 10 minutes) or failed the approver’s checks; lint it against the chain’s release and redeploy to the same path with the same key. Re-check any time from Deployments.</Notice>}
+      {live?.status === "inert" && <Notice tone="warning">The package is inert (parked). {network.name} does not type-check at submission: its approver checks the package and enables it, usually within seconds. A package still parked after a minute either waits on a parked import (re-checked for about 10 minutes) or failed the approver’s checks; lint it against the chain’s release and redeploy to the same path with the same key. Re-check any time from Deployments.</Notice>}
       <div className="flex flex-wrap gap-2">
         {record.txHash && <Button asChild variant="secondary"><Link href={`/debugger?network=${network.id}&hash=${encodeURIComponent(record.txHash)}`}>Open in Debugger</Link></Button>}
         {ok && <Button asChild variant="secondary"><Link href={`/lens?network=${network.id}&path=${encodeURIComponent(record.pkgPath)}`}>Inspect in GnoLens</Link></Button>}
@@ -328,7 +346,7 @@ function DeployResult({ record, live, network }: { record: DeploymentRecord; liv
   );
 }
 
-function GnokeyGuide({ network, pkgPath, gasWanted, fee }: { network: { chainId: string; rpcUrl: string; name: string; readOnly: boolean; faucetUrl?: string; id: string; description: string; webUrl?: string; indexerUrl?: string }; pkgPath: string; gasWanted: number; fee?: number }) {
+function GnokeyGuide({ network, pkgPath, gasWanted, fee }: { network: { chainId: string; rpcUrl: string; name: string; readOnly: boolean; realFunds?: boolean; faucetUrl?: string; id: string; description: string; webUrl?: string; indexerUrl?: string }; pkgPath: string; gasWanted: number; fee?: number }) {
   const net = network as Parameters<typeof gnokeyCommand>[0]["net"];
   const sim = gnokeyCommand({ net, pkgPath, gasWanted, fee: fee ?? 0, simulateOnly: true });
   const real = gnokeyCommand({ net, pkgPath, gasWanted, fee: fee ?? 0 });
@@ -348,6 +366,7 @@ function GnokeyGuide({ network, pkgPath, gasWanted, fee }: { network: { chainId:
         </li>
         <li>Paste the transaction hash gnokey prints into the Debugger, and inspect the package in GnoLens.</li>
       </ol>
+      {network.realFunds && <Notice tone="warning">{network.name} spends real GNOT and has no faucet. Test the same commands on Onyx first.</Notice>}
       {network.faucetUrl && <p className="text-muted">Need testnet GNOT? <a className="text-accent underline" href={network.faucetUrl} target="_blank" rel="noreferrer">{network.faucetUrl}</a></p>}
     </div>
   );

@@ -223,7 +223,7 @@ function PackageInspector({ network, path, initialTab }: { network: GnoNetwork; 
               {storage.state === "ok" && storage.data.storageBytes !== undefined && <span>Storage <span className="font-mono text-fg">{formatNumber(storage.data.storageBytes)} B</span> · deposit <span className="font-mono text-fg">{formatUgnot(storage.data.depositUgnot)}</span></span>}
               {files.state === "ok" && <span>{files.data.length} files</span>}
             </div>
-            {meta.state === "ok" && meta.data.status === "inert" && <Notice tone="warning" className="mt-2">Inert (parked): the package was submitted but is not enabled. Onyx parks new code until its approver type-checks it and runs init(); a valid package normally goes live within seconds, while one that fails those checks stays parked indefinitely. Parked packages cannot be read, rendered or called.{meta.data.reason && <> Chain reason: <span className="font-mono">{meta.data.reason}</span></>}</Notice>}
+            {meta.state === "ok" && meta.data.status === "inert" && <Notice tone="warning" className="mt-2">Inert (parked): the package was submitted but is not enabled. Mainnet and Onyx park new code until an approver type-checks it and runs init(); a valid package normally goes live within seconds, while one that fails those checks stays parked indefinitely. Parked packages cannot be read, rendered or called.{meta.data.reason && <> Chain reason: <span className="font-mono">{meta.data.reason}</span></>}</Notice>}
           </div>
           {webUrl && <Button asChild size="sm" variant="ghost"><a href={webUrl} target="_blank" rel="noreferrer">gnoweb<ExternalLink /></a></Button>}
         </div>

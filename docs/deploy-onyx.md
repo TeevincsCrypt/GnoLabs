@@ -1,16 +1,47 @@
-# Deploying to Onyx
+# Deploying to mainnet and Onyx
 
-Onyx (`onyx-1`) is the current Gno.land testnet. It runs mainnet's release
-line, takes each upgrade first, and uses the same rules for code. GnoLabs
-deploys only to Onyx and a local gnodev; mainnet is read-only.
+GnoLabs deploys to Gno.land mainnet, to the Onyx testnet and to a local
+gnodev. Onyx runs mainnet's release line, takes each upgrade first, and uses
+the same rules for code, so a package that goes live on Onyx goes live on
+mainnet. Test on Onyx (free faucet GNOT), then deploy the same project to
+mainnet.
 
-| Setting | Value |
-|---|---|
-| Chain ID | `onyx-1` |
-| RPC | `https://rpc.onyx.testnets.gno.land:443` |
-| gnoweb | `https://onyx.testnets.gno.land` |
-| tx-indexer | `https://indexer.onyx.testnets.gno.land/graphql/query` |
-| Faucet | `https://faucet.gno.land` |
+| Setting | Mainnet | Onyx |
+|---|---|---|
+| Chain ID | `gnoland-1` | `onyx-1` |
+| RPC | `https://rpc.gno.land:443` | `https://rpc.onyx.testnets.gno.land:443` |
+| gnoweb | `https://gno.land` | `https://onyx.testnets.gno.land` |
+| tx-indexer | `https://indexer.gno.land/graphql/query` | `https://indexer.onyx.testnets.gno.land/graphql/query` |
+| Faucet | none | `https://faucet.gno.land` |
+| Code submission | `inert`: parked, then enabled by the approvals oracle | same |
+
+Pick the network in the top bar (or in Settings). Every dialog shows which
+network it will sign for.
+
+## Mainnet
+
+Mainnet (`gnoland-1`) launched on 2026-09-12. What changes compared with
+Onyx:
+
+- **Real GNOT.** Fees, storage deposits and coins sent to a realm are real
+  tokens. There is no faucet: the account must already hold GNOT.
+- **Permanent and public.** A deployed package can never be changed or
+  removed, and its source is public. Pick the path carefully; a typo stays
+  forever.
+- **An extra confirmation.** The deploy and call dialogs ask you to confirm
+  that you are on mainnet, that real GNOT is spent and that you tested the
+  code first, in addition to the usual authorization. Adena then shows the
+  transaction for your final approval.
+- **The same rules otherwise.** Anyone may submit a package; it is parked
+  (`inert`) until the approvals oracle type-checks it and runs `init()`,
+  usually within seconds. Your own address namespace,
+  `gno.land/r/<your g1 address>/…`, needs no registration. `MsgRun` is
+  restricted to an allowlist, as on Onyx.
+
+GnoLabs lints and tests against the release its toolchain runs (Settings
+shows it; GnoLens shows the node's `build_version`). Mainnet and Onyx are on
+the same release line; when they differ during an upgrade, lint against the
+one mainnet reports before deploying there.
 
 ## Bring your own project
 
@@ -57,20 +88,23 @@ Then run the loop as for any project: compile, test, security, deploy.
    holds a live package refuses a second deployment (`/vm.PkgExistError`).
    The dialog checks the path first. A path that holds *your* parked package
    accepts a resubmission from the same key.
-5. **Fund the account** from the faucet. The fee is gas wanted × the chain's
+5. **Fund the account**: from the faucet on Onyx; on mainnet the account
+   must already hold GNOT. The fee is gas wanted × the chain's
    gas price (`auth/gasprice`, `1ugnot` per 1000 gas when this was written);
    GnoLabs reads the price from the chain and adds 10%. The account also
    pays the storage deposit when the package is enabled, so keep a margin.
 
 ## With Adena
 
-1. Install Adena, create or import an account, and fund it on Onyx.
+1. Install Adena, create or import an account, and fund it (Onyx: faucet;
+   mainnet: GNOT you hold).
 2. In GnoLabs, connect the wallet from the top bar. If the wallet is on
    another network, the top bar says so and offers to switch; Adena asks
    you to approve the switch (and to add the network if it does not know it).
 3. Open the project in GnoForge and click **Deploy**.
 4. Review the path, gas and fee, wait for the lint and test gate, tick the
-   authorization box, and click **Sign in Adena**. Adena shows the
+   authorization box (and, on mainnet, the real-funds confirmation), and
+   click **Sign in Adena**. Adena shows the
    transaction; nothing is sent until you approve it there.
 5. GnoLabs shows the transaction hash, height and gas used from the
    chain's response, then polls `vm/qpkgmeta_json` until the package is

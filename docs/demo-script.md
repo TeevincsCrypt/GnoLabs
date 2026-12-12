@@ -6,6 +6,9 @@ the toolchain, the AI provider or the chain; nothing is staged.
 
 **Before recording**
 
+- For a submission that must be on mainnet, select *Mainnet* for steps 7 and
+  8; everything else is the same (see [Proof of use](proof.md)). Rehearse on
+  Onyx first.
 - Server with the toolchain (`Settings → Toolchain execution` shows
   *available* and the gno version) and `GROQ_API_KEY` set.
 - Adena installed, on Onyx, funded from the faucet (≥ 1 GNOT is plenty).

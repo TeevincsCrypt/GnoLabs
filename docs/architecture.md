@@ -157,7 +157,8 @@ chain. The report (Markdown or JSON) contains only results that were produced.
 `src/lib/wallet/adena.ts` wraps the injected Adena API: `AddEstablish`,
 `GetAccount`, `GetNetwork`, `SwitchNetwork`, `AddNetwork` and `DoContract`
 with a `/vm.m_addpkg` (deploy) or `/vm.m_call` (call) message. The page
-never sees a key. Mainnet is read-only in GnoLabs. The gnokey tabs produce
+never sees a key. On mainnet (`realFunds` in `networks.ts`) both dialogs
+require a second confirmation before they ask Adena to sign. The gnokey tabs produce
 the equivalent `gnokey maketx addpkg` and `maketx call` commands for people
 who sign on the command line.
 

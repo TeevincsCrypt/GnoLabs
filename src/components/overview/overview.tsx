@@ -134,7 +134,7 @@ export function Overview() {
           <Card>
             <CardHeader icon={<Rocket />} title="Recent deployments" actions={<Button asChild size="sm" variant="ghost"><Link href="/deployments">All</Link></Button>} />
             {deployments.loading ? <LoadingBlock /> : !deployments.data.length ? (
-              <EmptyState title="No deployments yet" description="Deploy a project to Onyx from GnoForge." />
+              <EmptyState title="No deployments yet" description="Deploy a project to mainnet or Onyx from GnoForge." />
             ) : (
               <div className="divide-y divide-border">
                 {deployments.data.slice(0, 6).map((d) => (

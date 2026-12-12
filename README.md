@@ -4,8 +4,8 @@
 
 **Build. Test. Inspect. Deploy.** A web workspace for Gno.land developers:
 write a realm, compile and test it with the real gno toolchain, review it for
-security problems, deploy it to the Onyx testnet from your wallet, and
-inspect it on chain, in one loop.
+security problems, deploy it to Gno.land mainnet (`gnoland-1`) or the Onyx
+testnet from your wallet, and inspect it on chain, in one loop.
 
 Live: https://gnolabs.vercel.app (Vercel, deployed from `main`).
 
@@ -25,7 +25,7 @@ Live: https://gnolabs.vercel.app (Vercel, deployed from `main`).
 | **Debugger** | Look up a transaction by hash: status, gas, fee, decoded messages, events, error type, panic message, Gno stack and the failing source line read from chain. An optional AI explanation is kept apart from the facts. |
 | **Security** | 13 static rules from the Gno security guide plus an optional AI review, labelled separately. A review aid, not an audit. |
 | **Your own code** | Import an existing package as a `.zip`, a folder or loose files. GnoLabs finds the package (by `gnomod.toml`, or by its `.gno` files), lists what it leaves out, keeps your code as it is, and proposes a path in your own address namespace. |
-| **Deployments** | Adena: connect, wrong-network detection and switching, explicit authorization, sign, then follow the package to `live`. gnokey commands for the CLI route. A record of deployments with re-check and import by hash. |
+| **Deployments** | Mainnet, Onyx and a local gnodev. Adena: connect, wrong-network detection and switching, explicit authorization, sign, then follow the package to `live`. gnokey commands for the CLI route. A record of deployments with re-check and import by hash. |
 | **Calls** | Call any crossing function of a live realm from GnoLens: typed, range-checked arguments, optional coins, a fee from the chain's gas price, explicit authorization, signed in Adena (`/vm.m_call`). Shows the hash, block, gas and the decoded return value, or the realm's panic. |
 | **Showcase** | Every package deployed through GnoLabs on a network, found on chain by its transaction memo, with its live status, creator, deploy transaction, and the number of successful calls and distinct callers from the indexer. Nothing on it is entered by hand. |
 
@@ -52,7 +52,7 @@ Or with Docker: `docker build -t gnolabs . && docker run -p 3000:3000 gnolabs`.
 - [Architecture](docs/architecture.md)
 - [Development](docs/development.md)
 - [Gno project guide](docs/gno-guide.md)
-- [Deploying to Onyx](docs/deploy-onyx.md)
+- [Deploying to mainnet and Onyx](docs/deploy-onyx.md)
 - [Known limitations](docs/limitations.md)
 - [Evaluation of gno-mcp](docs/gno-mcp.md)
 - [Demo script](docs/demo-script.md)
@@ -67,7 +67,8 @@ The same documents are available in the app under **Documentation**.
   files written to a private temporary directory, without a shell, with time,
   size, output, concurrency and rate limits, and optionally behind a token.
 - GnoLabs never asks for a mnemonic or private key. Deployments are signed
-  in Adena after an explicit confirmation; mainnet is read-only.
+  in Adena after an explicit confirmation; on mainnet a second confirmation
+  says that real GNOT is spent and the deployment is permanent.
 - AI output never changes code until the user accepts the diff, and a
   snapshot is taken first.
 
