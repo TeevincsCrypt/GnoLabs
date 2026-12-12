@@ -6,6 +6,11 @@ flow. GnoLabs records none of this for you and never fabricates it. Every
 item below is a transaction you sign in your own wallet, on **Gno.land
 mainnet** (`gnoland-1`), that anyone can look up.
 
+For a ready-made project and a scene-by-scene recording script, see the
+[Recording guide](record-proof.md): it imports the poll realm from
+`/proof/gnolabs-poll.zip`, fixes a real security finding with the AI and
+deploys it to mainnet.
+
 Everything here costs real GNOT and is permanent, so rehearse each step on
 Onyx first (free faucet GNOT, same code and rules), then repeat it on
 mainnet. Only the mainnet transactions count as proof.

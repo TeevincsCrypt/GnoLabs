@@ -6,6 +6,9 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    // Same files as eslint-config-next's react-hooks plugin (so .cjs scripts
+    // such as media/teaser/render.cjs are linted without these overrides).
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     rules: {
       // GnoLabs resets dialog state and starts loads in effects keyed on
       // their inputs (open, path, network). Kept visible as warnings rather
@@ -14,6 +17,11 @@ const eslintConfig = defineConfig([
       // Flags Date.now() inside async event handlers declared in components.
       "react-hooks/purity": "warn",
     },
+  },
+  {
+    // CommonJS Node scripts (media/teaser/render.cjs) load modules with require().
+    files: ["**/*.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([

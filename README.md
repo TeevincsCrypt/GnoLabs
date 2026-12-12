@@ -58,6 +58,7 @@ Or with Docker: `docker build -t gnolabs . && docker run -p 3000:3000 gnolabs`.
 - [Evaluation of gno-mcp](docs/gno-mcp.md)
 - [Demo script](docs/demo-script.md)
 - [Proof of use: deploy, call, record](docs/proof.md)
+- [Recording guide: build and deploy the poll realm](docs/record-proof.md)
 
 The same documents are available in the app under **Documentation**.
 
