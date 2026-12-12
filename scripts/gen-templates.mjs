@@ -44,6 +44,7 @@ console.log(`gen-templates: ${templates.length} templates, ${pkgs.length} genesi
 // Documentation shown in the app (docs/*.md plus the README), in reading order.
 const DOC_ORDER = [
   ["readme", "README.md", "Overview"],
+  ["whitepaper", "docs/whitepaper.md", "Whitepaper"],
   ["installation", "docs/installation.md", "Installation"],
   ["environment", "docs/environment.md", "Environment variables"],
   ["architecture", "docs/architecture.md", "Architecture"],

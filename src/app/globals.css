@@ -90,3 +90,16 @@ body {
 .prose-gno td:first-child { white-space: nowrap; }
 .prose-gno hr { border-color: var(--color-border); margin: 1em 0; }
 .prose-gno img { max-width: 100%; }
+
+/* Whitepaper: the docs prose at reading size */
+.prose-paper { font-size: 1rem; line-height: 1.75; }
+.prose-paper h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.015em; margin: 2.2em 0 0.6em; padding-top: 0.4em; scroll-margin-top: 5rem; }
+.prose-paper h2:first-child { margin-top: 0; }
+.prose-paper h3 { font-size: 1.1rem; font-weight: 650; margin: 1.6em 0 0.4em; scroll-margin-top: 5rem; }
+.prose-paper p, .prose-paper li { color: color-mix(in srgb, var(--color-fg) 88%, white); }
+.prose-paper table { font-size: 0.875rem; }
+.prose-paper pre code { font-size: 0.78rem; }
+@media print {
+  .prose-paper h2 { break-after: avoid; }
+  .prose-paper pre, .prose-paper table { break-inside: avoid; }
+}

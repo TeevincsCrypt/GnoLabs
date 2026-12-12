@@ -34,6 +34,7 @@ const NAV_LINKS = [
   { href: "#principles", label: "Principles" },
   { href: "#faq", label: "FAQ" },
   { href: "/showcase", label: "Showcase" },
+  { href: "/whitepaper", label: "Whitepaper" },
 ];
 
 const LOOP = ["Write", "Validate", "Compile", "Test", "Security", "AI fix", "Retest", "Deploy", "Verify"];
@@ -535,7 +536,10 @@ export default function LandingPage() {
           <span className="font-semibold text-fg">{BRAND.product}</span>
           <span className="text-subtle">· {BRAND.tagline}</span>
         </div>
-        <p className="text-subtle">{BRAND.disclaimer}</p>
+        <div className="flex flex-col gap-1 sm:items-end">
+          <Link href="/whitepaper" className="font-semibold text-fg hover:underline">Read the whitepaper</Link>
+          <p className="text-subtle">{BRAND.disclaimer}</p>
+        </div>
       </footer>
     </div>
   );

@@ -47,6 +47,7 @@ Or with Docker: `docker build -t gnolabs . && docker run -p 3000:3000 gnolabs`.
 
 ## Documentation
 
+- [Whitepaper](docs/whitepaper.md) (also at `/whitepaper` on the site)
 - [Installation](docs/installation.md): local, Docker, Vercel with a worker
 - [Environment variables](docs/environment.md)
 - [Architecture](docs/architecture.md)
