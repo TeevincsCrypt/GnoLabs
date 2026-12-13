@@ -1,4 +1,4 @@
-import { getStatus, vm, gasPrice, account } from "@/lib/gno/rpc";
+import { getStatus, vm, gasPrice, account, abciQuery } from "@/lib/gno/rpc";
 import { checkLensPath, pkgDoc, realmState } from "@/lib/gno/lens";
 import { realmTransactions } from "@/lib/gno/indexer";
 import { isAddress } from "@/lib/gno/pkgpath";
@@ -35,6 +35,22 @@ export async function GET(req: Request) {
         const addr = url.searchParams.get("address") ?? "";
         if (!isAddress(addr)) return fail("Invalid address.");
         return json({ data: await account(net, addr) });
+      }
+      case "vmparams": {
+        // Read-only chain parameters that explain parked (inert) packages:
+        // what storage costs, the default deposit ceiling, and who approves.
+        const keys = ["code_submission_policy", "pkg_approvers", "storage_price", "default_deposit"] as const;
+        const out: Record<string, string | null> = {};
+        for (const k of keys) {
+          const r = await abciQuery(net, `params/vm:p:${k}`);
+          out[k] = r.ok ? r.data : null;
+        }
+        return json({ data: out });
+      }
+      case "inertpaths": {
+        const prefix = url.searchParams.get("prefix") ?? "gno.land/r/";
+        if (!/^gno\.land\/[rp]\/[\w./-]*$/.test(prefix)) return fail("Prefix must start with gno.land/r/ or gno.land/p/.");
+        return abci(await abciQuery(net, "vm/qinertpaths?limit=100", prefix), (d) => d.split("\n").filter(Boolean));
       }
       case "paths": {
         const prefix = url.searchParams.get("prefix") ?? "";
