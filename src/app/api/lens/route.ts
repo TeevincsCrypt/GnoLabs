@@ -1,6 +1,6 @@
 import { getStatus, vm, gasPrice, account, abciQuery } from "@/lib/gno/rpc";
 import { checkLensPath, pkgDoc, realmState } from "@/lib/gno/lens";
-import { realmTransactions } from "@/lib/gno/indexer";
+import { realmTransactions, recentDeploys } from "@/lib/gno/indexer";
 import { isAddress } from "@/lib/gno/pkgpath";
 import { fail, fromError, json, rateLimit, resolveNetwork } from "@/lib/server/http";
 import type { AbciResult } from "@/lib/gno/rpc";
@@ -46,6 +46,24 @@ export async function GET(req: Request) {
           out[k] = r.ok ? r.data : null;
         }
         return json({ data: out });
+      }
+      case "recentdeploys": {
+        // The latest package submissions and whether each is live or still
+        // parked: shows whether the network's approver is keeping up.
+        const deploys = await recentDeploys(net, 25);
+        const withStatus = await Promise.all(
+          deploys.map(async (d) => {
+            const r = await vm.pkgMeta(net, d.path);
+            let status = "unknown";
+            if (r.ok) {
+              try {
+                status = (JSON.parse(r.data) as { status?: string }).status ?? "unknown";
+              } catch {}
+            }
+            return { ...d, status };
+          }),
+        );
+        return json({ data: withStatus });
       }
       case "inertpaths": {
         const prefix = url.searchParams.get("prefix") ?? "gno.land/r/";

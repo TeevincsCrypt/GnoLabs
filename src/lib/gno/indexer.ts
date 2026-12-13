@@ -112,3 +112,25 @@ export async function addressTransactions(net: GnoNetwork, address: string, limi
   const d = await gql<{ getTransactions: IndexedTx[] | null }>(net, query, { addr: address, limit });
   return (d.getTransactions ?? []).filter((tx) => (tx.messages ?? []).some((m) => sentBy(m, address)));
 }
+
+/** The latest successful package submissions on a network, newest first. */
+export async function recentDeploys(net: GnoNetwork, limit = 25): Promise<{ path: string; creator: string; height: number; hash: string }[]> {
+  const query = `query RecentDeploys($limit: Int) {
+    getTransactions(
+      where: { success: { eq: true }, messages: { typeUrl: { eq: "add_package" } } }
+      order: { heightAndIndex: DESC }
+      limit: $limit
+    ) { ${TX_FIELDS} }
+  }`;
+  const d = await gql<{ getTransactions: IndexedTx[] | null }>(net, query, { limit });
+  const out: { path: string; creator: string; height: number; hash: string }[] = [];
+  for (const tx of d.getTransactions ?? []) {
+    for (const m of tx.messages ?? []) {
+      const v = val(m);
+      if (v.__typename !== "MsgAddPackage") continue;
+      const path = (v.package as { path?: string } | undefined)?.path;
+      if (path) out.push({ path, creator: String(v.creator ?? ""), height: tx.block_height, hash: tx.hash });
+    }
+  }
+  return out;
+}
