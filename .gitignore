@@ -46,3 +46,6 @@ next-env.d.ts
 /src/lib/gno/onyx-packages.generated.ts
 /src/lib/docs.generated.ts
 /public/monaco/
+
+# rendered demo video (large; upload to YouTube instead)
+/media/demo/out/
