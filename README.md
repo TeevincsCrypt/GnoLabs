@@ -9,6 +9,19 @@ testnet from your wallet, and inspect it on chain, in one loop.
 
 Live: https://gnolabs.vercel.app (Vercel, deployed from `main`).
 
+## Gnome Tavern submission
+
+| | |
+|---|---|
+| **Mainnet** (`gnoland-1`) | [`gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/poll`](https://gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/poll), deploy tx `b2541565adf52cba3b4b3390591d793d9e6c029cb957a98bdc706afc6f5d7222`, block 2,242,570, memo "Deployed with GnoLabs". Submitted to mainnet's package review (parked as inert until a GPAS approver enables it). |
+| **Onyx testnet** (`onyx-1`) | [`gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/counter`](https://onyx.testnets.gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/counter), live, deploy tx `3e656666ab9e6542dba2bd749ddf245b286550a3ba597e54512491bd153ad464`, block 1,771,722, memo "Deployed with GnoLabs". |
+| **Gno code** | The poll realm in [`proof-projects/poll`](proof-projects/poll) and six tested realm templates in [`templates/`](templates). |
+| **App** | https://gnolabs.vercel.app |
+| **DoraHacks** | https://dorahacks.io/build/54426 |
+
+Anyone can check these: open the realm in GnoLabs' GnoLens (pick the network,
+paste the path) for its status, creator, source and transactions.
+
 > GnoLabs is an independent developer tool. It is not an official Gno.land
 > or NewTendermint product. Product names are configurable
 > (`NEXT_PUBLIC_PRODUCT_NAME`, `NEXT_PUBLIC_FORGE_NAME`, `NEXT_PUBLIC_LENS_NAME`) and so is the
@@ -80,3 +93,18 @@ Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Radix primitives,
 Lucide, Monaco, Groq, Adena. Unit tests with Vitest (`npm test`); browser
 checks of the loop, AI fix, deploy and import → call → showcase flows with
 Playwright (`e2e/`).
+
+## Credits
+
+GnoLabs is built on open-source software, used under its licenses:
+
+- [gno](https://github.com/gnolang/gno) toolchain (`gno fmt`, `gno lint`, `gno test`), run unmodified by the worker; installed by `toolchain/install-gno.sh`, not vendored.
+- [@gnolang/gno-js-client](https://github.com/gnolang/gno-js-client) and [@gnolang/tm2-js-client](https://github.com/gnolang/tm2-js-client) (Apache-2.0)
+- [Adena](https://adena.app) wallet: GnoLabs calls its browser API; the wallet itself is not bundled.
+- [Next.js](https://nextjs.org), [React](https://react.dev), [Tailwind CSS](https://tailwindcss.com) (MIT)
+- [Monaco Editor](https://github.com/microsoft/monaco-editor) and [@monaco-editor/react](https://github.com/suren-atoyan/monaco-react) (MIT)
+- [Radix UI](https://www.radix-ui.com) primitives, [lucide-react](https://lucide.dev) icons (ISC), [sonner](https://sonner.emilkowal.ski), [clsx](https://github.com/lukeed/clsx), [tailwind-merge](https://github.com/dcastil/tailwind-merge), [zod](https://zod.dev), [react-markdown](https://github.com/remarkjs/react-markdown) and [remark-gfm](https://github.com/remarkjs/remark-gfm), [fflate](https://github.com/101arrowz/fflate) (MIT)
+- [class-variance-authority](https://cva.style) and [idb-keyval](https://github.com/jakearchibald/idb-keyval) (Apache-2.0), [jsdiff](https://github.com/kpdecker/jsdiff) (BSD-3-Clause)
+- [Geist](https://vercel.com/font) fonts (SIL Open Font License)
+- AI answers come from [Groq](https://groq.com)'s API, called from the server.
+- Demo video: voiceover by [Piper](https://github.com/rhasspy/piper) TTS with a public-domain voice, captions set in [Inter](https://rsms.me/inter/) (SIL Open Font License); music synthesized by `media/demo/bgm.py`.
