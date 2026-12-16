@@ -13,7 +13,7 @@ Live: https://gnolabs.vercel.app (Vercel, deployed from `main`).
 
 | | |
 |---|---|
-| **Mainnet** (`gnoland-1`) | [`gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/poll`](https://gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/poll), deploy tx `b2541565adf52cba3b4b3390591d793d9e6c029cb957a98bdc706afc6f5d7222`, block 2,242,570, memo "Deployed with GnoLabs". Submitted to mainnet's package review (parked as inert until a GPAS approver enables it). |
+| **Mainnet** (`gnoland-1`) | [`gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/poll`](https://gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/poll), deploy tx `b2541565adf52cba3b4b3390591d793d9e6c029cb957a98bdc706afc6f5d7222`, block 2,242,570, memo "Deployed with GnoLabs". Live: approved through mainnet's package review (GPAS). |
 | **Onyx testnet** (`onyx-1`) | [`gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/counter`](https://onyx.testnets.gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/counter), live, deploy tx `3e656666ab9e6542dba2bd749ddf245b286550a3ba597e54512491bd153ad464`, block 1,771,722, memo "Deployed with GnoLabs". |
 | **Gno code** | The poll realm in [`proof-projects/poll`](proof-projects/poll) and six tested realm templates in [`templates/`](templates). |
 | **App** | https://gnolabs.vercel.app |
